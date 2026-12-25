@@ -39,7 +39,7 @@
 
 
 
-  <meta property="article:modified_time" content="2026-10-25T00:00:00+01:00">
+  <meta property="article:modified_time" content="2026-12-25T00:00:00+00:00">
 
 
 
@@ -100,6 +100,7 @@
     <a href="/research/">Research</a>
     <a href="/projects/">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -134,7 +135,7 @@
             
             <div>
               <h1>Image Processing with Python and the Convolution Theorem</h1>
-              <p class="xp-byline"><time datetime="2024-06-13T00:00:00+01:00">13 June 2024</time>, <a href="#revision">revised 25 October 2026</a>. Level: <a href="/topics/#level-undergraduate">undergraduate</a>.</p>
+              <p class="xp-byline"><time datetime="2024-06-13T00:00:00+01:00">13 June 2024</time>, <a href="#revision">revised 25 December 2026</a>. Level: <a href="/topics/#level-undergraduate">undergraduate</a>.</p>
               
               
             </div>
@@ -182,7 +183,7 @@
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
 <span class="kn">import</span> <span class="n">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
 <span class="kn">import</span> <span class="n">imageio.v2</span> <span class="k">as</span> <span class="n">imageio</span>
-<span class="kn">from</span> <span class="n">scipy.fftpack</span> <span class="kn">import</span> <span class="n">fftn</span><span class="p">,</span> <span class="n">ifftn</span><span class="p">,</span> <span class="n">fftshift</span>
+<span class="kn">from</span> <span class="n">scipy.fftpack</span> <span class="kn">import</span> <span class="n">fftn</span><span class="p">,</span> <span class="n">ifftn</span>
 
 <span class="k">def</span> <span class="nf">read_scalars_from_file</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s">
@@ -223,9 +224,13 @@
                              <span class="p">(</span><span class="n">pad_width</span><span class="p">,</span> <span class="n">channel</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">filt</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pad_width</span><span class="p">)),</span>
                       <span class="n">mode</span><span class="o">=</span><span class="sh">'</span><span class="s">constant</span><span class="sh">'</span><span class="p">)</span>
 
+    <span class="c1"># Move the centre of the kernel to index (0, 0), so that the image is not shifted
+</span>    <span class="n">centre</span> <span class="o">=</span> <span class="p">(</span><span class="n">pad_height</span> <span class="o">+</span> <span class="n">filt</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pad_width</span> <span class="o">+</span> <span class="n">filt</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">filt_pad</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">roll</span><span class="p">(</span><span class="n">filt_pad</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="n">centre</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="n">centre</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
     <span class="n">F</span> <span class="o">=</span> <span class="nf">fftn</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
-    <span class="n">H</span> <span class="o">=</span> <span class="nf">fftn</span><span class="p">(</span><span class="nf">fftshift</span><span class="p">(</span><span class="n">filt_pad</span><span class="p">))</span>  <span class="c1"># centre the padded kernel before transforming
-</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="nf">fftn</span><span class="p">(</span><span class="n">filt_pad</span><span class="p">)</span>
+
     <span class="c1"># Multiply in the frequency domain, then transform back
 </span>    <span class="n">g</span> <span class="o">=</span> <span class="nf">ifftn</span><span class="p">(</span><span class="n">F</span> <span class="o">*</span> <span class="n">H</span><span class="p">).</span><span class="n">real</span>
 
@@ -265,7 +270,7 @@
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October 2026. Nothing in the content was wrong. The introduction is rewritten, the notation is simpler and the video is embedded properly. Previously titled “Image Processing using Python and Convolution Theorem”.</p>
+  <p>Revised on 25 October and 25 December 2026. The code shifted the filtered image by one pixel in each direction, because the padded kernel was not centred on the origin; this is fixed. The introduction is rewritten, the notation is simpler and the video is embedded properly. Previously titled “Image Processing using Python and Convolution Theorem”.</p>
 
 </div>
 
@@ -278,7 +283,7 @@
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 

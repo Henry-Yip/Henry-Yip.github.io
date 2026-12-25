@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     
-<!-- begin _includes/seo.html --><title>Classifying and Finding New Possible Orbits | Henry Yip</title>
+<!-- begin _includes/seo.html --><title>Scanning the Initial Velocities of Three Equal Masses | Henry Yip</title>
 <meta name="description" content="A scan over the initial velocities of three equal masses. A rerun shows that 43% of the runs that passed were unbound, and that the failures came from the fixed time step.">
 
 
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="Henry Yip">
-<meta property="og:title" content="Classifying and Finding New Possible Orbits">
+<meta property="og:title" content="Scanning the Initial Velocities of Three Equal Masses">
 <meta property="og:url" content="https://henry-yip.github.io/NewOrbits/">
 
 
@@ -39,7 +39,7 @@
 
 
 
-  <meta property="article:modified_time" content="2026-11-11T00:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-25T00:00:00+00:00">
 
 
 
@@ -100,6 +100,7 @@
     <a href="/research/">Research</a>
     <a href="/projects/">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -133,8 +134,8 @@
           <div class="xp-hero-text">
             
             <div>
-              <h1>Classifying and Finding New Possible Orbits</h1>
-              <p class="xp-byline"><time datetime="2024-07-22T00:00:00+01:00">22 July 2024</time>, <a href="#revision">revised 11 November 2026</a>. Level: <a href="/topics/#level-undergraduate">undergraduate</a>.</p>
+              <h1>Scanning the Initial Velocities of Three Equal Masses</h1>
+              <p class="xp-byline"><time datetime="2024-07-22T00:00:00+01:00">22 July 2024</time>, <a href="#revision">revised 25 December 2026</a>. Level: <a href="/topics/#level-undergraduate">undergraduate</a>.</p>
               
               
             </div>
@@ -142,7 +143,7 @@
         </section>
         <main class="xp-article" id="xp-main">
           <div class="series-box">
-  <p>Part 10 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+  <p>Part 10 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a><br />Next: <a href="/TwoBodyProblemNew/">Problem of Two Fixed Centres (Part III)</a></p>
 </div>
 
@@ -185,9 +186,9 @@
 
 <h2 id="results">Results</h2>
 
-<figure class=""><a href="/assets/images/Planets.png" class="image-popup" title="Initial velocities whose runs passed. The scan took 32 hours.
+<figure class=""><a href="/assets/images/Planets.png" class="image-popup" title="Initial velocities whose runs passed, with \(a\) on the horizontal axis and \(b\) on the vertical axis. The scan took 32 hours.
 "><img src="/assets/images/Planets.png" alt="Scatter plot over the (a, b) square showing which initial velocities passed: a dense band along a quarter circle of radius about 1 and scattered points inside it." loading="lazy" decoding="async" /></a><figcaption>
-      Initial velocities whose runs passed. The scan took 32 hours.
+      Initial velocities whose runs passed, with \(a\) on the horizontal axis and \(b\) on the vertical axis. The scan took 32 hours.
 
     </figcaption></figure>
 
@@ -201,7 +202,11 @@
 
 <p>A finer scan of that region (about 15 hours), with the figure-eight marked in red:</p>
 
-<figure class=""><a href="/assets/images/Figure_8_Precise.png" class="image-popup"><img src="/assets/images/Figure_8_Precise.png" alt="Zoomed-in scan of initial conditions around the figure-eight orbit, which lies in a horizontal band of passing points between b = 0.52 and b = 0.545." loading="lazy" decoding="async" /></a></figure>
+<figure class=""><a href="/assets/images/Figure_8_Precise.png" class="image-popup" title="The finer scan. The horizontal axis is \(a\), from 0.31 to 0.37, and the vertical axis is \(b\), from 0.50 to 0.57.
+"><img src="/assets/images/Figure_8_Precise.png" alt="Zoomed-in scan of initial conditions around the figure-eight orbit, which lies in a horizontal band of passing points between b = 0.52 and b = 0.545." loading="lazy" decoding="async" /></a><figcaption>
+      The finer scan. The horizontal axis is \(a\), from 0.31 to 0.37, and the vertical axis is \(b\), from 0.50 to 0.57.
+
+    </figcaption></figure>
 
 <h2 id="what-the-scan-measured">What the scan measured</h2>
 
@@ -243,7 +248,7 @@
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. The original had these errors:</p>
+  <p>Revised on 25 October, 11 November and 25 December 2026. The original had these errors:</p>
 
   <ul>
     <li>The initial conditions put the body with velocity \(-2(a, b)\) at \((1, 0)\). The figure-eight values quoted, \((a, b) \approx (0.35, 0.53)\), belong to the standard arrangement with that body at the origin, which the table now gives.</li>
@@ -253,12 +258,12 @@
     <li>The limit on the distance was given as 20 from the origin. The figure corresponds to a limit of 100 between two bodies.</li>
   </ul>
 
-  <p>The section on what the scan measured and the note on its cost come from the rerun and were added in the second revision. The first revision still called the points that passed bounded. The title originally ended in “(Part I)”.</p>
+  <p>The section on what the scan measured and the note on its cost come from the rerun and were added in the second revision. The first revision still called the points that passed bounded. The third changed the title, which was “Classifying and Finding New Possible Orbits”.</p>
 
 </div>
 
 
-<p class="xp-topics">Filed under <a href="/topics/#numerical-methods" rel="tag">Numerical Methods</a>, <a href="/topics/#research" rel="tag">Research</a>, <a href="/topics/#three-body-problem" rel="tag">Three-Body Problem</a>.</p>
+<p class="xp-topics">Filed under <a href="/topics/#numerical-methods" rel="tag">Numerical Methods</a>, <a href="/topics/#three-body-problem" rel="tag">Three-Body Problem</a>.</p>
 
 
         </main>
@@ -266,7 +271,7 @@
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 

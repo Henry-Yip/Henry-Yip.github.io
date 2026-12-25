@@ -96,6 +96,7 @@
     <a href="/research/">Research</a>
     <a href="/projects/" aria-current="page">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -113,9 +114,9 @@
     <div class="xp-body">
       <nav class="xp-toc" id="xp-toc" aria-label="On this page"></nav>
       <main class="xp-article" id="xp-main">
-        <p>In the summer of 2024 I spent eight weeks on the gravitational three-body problem in the School of Physics and Astronomy at the University of Edinburgh, supervised by Prof. Jenni Smillie and funded by a Career Development Scholarship. The project had two aims: to reproduce and visualise important orbits, and to understand two landmark results, the proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
+        <p>In the summer of 2024 I spent eight weeks on the gravitational three-body problem in the School of Physics and Astronomy at the University of Edinburgh, supervised by Prof. Jenni Smillie and funded by a Career Development Summer Scholarship. The project had two aims: to reproduce and visualise important orbits, and to understand two landmark results, the proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
 
-<p>The full write-up is in the <a href="/assets/Project_Report.pdf">final report (PDF)</a>; its values of the parameter e for the two-centre orbits are wrong (see <a href="/TwoBodyProblemNew/">part 11 of the log</a>), and its orbit search is rerun in <a href="/NewOrbits/">part 10</a>. I kept a <a href="/research/#research-log">research log</a> while the project ran. One part became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a> on Euler’s problem of two fixed centres.</p>
+<p>The full write-up is in the <a href="/assets/Project_Report.pdf">final report (PDF)</a>; its values of the eccentricity parameter e for the two-centre orbits are wrong (see <a href="/TwoBodyProblemNew/">part 11 of the log</a>), section 5.3 wrongly calls the space of admissible paths compact, and its orbit search is rerun in <a href="/NewOrbits/">part 10</a>. I kept a <a href="#research-log">research log</a> while the project ran. One part became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a> on Euler’s problem of two fixed centres.</p>
 
 <h2 id="problem"><span class="num">1</span>The problem</h2>
 
@@ -144,7 +145,7 @@
 \mathbf x &amp;\leftarrow \mathbf x + d_k\,\Delta t\,\mathbf v, \qquad k = 1, \ldots, s.
 \end{aligned}\]
 
-<p>One kick and one drift give symplectic Euler. With \(c = (\tfrac12, \tfrac12)\) and \(d = (1, 0)\) this is the velocity Verlet method. Ruth’s third-order scheme and Forest and Ruth’s fourth-order scheme use three and four stages with carefully chosen coefficients. A symplectic integrator does not conserve the energy exactly. What it conserves, up to an error that shrinks exponentially as the step is reduced, is a slightly modified Hamiltonian, so the energy error stays bounded instead of drifting. The classical fourth-order Runge–Kutta method is just as accurate per step but not symplectic, and its error keeps growing.</p>
+<p>One kick and one drift give symplectic Euler. With \(c = (\tfrac12, \tfrac12)\) and \(d = (1, 0)\) this is the velocity Verlet method. Ruth’s third-order scheme and Forest and Ruth’s fourth-order scheme (the “Neri method” of my report and paper) use three and four stages with carefully chosen coefficients. A symplectic integrator does not conserve the energy exactly. What it conserves, up to an error that shrinks exponentially as the step is reduced, is a slightly modified Hamiltonian, so the energy error stays bounded instead of drifting. The classical fourth-order Runge–Kutta method is just as accurate per step but not symplectic, and its error keeps growing.</p>
 
 <div class="xp-widget" id="drift-lab">
   <div class="xp-widget-head"><h3>Energy error of five integrators on the figure-eight orbit</h3></div>
@@ -157,7 +158,7 @@
       <tbody></tbody>
     </table></div>
   </div>
-  <p class="xp-caption">Each method integrates twenty periods of the figure-eight from the same starting point. The two dashed methods are not symplectic, and their errors keep growing; the symplectic ones level off. Forest–Ruth costs four force evaluations per step, the same as Runge–Kutta, and at the default step its error is about eight times smaller.</p>
+  <p class="xp-caption">Each method integrates twenty periods of the figure-eight from the same starting point. The two dashed methods are not symplectic, and their errors keep growing; the symplectic ones level off. Forest–Ruth costs three force evaluations per step against four for Runge–Kutta, and at the default step its error is about eight times smaller.</p>
 </div>
 
 <h2 id="orbits"><span class="num">4</span>Periodic orbits</h2>
@@ -235,7 +236,7 @@
 
 <p>The real stops also explain why the passes end well inside the arc, with none starting faster than 0.78. The limit of 5 is generous where the bodies are typically 1 apart, but not where they are typically 3 apart. In the accurate run, the share of orbits that stay within 5 falls from 80 % at starting speeds of 0.60 to 0.65 to 46 % at 0.70 to 0.75, 12 % at 0.75 to 0.80, and under 1 % beyond 0.80. With a limit of 10 the same fall comes between 0.75 and 0.85, and with 20 between 0.80 and 0.90. The edge of the passing region is therefore set mainly by the limit, and only close to the arc, where the size grows without bound, by the physics.</p>
 
-<p>Inside the arc the test picks out orbits without close encounters, as the report suspected. In the orbits that pass, the smallest distance between two bodies over the 50 time units is typically 0.2. In the orbits that the 2024 run fails but the accurate run keeps within 5, it is typically \(10^{-4}\) and never more than 0.1. Orbits without close encounters are mostly stable, and most of the passes lie in one region around the figure-eight, the island that Figure 28 shows.</p>
+<p>Inside the arc the test picks out orbits without close encounters, as the report suspected. In the orbits that pass, the smallest distance between two bodies over the 50 time units is typically 0.2. In the orbits that the 2024 run fails but the accurate run keeps within 5, it is typically \(10^{-4}\) and never more than 0.1. Orbits without close encounters are mostly stable, and most of the passes lie in one region around the figure-eight, the island that Figure 28 of the report shows.</p>
 
 <p>Of the orbits that pass, 98 % also stay within 5 in the accurate run and 69 % agree with the half-step run all the way to \(t = 50\), but 13 % disagree before \(t = 20\). A symplectic step keeps the energy close to constant even after the trajectory has drifted away from the true one, so the energy deviation alone cannot show this.</p>
 
@@ -278,13 +279,13 @@
 
 <p>In 1912 Karl Sundman proved that as long as the total angular momentum is not zero, so that all three bodies cannot collide at once, the motion can be written as a power series that converges for all time. He removed the singularities of two-body collisions with a new time variable, then mapped the region where the solution is analytic onto the unit disc.</p>
 
-<p>In principle this is a general solution, but it is of no practical use. For a simple case, Lagrange’s equilateral solution, my estimate in the research log is that following the motion to one decimal place, even for a short time, needs about \(10^{8\,000\,000}\) terms. The research log goes through the construction in <a href="/Sundman/">part 1</a> and the estimate in <a href="/Convergence/">part 2</a>.</p>
+<p>In principle this is a general solution, but it is of no practical use. For a simple case, Lagrange’s equilateral solution, an estimate based on Belorizky’s analysis (1930) is that following the motion to one decimal place, even for a short time, needs about \(10^{8\,000\,000}\) terms. The research log goes through the construction in <a href="/Sundman/">part 7</a> and the estimate in <a href="/Convergence/">part 8</a>.</p>
 
 <h2 id="euler"><span class="num">7</span>Euler’s problem of two fixed centres</h2>
 
 <p>If two of the bodies are held in place and only the third moves, the problem becomes Euler’s problem of two fixed centres. Unlike the full problem it is integrable: in prolate spheroidal coordinates the motion separates, and besides the energy there is a second conserved quantity. Its orbits fall into three types: satellite orbits around one centre, planetary orbits around both, and lemniscate orbits that pass between them.</p>
 
-<p>Reproducing these orbits with the symplectic integrator, and checking them against the two conserved quantities, became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a>, an early and exploratory piece of work. The research log covers the coordinates and the orbit types in <a href="/EulerProblem/">part I</a>, <a href="/EulerProblemPlots/">part II</a> and <a href="/TwoBodyProblemNew/">part III</a>.</p>
+<p>Reproducing these orbits with the symplectic integrator, and checking them against the two conserved quantities, became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a>. The research log covers the coordinates and the orbit types in <a href="/EulerProblem/">part 4</a>, <a href="/EulerProblemPlots/">part 6</a> and <a href="/TwoBodyProblemNew/">part 11</a>.</p>
 
 <h2 id="visualisation"><span class="num">8</span>The visualisation, with Allison Lau</h2>
 
@@ -292,7 +293,39 @@
 
 <p>The <a href="https://three-body-problem.vercel.app/">visualisation</a> and its <a href="https://github.com/Henry-Yip/Three-Body-Problem">source code</a> are online.</p>
 
-<h2 id="references"><span class="num">9</span>References</h2>
+<h2 id="research-log"><span class="num">9</span>Research log</h2>
+
+<p>I kept a public log while the project ran. It starts from first simulations, works up to the existence proof of the figure-eight orbit, and ends with the orbit search and the two-centre problem:</p>
+
+<ol class="series-list">
+
+  <li><a href="/Figure8Orbit/">Plotting and Visualising the Three-Body Problem</a> <span class="taxonomy__count">24 Jun 2024</span></li>
+
+  <li><a href="/SymplecticIntegrators/">Symplectic Integrators</a> <span class="taxonomy__count">25 Jun 2024</span></li>
+
+  <li><a href="/TwoBodyProblemCont/">Ellipses and the Two-Body Problem</a> <span class="taxonomy__count">27 Jun 2024</span></li>
+
+  <li><a href="/EulerProblem/">Problem of Two Fixed Centres (Part I)</a> <span class="taxonomy__count">28 Jun 2024</span></li>
+
+  <li><a href="/ShapeSphere/">Understanding and Visualising the Shape Sphere</a> <span class="taxonomy__count">4 Jul 2024</span></li>
+
+  <li><a href="/EulerProblemPlots/">Problem of Two Fixed Centres (Part II)</a> <span class="taxonomy__count">9 Jul 2024</span></li>
+
+  <li><a href="/Sundman/">Sundman's Power Series Solution to the Three-Body Problem (Part I)</a> <span class="taxonomy__count">12 Jul 2024</span></li>
+
+  <li><a href="/Convergence/">Sundman's Power Series Solution to the Three-Body Problem (Part II)</a> <span class="taxonomy__count">16 Jul 2024</span></li>
+
+  <li><a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a> <span class="taxonomy__count">17 Jul 2024</span></li>
+
+  <li><a href="/NewOrbits/">Scanning the Initial Velocities of Three Equal Masses</a> <span class="taxonomy__count">22 Jul 2024</span></li>
+
+  <li><a href="/TwoBodyProblemNew/">Problem of Two Fixed Centres (Part III)</a> <span class="taxonomy__count">26 Jul 2024</span></li>
+
+</ol>
+
+<p>Background: <a href="/TwoBodyProblem/">Overview of the two-body problem</a>.</p>
+
+<h2 id="references"><span class="num">10</span>References</h2>
 
 <ol class="refs">
   <li>J. Barrow-Green, <em>Poincaré and the Three Body Problem</em> (American Mathematical Society, 1997).</li>
@@ -312,7 +345,7 @@
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 

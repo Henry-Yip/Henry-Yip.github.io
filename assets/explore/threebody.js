@@ -150,7 +150,7 @@ function integrators() {
     { key: "rk4", label: "Runge–Kutta 4 (not symplectic)", color: "#eda100", dash: true, evals: 4 },
     { key: "symp1", label: "symplectic Euler, order 1", color: "#1baf7a", evals: 1 },
     { key: "verlet", label: "Verlet, order 2", color: "#eb6834", evals: 1 },
-    { key: "fr4", label: "Forest–Ruth, order 4", color: "#2a78d6", evals: 4 },
+    { key: "fr4", label: "Forest–Ruth, order 4", color: "#2a78d6", evals: 3 },
   ];
   const slider = $('[data-ctl="dt"]', root), host = $(".xp-plot", root), tbody = $("tbody", root);
   const tEnd = 20 * ORBITS["Figure-eight"].T;

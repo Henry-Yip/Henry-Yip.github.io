@@ -94,6 +94,7 @@
     <a href="/research/" aria-current="page">Research</a>
     <a href="/projects/">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -151,24 +152,28 @@
     <a href="https://doi.org/10.2218/esjs.10064">doi:10.2218/esjs.10064</a>
     <a href="https://journals.ed.ac.uk/index.php/esjs/article/view/10064">Journal page</a>
   </div>
-  <div class="pub-note">Written up from my first research project, an eight-week summer project in 2024: an early, exploratory piece of work.</div>
+  <div class="pub-note">Written up from an eight-week summer research project in 2024.</div>
 </div>
+
+<h2 id="masters-thesis-februaryaugust-2027-planned">Master’s thesis (February–August 2027, planned)</h2>
+
+<p><em>Incorporating extratropical transition into the ICON tropical cyclone tracker</em>, in the Atmospheric Physics group at ETH Zürich, supervised by Prof. Ulrike Lohmann and Dr Bernhard Enz. I will compare definitions of extratropical transition based on the cyclone phase space on the tracks of the multi-threshold ICON tracker of <a href="https://doi.org/10.5194/gmd-16-5093-2023">Enz et al. (2023)</a>, find at which stage of the transition the tracks end, continue tracks that stop too early, and measure how much accumulated cyclone energy comes from after the transition.</p>
 
 <h2 id="hong-kong-observatory-internship-juneseptember-2026">Hong Kong Observatory internship (June–September 2026)</h2>
 
-<p>I developed a model-agnostic machine-learning post-processor for tropical cyclone intensity and central pressure forecasts from global AI weather models. A first-author manuscript has been submitted to <em>Tropical Cyclone Research and Review</em>, and I will link it here once the preprint is public.</p>
-
-<h2 id="computational-statistical-physics-2026-the-3d-heisenberg-model">Computational statistical physics (2026): the 3D Heisenberg model</h2>
-
-<p>My final project for <em>Computational Statistical Physics</em> at ETH Zürich: a Monte Carlo study of the three-dimensional classical Heisenberg model, measuring the critical temperature and five critical exponents with Metropolis and Wolff cluster simulations on lattices up to 256³ spins. All six results are within 1σ of the 3D O(3) literature values.</p>
-
-<p><a href="/projects/heisenberg/">Write-up</a></p>
+<p>I developed a model-agnostic machine-learning post-processor for tropical cyclone intensity and central pressure forecasts from global AI weather models, training convolutional neural networks and Transformers in PyTorch. A first-author manuscript has been submitted to <em>Tropical Cyclone Research and Review</em>, and I will link it here once the preprint is public.</p>
 
 <h2 id="semester-project-2026-effects-of-spatial-and-temporal-remapping-on-tropical-cyclone-potential-intensity">Semester project (2026): effects of spatial and temporal remapping on tropical cyclone potential intensity</h2>
 
 <p>A semester project in the Atmospheric Physics group at ETH Zürich, supervised by Prof. Ulrike Lohmann and Dr Bernhard Enz. Using the ERA5 ensemble reanalysis over the western tropical Atlantic, I looked at how the potential intensity of tropical cyclones depends on the spatial and temporal resolution of its inputs.</p>
 
 <p><a href="/projects/potential-intensity/">Background</a></p>
+
+<h2 id="computational-statistical-physics-2026-the-3d-heisenberg-model">Computational statistical physics (2026): the 3D Heisenberg model</h2>
+
+<p>My final project for <em>Computational Statistical Physics</em> at ETH Zürich: a Monte Carlo study of the three-dimensional classical Heisenberg model, measuring the critical temperature and five critical exponents with Metropolis and Wolff cluster simulations on lattices up to 256³ spins. All six results are within 1σ of the 3D O(3) literature values.</p>
+
+<p><a href="/projects/heisenberg/">Write-up</a></p>
 
 <h2 id="summer-research-project-2025-synchronisation-in-2d-turbulence">Summer research project (2025): synchronisation in 2D turbulence</h2>
 
@@ -182,39 +187,9 @@
 
 <p>The project had two aims: to reproduce and visualise important orbits of the three-body problem, and to understand two landmark theoretical results, Chenciner and Montgomery’s proof that the figure-eight orbit exists and the convergence of Sundman’s series. I wrote symplectic integrators up to fourth order, used them to study the Lagrange, figure-eight and Broucke–Hadjidemetriou–Hénon orbits and Euler’s problem of two fixed centres, and ended with a search for new well-behaved orbits.</p>
 
-<p><a href="/projects/three-body/">Write-up</a>, <a href="/assets/Project_Report.pdf">final report (PDF)</a> and <a href="https://three-body-problem.vercel.app/">visualisation with Allison Lau</a>. The report’s values of the parameter e for the two-centre orbits (0.986, 1.08 and 2.56) are wrong, and its orbit search (section 7) is rerun and reinterpreted in the log below.</p>
+<p><a href="/projects/three-body/">Write-up</a>, <a href="/assets/Project_Report.pdf">final report (PDF)</a> and <a href="https://three-body-problem.vercel.app/">visualisation with Allison Lau</a>. Three things in the report are wrong or superseded: its values of the eccentricity parameter e for the two-centre orbits (0.986, 1.08 and 2.56) are wrong, section 5.3 wrongly calls the space of admissible paths compact, and its orbit search (section 7) is rerun and reinterpreted in <a href="/NewOrbits/">part 10 of the log</a>.</p>
 
-<h3 id="research-log">Research log</h3>
-
-<p>I kept a public log while the project ran. It starts from first simulations and works up to the existence proof of the figure-eight orbit:</p>
-
-<ol class="series-list">
-
-  <li><a href="/Figure8Orbit/">Plotting and Visualising the Three-Body Problem</a> <span class="taxonomy__count">24 Jun 2024</span></li>
-
-  <li><a href="/SymplecticIntegrators/">Symplectic Integrators</a> <span class="taxonomy__count">25 Jun 2024</span></li>
-
-  <li><a href="/TwoBodyProblemCont/">Ellipses and the Two-Body Problem</a> <span class="taxonomy__count">27 Jun 2024</span></li>
-
-  <li><a href="/EulerProblem/">Problem of Two Fixed Centres (Part I)</a> <span class="taxonomy__count">28 Jun 2024</span></li>
-
-  <li><a href="/ShapeSphere/">Understanding and Visualising the Shape Sphere</a> <span class="taxonomy__count">4 Jul 2024</span></li>
-
-  <li><a href="/EulerProblemPlots/">Problem of Two Fixed Centres (Part II)</a> <span class="taxonomy__count">9 Jul 2024</span></li>
-
-  <li><a href="/Sundman/">Sundman's Power Series Solution to the Three-Body Problem (Part I)</a> <span class="taxonomy__count">12 Jul 2024</span></li>
-
-  <li><a href="/Convergence/">Sundman's Power Series Solution to the Three-Body Problem (Part II)</a> <span class="taxonomy__count">16 Jul 2024</span></li>
-
-  <li><a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a> <span class="taxonomy__count">17 Jul 2024</span></li>
-
-  <li><a href="/NewOrbits/">Classifying and Finding New Possible Orbits</a> <span class="taxonomy__count">22 Jul 2024</span></li>
-
-  <li><a href="/TwoBodyProblemNew/">Problem of Two Fixed Centres (Part III)</a> <span class="taxonomy__count">26 Jul 2024</span></li>
-
-</ol>
-
-<p>Background: <a href="/TwoBodyProblem/">Overview of the two-body problem</a>.</p>
+<p>I kept a public <a href="/projects/three-body/#research-log">research log</a> of eleven posts while the project ran; it is listed on the project page.</p>
 
 <h2 id="research-problem-liquid-slosh-with-pendulums-and-waves">Research problem: liquid slosh with pendulums and waves</h2>
 
@@ -227,7 +202,7 @@
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 

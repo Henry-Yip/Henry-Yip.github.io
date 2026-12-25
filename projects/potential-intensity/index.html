@@ -96,6 +96,7 @@
     <a href="/research/">Research</a>
     <a href="/projects/" aria-current="page">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -121,11 +122,11 @@
 
 <p>In 2005 Hurricane Katrina killed well over a thousand people and caused more than 100 billion US dollars of damage, and Rita and Wilma followed within weeks. Forecasting where a storm goes has improved steadily for decades. Forecasting how strong it gets, and especially when it will intensify rapidly, remains much harder.</p>
 
-<p>How strong a storm can become depends largely on its environment: how warm the ocean is, how cold the upper troposphere is, and how moist the air near the surface is. Potential intensity (PI) condenses this into one wind speed. It is used as a predictor in statistical intensity forecasts such as SHIPS and in rapid-intensification indices, and in climate studies of how storm intensity might change with warming.</p>
+<p>How strong a storm can become depends largely on its environment: how warm the ocean is, how cold the upper troposphere is, and how moist the air near the surface is. Potential intensity (PI) condenses this into one wind speed. It is used as a predictor in statistical intensity forecasts such as SHIPS (DeMaria and Kaplan, 1994) and in rapid-intensification indices, and in climate studies of how storm intensity might change with warming.</p>
 
 <h2 id="carnot"><span class="num">2</span>A hurricane as a heat engine</h2>
 
-<p>Kerry Emanuel’s insight, developed in the 1980s, was that a mature hurricane works like a Carnot heat engine. Follow a parcel of air around the circulation in the figure below:</p>
+<p>Kerry Emanuel’s insight, developed in the 1980s (Emanuel, 1986, 1988), was that a mature hurricane works like a Carnot heat engine. Follow a parcel of air around the circulation in the figure below:</p>
 
 <ol>
   <li>Inflow: air spirals in towards the centre along the sea surface. It stays at roughly the sea-surface temperature \(T_s\) and picks up heat and moisture from the ocean, mostly through evaporation.</li>
@@ -220,7 +221,7 @@
 
 <p>A reanalysis runs a weather-forecast model through the past and corrects it continuously with observations from satellites, weather balloons, aircraft, ships and buoys. ERA5, produced by ECMWF, covers 1940 to the present (Hersbach et al., 2020). Every 12 hours a 4D-Var data assimilation step combines the model state with the observations available in that window, giving a physically consistent best estimate of the atmosphere.</p>
 
-<p>The main product is hourly on a 0.25° grid (about 31 km). ERA5 also has a 10-member ensemble at 0.5° and 3-hourly resolution. Each member is run with perturbed observations, sea-surface temperatures and model physics, so their spread gives an estimate of the uncertainty of the reanalysis itself. Internally the model has 137 vertical levels; the data are distributed on 37 standard pressure levels from 1000 hPa near the surface up to 1 hPa.</p>
+<p>The main product is hourly on a 0.25° grid (about 28 km); the model itself runs at about 31 km. ERA5 also has a 10-member ensemble at 0.5° and 3-hourly resolution. Each member is run with perturbed observations, sea-surface temperatures and model physics, so their spread gives an estimate of the uncertainty of the reanalysis itself. Internally the model has 137 vertical levels; the data are distributed on 37 standard pressure levels from 1000 hPa near the surface up to 1 hPa.</p>
 
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>ERA5's 37 pressure levels against a tropical temperature profile</h3></div>
@@ -291,7 +292,7 @@
   <p class="xp-caption">A synthetic month of 3-hourly inputs with a daily cycle, a short favourable spell around day 12 (warmer sea, colder outflow, drier near-surface air) and a cooler period later on. PI is computed with the formula from section 3. As the window grows, the brief peak around day 12 disappears. Here the two orders of averaging agree to a few hundredths of a m/s, because the inputs vary little within each window; the gap grows with the spread of the inputs inside the window and with how curved the PI function is over that spread.</p>
 </div>
 
-<p>This matters for intensity forecasting. Rapid intensification, usually defined as an increase of at least 30 knots in 24 hours, is a short-lived event. A monthly-mean potential intensity is fine for climatology, but it removes exactly the brief high-PI conditions that rapid-intensification predictors are meant to pick up.</p>
+<p>This matters for intensity forecasting. Rapid intensification, usually defined as an increase of at least 30 knots in 24 hours (Kaplan and DeMaria, 2003), is a short-lived event. A monthly-mean potential intensity is fine for climatology, but it removes exactly the brief high-PI conditions that rapid-intensification predictors are meant to pick up.</p>
 
 <h2 id="project"><span class="num">8</span>The project</h2>
 
@@ -320,7 +321,7 @@
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 

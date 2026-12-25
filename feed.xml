@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://henry-yip.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://henry-yip.github.io/" rel="alternate" type="text/html" /><updated>2026-11-18T19:39:48+00:00</updated><id>https://henry-yip.github.io/feed.xml</id><title type="html">Henry Yip</title><subtitle>Henry Yip, MSc Physics student at ETH Zürich: tropical cyclones, atmospheric modelling, machine learning for weather prediction and computational physics.</subtitle><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><entry><title type="html">The Barnes–Hut Algorithm</title><link href="https://henry-yip.github.io/BarnesHut/" rel="alternate" type="text/html" title="The Barnes–Hut Algorithm" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-11-16T00:00:00+00:00</updated><id>https://henry-yip.github.io/BarnesHut</id><content type="html" xml:base="https://henry-yip.github.io/BarnesHut/"><![CDATA[<p>Today we are looking at the Barnes–Hut algorithm, the trick behind many gravity simulations of galaxies and of the large-scale structure of the universe. I wrote one in Python (compiled with Numba, otherwise we would be here all day), tested it against the exact answer, and checked whether it really is as fast as people say.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://henry-yip.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://henry-yip.github.io/" rel="alternate" type="text/html" /><updated>2026-12-25T09:47:14+00:00</updated><id>https://henry-yip.github.io/feed.xml</id><title type="html">Henry Yip</title><subtitle>Henry Yip, MSc Physics student at ETH Zürich: tropical cyclones, atmospheric modelling, machine learning for weather prediction and computational physics.</subtitle><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><entry><title type="html">The Barnes–Hut Algorithm</title><link href="https://henry-yip.github.io/BarnesHut/" rel="alternate" type="text/html" title="The Barnes–Hut Algorithm" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-11-16T00:00:00+00:00</updated><id>https://henry-yip.github.io/BarnesHut</id><content type="html" xml:base="https://henry-yip.github.io/BarnesHut/"><![CDATA[<p>Today we are looking at the Barnes–Hut algorithm, the trick behind many gravity simulations of galaxies and of the large-scale structure of the universe. I wrote one in Python (compiled with Numba, otherwise we would be here all day), tested it against the exact answer, and checked whether it really is as fast as people say.</p>
 
 <h2 id="the-problem-with-direct-summation">The problem with direct summation</h2>
 
@@ -83,7 +83,7 @@
 
 <p>With \(D \approx \tfrac{2}{3}\log_2 N\), building the tree costs \(O(N \log N)\) and walking it costs \(O(N \log N)\) for any fixed \(\theta &gt; 0\) (for small \(\theta\) the constant grows like \(\theta^{-3}\)). So one force evaluation costs \(O(N \log N)\).</p>
 
-<p>The bound is generous: for \(\theta = 0.5\) it allows 1,742 cells per level, while my code needed about 2,100 interactions per particle in total for a million particles in a tree 17 levels deep.</p>
+<p>The bound is generous: for \(\theta = 0.5\) it allows 1,742 cells per level, while my code needed about 2,100 interactions per particle in total for a million particles of the Plummer sphere below, in a tree 17 levels deep.</p>
 
 <h3 id="when-it-fails">When it fails</h3>
 
@@ -263,7 +263,7 @@
 </ul>
 
 <div class="revision" id="revision">
-  <p>Revised on 16 November 2026, after a referee check of the post and the code. The code, and every error, interaction count and depth in the post, were right. The text had these mistakes:</p>
+  <p>Revised on 16 November 2026, after a second check of the post and the code. The code, and every error, interaction count and depth in the post, were right. The text had these mistakes:</p>
 
   <ul>
     <li>It put all of the run time beyond \(N \log N\) down to memory. About half comes from the algorithm itself, because the interactions per particle grow like \(a \log N + b\) with a negative \(b\).</li>
@@ -275,8 +275,8 @@
 
   <p>The description of the first figure now says the 99th percentile is about six times the median, and the text now cites Plummer, Aarseth et al. and Hernquist.</p>
 </div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Numerical Methods" /><category term="Astrophysics" /><category term="Python" /><summary type="html"><![CDATA[A tree code for gravity, tested against direct summation: how the force error and the run time depend on the opening angle θ, and why the cost grows like N log N instead of N².]]></summary></entry><entry><title type="html">Problem of Two Fixed Centres (Part III)</title><link href="https://henry-yip.github.io/TwoBodyProblemNew/" rel="alternate" type="text/html" title="Problem of Two Fixed Centres (Part III)" /><published>2024-07-26T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/TwoBodyProblemNew</id><content type="html" xml:base="https://henry-yip.github.io/TwoBodyProblemNew/"><![CDATA[<div class="series-box">
-  <p>Part 11 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
-  <p>Previous: <a href="/NewOrbits/">Classifying and Finding New Possible Orbits</a></p>
+  <p>Part 11 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+  <p>Previous: <a href="/NewOrbits/">Scanning the Initial Velocities of Three Equal Masses</a></p>
 </div>
 
 <p>This post continues the problem of two fixed centres from <a href="/EulerProblem/">part 4</a> and <a href="/EulerProblemPlots/">part 6</a>.</p>
@@ -378,8 +378,8 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
   <p>Revised on 25 October and 11 November 2026. The original quoted values of the book’s parameter \(e\) for the three orbits (2.5, 0.98 and 1.08). They came from a bug in the code that computed them and are removed. The original also left two things open: why \(S\) did not look like \(\operatorname{sn}\), and whether the mass of the moving body matters. Both are now answered in the text. The equation for \(S\) in terms of \(G\) and \(H\), the argument about bodies released from rest and the last figure were added in the second revision.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Two constants of motion sort the orbits of the two-centre problem into satellite, lemniscate and planetary types, and explain why a body released from rest stays on one side.]]></summary></entry><entry><title type="html">Classifying and Finding New Possible Orbits</title><link href="https://henry-yip.github.io/NewOrbits/" rel="alternate" type="text/html" title="Classifying and Finding New Possible Orbits" /><published>2024-07-22T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/NewOrbits</id><content type="html" xml:base="https://henry-yip.github.io/NewOrbits/"><![CDATA[<div class="series-box">
-  <p>Part 10 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Two constants of motion sort the orbits of the two-centre problem into satellite, lemniscate and planetary types, and explain why a body released from rest stays on one side.]]></summary></entry><entry><title type="html">Scanning the Initial Velocities of Three Equal Masses</title><link href="https://henry-yip.github.io/NewOrbits/" rel="alternate" type="text/html" title="Scanning the Initial Velocities of Three Equal Masses" /><published>2024-07-22T00:00:00+01:00</published><updated>2026-12-25T00:00:00+00:00</updated><id>https://henry-yip.github.io/NewOrbits</id><content type="html" xml:base="https://henry-yip.github.io/NewOrbits/"><![CDATA[<div class="series-box">
+  <p>Part 10 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a><br />Next: <a href="/TwoBodyProblemNew/">Problem of Two Fixed Centres (Part III)</a></p>
 </div>
 
@@ -422,9 +422,9 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <h2 id="results">Results</h2>
 
-<figure class=""><a href="/assets/images/Planets.png" class="image-popup" title="Initial velocities whose runs passed. The scan took 32 hours.
+<figure class=""><a href="/assets/images/Planets.png" class="image-popup" title="Initial velocities whose runs passed, with \(a\) on the horizontal axis and \(b\) on the vertical axis. The scan took 32 hours.
 "><img src="/assets/images/Planets.png" alt="Scatter plot over the (a, b) square showing which initial velocities passed: a dense band along a quarter circle of radius about 1 and scattered points inside it." loading="lazy" decoding="async" /></a><figcaption>
-      Initial velocities whose runs passed. The scan took 32 hours.
+      Initial velocities whose runs passed, with \(a\) on the horizontal axis and \(b\) on the vertical axis. The scan took 32 hours.
 
     </figcaption></figure>
 
@@ -438,7 +438,11 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <p>A finer scan of that region (about 15 hours), with the figure-eight marked in red:</p>
 
-<figure class=""><a href="/assets/images/Figure_8_Precise.png" class="image-popup"><img src="/assets/images/Figure_8_Precise.png" alt="Zoomed-in scan of initial conditions around the figure-eight orbit, which lies in a horizontal band of passing points between b = 0.52 and b = 0.545." loading="lazy" decoding="async" /></a></figure>
+<figure class=""><a href="/assets/images/Figure_8_Precise.png" class="image-popup" title="The finer scan. The horizontal axis is \(a\), from 0.31 to 0.37, and the vertical axis is \(b\), from 0.50 to 0.57.
+"><img src="/assets/images/Figure_8_Precise.png" alt="Zoomed-in scan of initial conditions around the figure-eight orbit, which lies in a horizontal band of passing points between b = 0.52 and b = 0.545." loading="lazy" decoding="async" /></a><figcaption>
+      The finer scan. The horizontal axis is \(a\), from 0.31 to 0.37, and the vertical axis is \(b\), from 0.50 to 0.57.
+
+    </figcaption></figure>
 
 <h2 id="what-the-scan-measured">What the scan measured</h2>
 
@@ -480,7 +484,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. The original had these errors:</p>
+  <p>Revised on 25 October, 11 November and 25 December 2026. The original had these errors:</p>
 
   <ul>
     <li>The initial conditions put the body with velocity \(-2(a, b)\) at \((1, 0)\). The figure-eight values quoted, \((a, b) \approx (0.35, 0.53)\), belong to the standard arrangement with that body at the origin, which the table now gives.</li>
@@ -490,11 +494,11 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
     <li>The limit on the distance was given as 20 from the origin. The figure corresponds to a limit of 100 between two bodies.</li>
   </ul>
 
-  <p>The section on what the scan measured and the note on its cost come from the rerun and were added in the second revision. The first revision still called the points that passed bounded. The title originally ended in “(Part I)”.</p>
+  <p>The section on what the scan measured and the note on its cost come from the rerun and were added in the second revision. The first revision still called the points that passed bounded. The third changed the title, which was “Classifying and Finding New Possible Orbits”.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Numerical Methods" /><category term="Research" /><summary type="html"><![CDATA[A scan over the initial velocities of three equal masses. A rerun shows that 43% of the runs that passed were unbound, and that the failures came from the fixed time step.]]></summary></entry><entry><title type="html">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</title><link href="https://henry-yip.github.io/Figure8Proof/" rel="alternate" type="text/html" title="Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere" /><published>2024-07-17T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/Figure8Proof</id><content type="html" xml:base="https://henry-yip.github.io/Figure8Proof/"><![CDATA[<div class="series-box">
-  <p>Part 9 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
-  <p>Previous: <a href="/Convergence/">Sundman's Power Series Solution to the Three-Body Problem (Part II)</a><br />Next: <a href="/NewOrbits/">Classifying and Finding New Possible Orbits</a></p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Numerical Methods" /><summary type="html"><![CDATA[A scan over the initial velocities of three equal masses. A rerun shows that 43% of the runs that passed were unbound, and that the failures came from the fixed time step.]]></summary></entry><entry><title type="html">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</title><link href="https://henry-yip.github.io/Figure8Proof/" rel="alternate" type="text/html" title="Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere" /><published>2024-07-17T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/Figure8Proof</id><content type="html" xml:base="https://henry-yip.github.io/Figure8Proof/"><![CDATA[<div class="series-box">
+  <p>Part 9 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+  <p>Previous: <a href="/Convergence/">Sundman's Power Series Solution to the Three-Body Problem (Part II)</a><br />Next: <a href="/NewOrbits/">Scanning the Initial Velocities of Three Equal Masses</a></p>
 </div>
 
 <p>This post outlines the proof that the figure-eight orbit exists, following Chenciner and Montgomery. It uses the <a href="/ShapeSphere/">shape sphere</a> together with the direct method of the calculus of variations.</p>
@@ -578,11 +582,19 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <p>The figure below defines the points \(E_i\) on the equator (the collinear configurations with body \(i\) in the middle) and the meridian \(M_1\):</p>
 
-<figure class=""><a href="/assets/images/Shape_Sphere_Points.png" class="image-popup"><img src="/assets/images/Shape_Sphere_Points.png" alt="Shape sphere with the Euler points E1, E2, E3 on the equator and the meridian M1 marked." loading="lazy" decoding="async" /></a></figure>
+<figure class=""><a href="/assets/images/Shape_Sphere_Points.png" class="image-popup" title="\(E_i\): collinear (Euler) points. \(C_i\): two-body collisions. \(L^\pm\): equilateral triangles. Figure 2 of Chenciner and Montgomery (2000).
+"><img src="/assets/images/Shape_Sphere_Points.png" alt="Shape sphere with the Euler points E1, E2, E3 on the equator and the meridian M1 marked." loading="lazy" decoding="async" /></a><figcaption>
+      \(E_i\): collinear (Euler) points. \(C_i\): two-body collisions. \(L^\pm\): equilateral triangles. Figure 2 of Chenciner and Montgomery (2000).
+
+    </figcaption></figure>
 
 <p>Combining the area rule with the symmetries shows that the motion in the plane is periodic and that the three bodies move along the same curve, one third of a period apart:</p>
 
-<figure class=""><a href="/assets/images/Area_Proof.png" class="image-popup"><img src="/assets/images/Area_Proof.png" alt="Diagram of the twelve arcs on the shape sphere and the corresponding phases of the three bodies." loading="lazy" decoding="async" /></a></figure>
+<figure class=""><a href="/assets/images/Area_Proof.png" class="image-popup" title="\(\overline{T} = 12T\) is the period. Figure 3 of Chenciner and Montgomery (2000).
+"><img src="/assets/images/Area_Proof.png" alt="Diagram of the twelve arcs on the shape sphere and the corresponding phases of the three bodies." loading="lazy" decoding="async" /></a><figcaption>
+      \(\overline{T} = 12T\) is the period. Figure 3 of Chenciner and Montgomery (2000).
+
+    </figcaption></figure>
 
 <h3 id="no-extra-loops">No extra loops</h3>
 
@@ -596,8 +608,8 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
   <p>Revised on 25 October and 11 November 2026. The outline stated the key step the wrong way round. It said to show that every collision-free path has a smaller action than the cheapest path with a collision. What the proof needs is one collision-free test path whose action is below a lower bound for all paths with collisions; then the minimiser cannot collide. The outline is rewritten in numbered steps, and the configuration space is written \(X\) instead of \(\chi\). The second revision added the formulas and numerical values of the actions from the paper, the reason the minimiser has zero angular momentum, and the reflection argument that joins the arcs. Previously titled “A Proof of the Existence of the Figure-8 Orbit using Actions and the Shape Sphere”.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[An outline of Chenciner and Montgomery's variational proof: minimise the action over one twelfth of the orbit, rule out collisions, and assemble the figure eight.]]></summary></entry><entry><title type="html">Sundman’s Power Series Solution to the Three-Body Problem (Part II)</title><link href="https://henry-yip.github.io/Convergence/" rel="alternate" type="text/html" title="Sundman’s Power Series Solution to the Three-Body Problem (Part II)" /><published>2024-07-16T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/Convergence</id><content type="html" xml:base="https://henry-yip.github.io/Convergence/"><![CDATA[<div class="series-box">
-  <p>Part 8 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[An outline of Chenciner and Montgomery's variational proof: minimise the action over one twelfth of the orbit, rule out collisions, and assemble the figure eight.]]></summary></entry><entry><title type="html">Sundman’s Power Series Solution to the Three-Body Problem (Part II)</title><link href="https://henry-yip.github.io/Convergence/" rel="alternate" type="text/html" title="Sundman’s Power Series Solution to the Three-Body Problem (Part II)" /><published>2024-07-16T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/Convergence</id><content type="html" xml:base="https://henry-yip.github.io/Convergence/"><![CDATA[<div class="series-box">
+  <p>Part 8 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/Sundman/">Sundman's Power Series Solution to the Three-Body Problem (Part I)</a><br />Next: <a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a></p>
 </div>
 
@@ -676,8 +688,8 @@ S_\tau := \sum_{k=1}^{n} \frac{\tau^{2k-1}}{2k-1} &gt; \frac{9}{20A} .
 
   <p>All are fixed, and the estimate of the number of terms is explained step by step.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Applying Sundman's series to Lagrange's equilateral solution shows why it is impractical: it needs more than 10 to the power 8 million terms for one digit of accuracy.]]></summary></entry><entry><title type="html">Sundman’s Power Series Solution to the Three-Body Problem (Part I)</title><link href="https://henry-yip.github.io/Sundman/" rel="alternate" type="text/html" title="Sundman’s Power Series Solution to the Three-Body Problem (Part I)" /><published>2024-07-12T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/Sundman</id><content type="html" xml:base="https://henry-yip.github.io/Sundman/"><![CDATA[<div class="series-box">
-  <p>Part 7 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Applying Sundman's series to Lagrange's equilateral solution shows why it is impractical: it needs more than 10 to the power 8 million terms for one digit of accuracy.]]></summary></entry><entry><title type="html">Sundman’s Power Series Solution to the Three-Body Problem (Part I)</title><link href="https://henry-yip.github.io/Sundman/" rel="alternate" type="text/html" title="Sundman’s Power Series Solution to the Three-Body Problem (Part I)" /><published>2024-07-12T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/Sundman</id><content type="html" xml:base="https://henry-yip.github.io/Sundman/"><![CDATA[<div class="series-box">
+  <p>Part 7 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/EulerProblemPlots/">Problem of Two Fixed Centres (Part II)</a><br />Next: <a href="/Convergence/">Sundman's Power Series Solution to the Three-Body Problem (Part II)</a></p>
 </div>
 
@@ -787,8 +799,8 @@ S_\tau := \sum_{k=1}^{n} \frac{\tau^{2k-1}}{2k-1} &gt; \frac{9}{20A} .
 
   <p>All are fixed, and the reference now points to the copy on NASA’s Technical Reports Server.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Sundman's 1912 series solves the three-body problem for non-zero angular momentum. How the regularising variable works, and why the series is useless in practice.]]></summary></entry><entry><title type="html">Problem of Two Fixed Centres (Part II)</title><link href="https://henry-yip.github.io/EulerProblemPlots/" rel="alternate" type="text/html" title="Problem of Two Fixed Centres (Part II)" /><published>2024-07-09T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/EulerProblemPlots</id><content type="html" xml:base="https://henry-yip.github.io/EulerProblemPlots/"><![CDATA[<div class="series-box">
-  <p>Part 6 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Sundman's 1912 series solves the three-body problem for non-zero angular momentum. How the regularising variable works, and why the series is useless in practice.]]></summary></entry><entry><title type="html">Problem of Two Fixed Centres (Part II)</title><link href="https://henry-yip.github.io/EulerProblemPlots/" rel="alternate" type="text/html" title="Problem of Two Fixed Centres (Part II)" /><published>2024-07-09T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/EulerProblemPlots</id><content type="html" xml:base="https://henry-yip.github.io/EulerProblemPlots/"><![CDATA[<div class="series-box">
+  <p>Part 6 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/ShapeSphere/">Understanding and Visualising the Shape Sphere</a><br />Next: <a href="/Sundman/">Sundman's Power Series Solution to the Three-Body Problem (Part I)</a></p>
 </div>
 
@@ -851,7 +863,7 @@ x^2 &amp;= \sin^2 \sigma \left(\frac{z^2}{\cos^2 \sigma} - 1\right) = \frac{(z^2
 
 <p>The moving body never passes between the two centres. It stays around one of them, so \(S = \cos\sigma\) covers only part of the interval \([-1, 1]\), whereas the \(\operatorname{sn}\) solution quoted in <a href="/EulerProblem/">part 4</a> sweeps the whole interval.</p>
 
-<p>At the time I read this as a disagreement with the theory. It is not one. This run started from rest, and with two equal centres a body released from rest always stays on its own side: it is a satellite orbit, bound to a single centre. <a href="/TwoBodyProblemNew/">Part 11</a> derives this from the second constant of motion and finds the orbits that pass around both centres, which need an initial velocity.</p>
+<p>At the time I read this as a disagreement with the theory. It is not one. This run started from rest, and with two equal centres a body released from rest stays on its own side (unless it starts exactly halfway between them): it is a satellite orbit, bound to a single centre. <a href="/TwoBodyProblemNew/">Part 11</a> derives this from the second constant of motion and finds the orbits that pass around both centres, which need an initial velocity.</p>
 
 <h2 id="credits">Credits</h2>
 
@@ -861,8 +873,8 @@ x^2 &amp;= \sin^2 \sigma \left(\frac{z^2}{\cos^2 \sigma} - 1\right) = \frac{(z^2
 
   <p>Revised on 25 October and 11 November 2026. The discussion of which branch of \(\arcsin\) to take described \(\sigma\) in the range \(\pi/2 &lt; \sigma &lt; 3\pi/2\), but in these coordinates \(\sigma\) only runs from 0 to \(\pi\). The rule is now stated directly: \(\sigma = \sigma_1\) when \(z \ge 0\) and \(\sigma = \pi - \sigma_1\) when \(z &lt; 0\). The last section originally took the limited range of \(S\) as a disagreement with the theory and suggested giving the fixed centres very large masses instead of holding them in place. Holding them fixed is correct, and the limited range is what a satellite orbit shows.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Converting simulated trajectories from Cartesian to prolate spheroidal coordinates, and why the first results disagreed with the theory.]]></summary></entry><entry><title type="html">Understanding and Visualising the Shape Sphere</title><link href="https://henry-yip.github.io/ShapeSphere/" rel="alternate" type="text/html" title="Understanding and Visualising the Shape Sphere" /><published>2024-07-04T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/ShapeSphere</id><content type="html" xml:base="https://henry-yip.github.io/ShapeSphere/"><![CDATA[<div class="series-box">
-  <p>Part 5 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Converting simulated trajectories from Cartesian to prolate spheroidal coordinates, and why the first results disagreed with the theory.]]></summary></entry><entry><title type="html">Understanding and Visualising the Shape Sphere</title><link href="https://henry-yip.github.io/ShapeSphere/" rel="alternate" type="text/html" title="Understanding and Visualising the Shape Sphere" /><published>2024-07-04T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/ShapeSphere</id><content type="html" xml:base="https://henry-yip.github.io/ShapeSphere/"><![CDATA[<div class="series-box">
+  <p>Part 5 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/EulerProblem/">Problem of Two Fixed Centres (Part I)</a><br />Next: <a href="/EulerProblemPlots/">Problem of Two Fixed Centres (Part II)</a></p>
 </div>
 
@@ -931,8 +943,8 @@ S \cdot (x_1, x_2, x_3) &amp;= (\bar{x}_1, \bar{x}_2, \bar{x}_3).
 
   <p>Revised on 25 October and 11 November 2026. The original called the quotient by rotations, which is homeomorphic to \(\mathbb{R}^3\), the set of oriented similarity classes of triangles. Those are its congruence classes; the similarity classes form the shape sphere. The domain of the Jacobi map was written \(\mathcal{X}\) instead of \(X\), and Hopf was misspelt. The description of the landmarks on the sphere was added, and the paper is now linked on arXiv.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Reducing the planar three-body problem by translations, rotations and scaling: the Jacobi map, the Hopf map, and orbits drawn on the shape sphere.]]></summary></entry><entry><title type="html">Problem of Two Fixed Centres (Part I)</title><link href="https://henry-yip.github.io/EulerProblem/" rel="alternate" type="text/html" title="Problem of Two Fixed Centres (Part I)" /><published>2024-06-28T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/EulerProblem</id><content type="html" xml:base="https://henry-yip.github.io/EulerProblem/"><![CDATA[<div class="series-box">
-  <p>Part 4 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Reducing the planar three-body problem by translations, rotations and scaling: the Jacobi map, the Hopf map, and orbits drawn on the shape sphere.]]></summary></entry><entry><title type="html">Problem of Two Fixed Centres (Part I)</title><link href="https://henry-yip.github.io/EulerProblem/" rel="alternate" type="text/html" title="Problem of Two Fixed Centres (Part I)" /><published>2024-06-28T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/EulerProblem</id><content type="html" xml:base="https://henry-yip.github.io/EulerProblem/"><![CDATA[<div class="series-box">
+  <p>Part 4 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/TwoBodyProblemCont/">Ellipses and the Two-Body Problem</a><br />Next: <a href="/ShapeSphere/">Understanding and Visualising the Shape Sphere</a></p>
 </div>
 
@@ -1002,7 +1014,7 @@ V=-\mu\, \frac{R+\beta b \cos \sigma}{R^2-b^2 \cos ^2 \sigma}, \\
 
 <h2 id="jacobi-elliptic-functions">Jacobi elliptic functions</h2>
 
-<p>The equations of motion separate in these coordinates. Following the book, the equation for \(S = \cos\sigma\) reduces, after a change of independent variable from \(t\) to \(f\), to the form</p>
+<p>The equations of motion separate in these coordinates. For equal masses, and following the book, the equation for \(S = \cos\sigma\) reduces, after a change of independent variable from \(t\) to \(f\), to the form</p>
 
 \[S^{\prime 2}=\left(1-S^2\right)\left(1-k^2 S^2\right),\]
 
@@ -1010,7 +1022,7 @@ V=-\mu\, \frac{R+\beta b \cos \sigma}{R^2-b^2 \cos ^2 \sigma}, \\
 
 \[S=\operatorname{sn}(f+\omega \mid k).\]
 
-<p>Here \(\operatorname{sn}\) is one of the <strong>Jacobi elliptic functions</strong>. Trigonometric functions are defined with reference to a circle, and the Jacobi elliptic functions generalise them to other conic sections, in particular the ellipse.</p>
+<p>Here \(\omega\) is a constant of integration, and <a href="/TwoBodyProblemNew/">part 11</a> gives \(f\) and \(k\) in terms of the constants of motion. The function \(\operatorname{sn}\) is one of the <strong>Jacobi elliptic functions</strong>. Trigonometric functions are defined with reference to a circle, and the Jacobi elliptic functions generalise them to other conic sections, in particular the ellipse.</p>
 
 <p>To verify the solution, use</p>
 
@@ -1037,8 +1049,8 @@ V=-\mu\, \frac{R+\beta b \cos \sigma}{R^2-b^2 \cos ^2 \sigma}, \\
 
   <p>Revised on 25 October and 11 November 2026. Nothing in the results was wrong. The potential now comes with the definitions of \(\mu\) and \(\beta\), and the modulus is written \(k\) instead of \(k_{01}\). The note on the momentum bug moved to <a href="/SymplecticIntegrators/">part 2</a>, where the problem is described.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Euler's three-body problem: a test mass attracted by two fixed masses. Prolate spheroidal coordinates, the Lagrangian, and Jacobi elliptic functions.]]></summary></entry><entry><title type="html">Ellipses and the Two-Body Problem</title><link href="https://henry-yip.github.io/TwoBodyProblemCont/" rel="alternate" type="text/html" title="Ellipses and the Two-Body Problem" /><published>2024-06-27T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/TwoBodyProblemCont</id><content type="html" xml:base="https://henry-yip.github.io/TwoBodyProblemCont/"><![CDATA[<div class="series-box">
-  <p>Part 3 of 11 of <a href="/research/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Euler's three-body problem: a test mass attracted by two fixed masses. Prolate spheroidal coordinates, the Lagrangian, and Jacobi elliptic functions.]]></summary></entry><entry><title type="html">Ellipses and the Two-Body Problem</title><link href="https://henry-yip.github.io/TwoBodyProblemCont/" rel="alternate" type="text/html" title="Ellipses and the Two-Body Problem" /><published>2024-06-27T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/TwoBodyProblemCont</id><content type="html" xml:base="https://henry-yip.github.io/TwoBodyProblemCont/"><![CDATA[<div class="series-box">
+  <p>Part 3 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/SymplecticIntegrators/">Symplectic Integrators</a><br />Next: <a href="/EulerProblem/">Problem of Two Fixed Centres (Part I)</a></p>
 </div>
 
@@ -1137,4 +1149,4 @@ r \leq \frac{\mu}{\alpha^2} = 2a, \\
 
   <p>Revised on 25 October 2026. Nothing in the results was wrong, but the bound \(r \le 2a\) was stated without its derivation, and the derivation of the eccentricity vector stopped before reaching the orbit equation. Both are now complete, with \(\mu = GM\) throughout.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><category term="Research" /><summary type="html"><![CDATA[Polar equations of the ellipse, bound orbits from negative energy, and the Laplace–Runge–Lenz vector, which gives Kepler's first law.]]></summary></entry></feed>
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Polar equations of the ellipse, bound orbits from negative energy, and the Laplace–Runge–Lenz vector, which gives Kepler's first law.]]></summary></entry></feed>

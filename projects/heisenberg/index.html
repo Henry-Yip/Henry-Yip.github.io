@@ -96,6 +96,7 @@
     <a href="/research/">Research</a>
     <a href="/projects/" aria-current="page">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -377,7 +378,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <h3 id="metropolis-against-wolff">Metropolis against Wolff</h3>
 
-<p>Both lattices below start from the same critical configuration, and each gets one sweep’s worth of work per frame.</p>
+<p>Both lattices below are 2D Ising models. They start from the same critical configuration, and each gets one sweep’s worth of work per frame.</p>
 
 <div class="xp-widget" id="race">
   <div class="xp-widget-head"><h3>Metropolis and Wolff at T<sub>c</sub></h3></div>
@@ -432,7 +433,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
   <div class="xp-widget-head"><h3>Binder cumulant crossings</h3>
     <div class="xp-seg" role="group" aria-label="Lattice sizes"><button data-binder="large" aria-pressed="true">L = 48 – 128</button><button data-binder="small" aria-pressed="false">L = 4 – 12</button></div></div>
   <div class="xp-plot"></div>
-  <p class="xp-caption">Brighter curves are larger lattices. The large lattices cross in a narrow window. The small lattices (other tab) were a preliminary check; their crossings drift with L because of the L<sup>−ω</sup> corrections, so I left them out of the final estimate.</p>
+  <p class="xp-caption">Darker curves are larger lattices. The large lattices cross in a narrow window. The small lattices (other tab) were a preliminary check; their crossings drift with L because of the L<sup>−ω</sup> corrections, so I left them out of the final estimate.</p>
 </div>
 
 <p>The five large sizes give ten pairwise crossings. Taking their mean, with a seed bootstrap for the error (section 12),</p>
@@ -450,7 +451,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
   <div class="xp-widget"><div class="xp-widget-head"><h3>Susceptibility at T<sub>c</sub></h3></div><div id="chart-fss-chi"></div></div>
 </div>
 
-<p>The small lattices clearly bend away from the line. I chose the lower cutoff from the fit quality: with \(L_{\min} \le 32\) the reduced \(\chi^2\) was between about 30 and 100, and with \(L_{\min} = 48\) it dropped to about 1.0 and 1.9. Fitting \(L = 48\) to \(256\) gives</p>
+<p>The points for \(L = 16\) to \(32\) are too low. New runs at the same temperature in December 2026 gave higher values for all four, close to the line, so the dip is a fault in the original runs and not a finite-size effect. The fits below use only \(L \ge 48\) and are not affected. I had chosen that cutoff from the fit quality: with \(L_{\min} \le 32\) the reduced \(\chi^2\) was between about 30 and 100, and with \(L_{\min} = 48\) it dropped to about 1.0 and 1.9. Fitting \(L = 48\) to \(256\) gives</p>
 
 \[\frac{\beta}{\nu} = 0.508 \pm 0.012, \qquad \frac{\gamma}{\nu} = 1.991 \pm 0.030,\]
 
@@ -509,7 +510,7 @@ G(L, r) = A_L\left[r^{-(1+\eta)} + (L - r)^{-(1+\eta)}\right] + B_L, \\
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>Spin–spin correlation function at T<sub>c</sub></h3></div>
   <div id="chart-gr"></div>
-  <p class="xp-caption">Points are measurements, brighter for larger lattices. The lines are the joint fit with a single η, drawn over the fit range 8 ≤ r ≤ L/2.</p>
+  <p class="xp-caption">Points are measurements, darker for larger lattices. The lines are the joint fit with a single η, drawn over the fit range 8 ≤ r ≤ L/2.</p>
 </div>
 
 <p>This gives \(\eta = 0.036 \pm 0.022\), within \(0.1\sigma\) of the literature value \(0.0375(5)\). Most of the error comes from the choice of inner cutoff: \(\eta\) moved by about 0.04 as I varied \(r_{\min}\) from 4 to 8. As a cross-check, \(\chi \sim L^{2-\eta}\) on the same lattices gives \(\eta = 0.026 \pm 0.013\).</p>
@@ -604,7 +605,7 @@ p = \frac{\omega \nu}{\beta \delta} \simeq 0.31 ,
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 

@@ -96,6 +96,7 @@
     <a href="/research/">Research</a>
     <a href="/projects/" aria-current="page">Projects</a>
     <a href="/archive/">Archive</a>
+    <a href="/assets/Henry_Yip_CV.pdf">CV</a>
     <a class="xp-search-link" href="/search/" aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
   </nav>
 </header>
@@ -269,7 +270,7 @@
   </tbody>
 </table>
 
-<p>Both codes reproduce the theory to within 0.3 % at every Reynolds number. The largest differences, at \(Re = 8\) and 9, come from the end of the fit, when the disturbance has decayed by a factor of \(e^{12}\) and JAX-CFD’s slightly larger round-off starts to show.</p>
+<p>Both codes reproduce the theory to within 0.3 % at every Reynolds number. The largest difference, for JAX-CFD at \(Re = 8\), comes from the end of the fit, when the disturbance has decayed by a factor of \(e^{12}\) and JAX-CFD’s slightly larger round-off starts to show.</p>
 
 <h2 id="re40"><span class="num">5</span>Chaos at Re = 40</h2>
 
@@ -310,7 +311,7 @@
   </tbody>
 </table>
 
-<p>The standard errors come from splitting each run into 20 blocks of 25 time units. The averages agree within them: the energies differ by 1.6 standard errors and the dissipations by 0.6. In each code the average energy input equals the average dissipation, as it must when the energy is not drifting. The errors are a few per cent because 500 time units hold only a few bursts. The Dedalus run happened to spend 35 time units in strong bursts (dissipation above 0.2 of the laminar value), the JAX-CFD run only 10, which is why its fluctuations are larger.</p>
+<p>The standard errors come from splitting each run into 20 blocks of 25 time units. The averages are consistent: the energies differ by 1.6 standard errors and the dissipations by 0.6. In each code the average energy input equals the average dissipation, as it must when the energy is not drifting. The errors are a few per cent because 500 time units hold only a few bursts. The Dedalus run happened to spend 35 time units in strong bursts (dissipation above 0.2 of the laminar value), the JAX-CFD run only 10, which is why its fluctuations are larger.</p>
 
 <p>The two codes start from the same state and end up with different flows because they discretise the equations differently (section 2). After one time unit their vorticity fields already differ by about \(10^{-7}\) of their size. In a chaotic flow a small difference grows exponentially. Figure 4 shows it growing by a factor of \(e\) about every 15 time units until, by \(t \approx 140\), the two runs are unrelated. Even round-off error alone would do this, given a few hundred more time units. Chaotic simulations can therefore be compared only through their statistics, not snapshot by snapshot.</p>
 
@@ -345,7 +346,7 @@
   <p class="xp-caption">Both runs start from the same random field. After 9.5 time units they differ by 3 % of the size of the field, too little to see.</p>
 </div>
 
-<p>Up to \(t = 9.5\) the total energy agrees to \(10^{-4}\), and the spectra agree to 0.1 % up to \(k = 100\) and to 3 % near the cutoff (switch Figure 5 to \(Re = 2000\)). The fields differ more than at \(Re = 40\) at the start, by \(5\times10^{-4}\) already at \(t = 0.5\). A little over half of that comes from wavenumbers above 170, which JAX-CFD’s 2/3 rule leaves out of the nonlinear term and Dedalus keeps. That part stays at about \(2\times10^{-3}\), while the rest grows as the chaos amplifies it. The spectrum falls by about nine decades between the forcing scale and the cutoff, so the 512 × 512 grid resolves this window, though without much margin.</p>
+<p>Up to \(t = 9.5\) the total energy agrees to \(10^{-4}\), and the spectra agree to 0.1 % up to \(k = 100\) and to 3 % near the cutoff (switch Figure 5 to \(Re = 2000\)). The fields differ more at the start than at \(Re = 40\): by \(5\times10^{-4}\) at \(t = 0.5\) and \(2\times10^{-3}\) at \(t = 1\). Part of this comes from wavenumbers above 170, which JAX-CFD’s 2/3 rule leaves out of the nonlinear term and Dedalus keeps. The rest grows as the chaos amplifies it. The spectrum falls by about nine decades between the forcing scale and the cutoff, so the 512 × 512 grid resolves this window, though without much margin.</p>
 
 <div class="xp-widget" id="separation-2000">
   <div class="xp-widget-head"><h3>How far apart the two codes drift at Re = 2000</h3></div>
@@ -462,7 +463,7 @@
     </div>
 
     <footer class="xp-footer">
-  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/feed.xml">Feed</a></p>
+  <p><a href="mailto:hoyiph@student.ethz.ch">Email</a> · <a href="https://www.linkedin.com/in/henry-yip-100b05222/">LinkedIn</a> · <a href="https://github.com/Henry-Yip">GitHub</a> · <a href="/assets/Henry_Yip_CV.pdf">CV</a> · <a href="/feed.xml">Feed</a></p>
   <p>&copy; 2026 Henry Yip</p>
 </footer>
 
