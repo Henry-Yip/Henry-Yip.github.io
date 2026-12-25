@@ -191,15 +191,15 @@
 
 <h2 id="continuous-model-the-surface-as-a-wave">Continuous model: the surface as a wave</h2>
 
-<p>The second model has no pendulums. It describes the surface as a smooth curve, the height \(\eta(x, t)\) of the surface above its resting level at each point \(x\) across the container, and asks how that curve moves.</p>
+<p>The second model describes the surface as a smooth curve, the height \(\eta(x, t)\) of the surface above its resting level at each point \(x\) across the container, and asks how that curve moves.</p>
 
-<p>The picture is a guitar string. If one part of a string is pulled up, its neighbours pull it back, and the disturbance travels along the string as a wave. A shallow layer of liquid behaves in the same way: where the surface is raised, the extra weight pushes the water underneath sideways, which lowers that part and raises its neighbours. For small motions this gives the wave equation</p>
+<p>If one part of a guitar string is pulled up, its neighbours pull it back, and the disturbance travels along the string as a wave. A shallow layer of liquid behaves in the same way: where the surface is raised, the extra weight pushes the water underneath sideways, which lowers that part and raises its neighbours. For small motions this gives the wave equation</p>
 
 \[\frac{\partial^2 \eta}{\partial t^2} + \gamma\,\frac{\partial \eta}{\partial t} = c^2\,\frac{\partial^2 \eta}{\partial x^2}, \qquad c = \sqrt{gh},\]
 
 <p>where \(h\) is the depth of the liquid and \(\gamma\) accounts for friction. Waves cross the container at speed \(c\).</p>
 
-<p>The shaking comes in through the walls. Water cannot flow through a wall, so when the container is pushed sideways with acceleration \(a(t)\), the surface has to meet each wall with slope \(-a/g\). This is the same tilt that a cup of coffee takes when you carry it forward too quickly. Writing the surface as a sum of modes \(\cos(n\pi x/L)\), where \(L\) is the width of the container, turns each mode into a damped oscillator with natural frequency \(\omega_n = n\pi c/L\), driven by the shaking:</p>
+<p>Water cannot flow through a wall, so when the container is pushed sideways with acceleration \(a(t)\), the surface has to meet each wall with slope \(-a/g\). This is the same tilt that a cup of coffee takes when you carry it forward too quickly. Writing the surface as a sum of modes \(\cos(n\pi x/L)\), where \(L\) is the width of the container, turns each mode into a damped oscillator with natural frequency \(\omega_n = n\pi c/L\), driven by the shaking:</p>
 
 \[\ddot q_n + \gamma\,\dot q_n + \omega_n^2\, q_n = \frac{4h}{L}\,a(t), \qquad n = 1, 3, 5, \ldots\]
 
@@ -225,7 +225,7 @@
 
 <h2 id="credits">Credits</h2>
 
-<p>This began as a group research project at the Edinburgh Scientific Researchers Association with Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen, whom I thank for their work on it. In October 2026 I redid the calculations and simulations on this page; the parameter values in them are illustrative.</p>
+<p>I thank Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen for their work on the original group project. In October 2026 I redid the calculations and simulations on this page; the parameter values in them are illustrative.</p>
 
 <div class="revision" id="revision">
 

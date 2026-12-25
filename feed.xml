@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://henry-yip.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://henry-yip.github.io/" rel="alternate" type="text/html" /><updated>2026-12-25T09:47:14+00:00</updated><id>https://henry-yip.github.io/feed.xml</id><title type="html">Henry Yip</title><subtitle>Henry Yip, MSc Physics student at ETH Zürich: tropical cyclones, atmospheric modelling, machine learning for weather prediction and computational physics.</subtitle><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><entry><title type="html">The Barnes–Hut Algorithm</title><link href="https://henry-yip.github.io/BarnesHut/" rel="alternate" type="text/html" title="The Barnes–Hut Algorithm" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-11-16T00:00:00+00:00</updated><id>https://henry-yip.github.io/BarnesHut</id><content type="html" xml:base="https://henry-yip.github.io/BarnesHut/"><![CDATA[<p>Today we are looking at the Barnes–Hut algorithm, the trick behind many gravity simulations of galaxies and of the large-scale structure of the universe. I wrote one in Python (compiled with Numba, otherwise we would be here all day), tested it against the exact answer, and checked whether it really is as fast as people say.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://henry-yip.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://henry-yip.github.io/" rel="alternate" type="text/html" /><updated>2026-12-25T10:22:41+00:00</updated><id>https://henry-yip.github.io/feed.xml</id><title type="html">Henry Yip</title><subtitle>Henry Yip, MSc Physics student at ETH Zürich: tropical cyclones, atmospheric modelling, machine learning for weather prediction and computational physics.</subtitle><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><entry><title type="html">The Barnes–Hut Algorithm</title><link href="https://henry-yip.github.io/BarnesHut/" rel="alternate" type="text/html" title="The Barnes–Hut Algorithm" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-11-16T00:00:00+00:00</updated><id>https://henry-yip.github.io/BarnesHut</id><content type="html" xml:base="https://henry-yip.github.io/BarnesHut/"><![CDATA[<p>Today we are looking at the Barnes–Hut algorithm, the trick behind many gravity simulations of galaxies and of the large-scale structure of the universe. I wrote one in Python (compiled with Numba, otherwise we would be here all day), tested it against the exact answer, and checked whether it really is as fast as people say.</p>
 
 <h2 id="the-problem-with-direct-summation">The problem with direct summation</h2>
 
@@ -85,7 +85,7 @@
 
 <p>The bound is generous: for \(\theta = 0.5\) it allows 1,742 cells per level, while my code needed about 2,100 interactions per particle in total for a million particles of the Plummer sphere below, in a tree 17 levels deep.</p>
 
-<h3 id="when-it-fails">When it fails</h3>
+<h3 id="worst-case">Worst case</h3>
 
 <p>The proof needs \(D\) to grow like \(\log N\). This is true for random points, and for realistic star clusters, but not in general. Put particle \(k\) at \(x = 2^{-k}\) on a line: every split separates only one particle from the rest, the tree has \(N\) levels, and building it costs about \(N^2/2\). So “\(O(N \log N)\)” really means “\(O(N \log N)\) unless the particles are absurdly clustered”. Also \(C(\theta)\) blows up as \(\theta \to 0\), which is just the statement that \(\theta = 0\) is direct summation again.</p>
 
@@ -180,7 +180,7 @@
 <ul>
   <li>The error grows a bit faster than \(\theta^2\): between \(\theta = 0.2\) and \(0.8\) the median goes like \(\theta^{2.8}\) (and like \(\theta^{2.7}\) for the uniform cube, so it is not just the dense core). Each cell on its own is only wrong by about \(\theta^2\), so the steeper growth has to come from how the errors of many cells add up. I have not worked out the exponent properly.</li>
   <li>A small \(\theta\) is pointless at this size. At \(\theta = 0.1\) the tree does about as many interactions per particle (24,144) as direct summation does pairs per particle (25,000, thanks to Newton’s third law), and each of its interactions costs more because of the walk. It breaks even at about \(\theta = 0.25\).</li>
-  <li>The worst particles are much worse than the median: at \(\theta = 0.5\) the worst one is off by 3%. The 50 worst sit in the core of the cluster (median distance 0.13 from the centre, against 1.3 for all particles). Two things combine there: the net force is about 2.5 times smaller than typical, because the pulls from all sides nearly cancel, and the absolute error is about seven times larger, I think because that is where the cluster is densest.</li>
+  <li>The worst particles are much worse than the median: at \(\theta = 0.5\) the worst one is off by 3%. The 50 worst sit in the core of the cluster (median distance 0.13 from the centre, against 1.3 for all particles). There the net force is about 2.5 times smaller than typical, because the pulls from all sides nearly cancel, and the absolute error is about seven times larger, I think because that is where the cluster is densest.</li>
 </ul>
 
 <h3 id="run-time-against-n">Run time against N</h3>
@@ -231,13 +231,13 @@
 <ul>
   <li>Direct summation follows \(N^2\) exactly: the slope on the log-log plot is 2.00.</li>
   <li>Below somewhere between 5,000 and 10,000 particles direct summation wins (a simple double loop is hard to beat). At a million particles the tree is about 54 times faster.</li>
-  <li>Every time \(N\) is multiplied by 10, the interactions per particle go up by a roughly constant amount, which is exactly what \(\log N\) growth looks like: about 224 more per factor of 10 for the uniform cube. For the Plummer sphere it is about 650 per factor of 10 up to \(N = 10^5\), and only 398 from \(10^5\) to \(10^6\).</li>
-  <li>The run time of the tree grows with a log-log slope of 1.21, more than pure \(N \log N\) (1.09 in this range). About half of the extra is the algorithm itself: the total number of interactions grows with a slope of 1.15, because the count per particle is \(a \log N + b\) with a negative \(b\). The other half is memory. My particles are stored in random order, so one particle after the next walks a different part of the tree, and once the tree no longer fits in the processor’s cache the time per interaction rises, from 7.5 ns at \(N = 10^4\) to 10 ns at \(N = 10^6\). Visiting the particles in the order of the tree instead keeps it at about 6 ns, and the million-particle walk drops from 21 s to 12 s. So the algorithm is \(N \log N\), but my first version was not very kind to the computer!</li>
+  <li>Every time \(N\) is multiplied by 10, the interactions per particle go up by a roughly constant amount, as expected for \(\log N\) growth: about 224 more per factor of 10 for the uniform cube. For the Plummer sphere it is about 650 per factor of 10 up to \(N = 10^5\), and only 398 from \(10^5\) to \(10^6\).</li>
+  <li>The run time of the tree grows with a log-log slope of 1.21, more than pure \(N \log N\) (1.09 in this range). About half of the extra is the algorithm itself: the total number of interactions grows with a slope of 1.15, because the count per particle is \(a \log N + b\) with a negative \(b\). The rest comes from memory access: my particles are stored in random order, so one particle after the next walks a different part of the tree, and once the tree no longer fits in the processor’s cache the time per interaction rises, from 7.5 ns at \(N = 10^4\) to 10 ns at \(N = 10^6\). Visiting the particles in the order of the tree instead keeps it at about 6 ns, and the million-particle walk drops from 21 s to 12 s. So the algorithm is \(N \log N\), but my first version was not very kind to the computer!</li>
 </ul>
 
-<h2 id="is-this-verifiable">Is this verifiable?</h2>
+<h2 id="checks">Checks</h2>
 
-<p>Yes, and that was the point of setting it up like this. From the strongest check to the weakest:</p>
+<p>From the strongest check to the weakest:</p>
 
 <ol>
   <li>The accuracy is measured against the exact answer for the same particles, so the error table is not an estimate.</li>
@@ -249,7 +249,7 @@
 
 <p>Direct summation costs \(N(N-1)/2\) pair interactions. It is exact, and for fewer than a few thousand particles it is also the fastest. Barnes–Hut costs \(O(N \log N)\), as long as the particles are not absurdly clustered, in exchange for a small error that \(\theta\) controls. An opening angle of about 0.5 is a sensible choice: a median error of 0.1%, a worst particle off by 3%, and a speed-up that keeps growing with \(N\). At 0.7 the median is still only 0.3%, but the worst particle is off by 12%.</p>
 
-<p>Two things would make it better that I did not do here: storing the quadrupole moment of every cell (more accurate for the same \(\theta\)), and the fast multipole method of Greengard and Rokhlin (1987), which brings the cost down to \(O(N)\).</p>
+<p>I did not store the quadrupole moment of every cell, which would be more accurate for the same \(\theta\), or try the fast multipole method of Greengard and Rokhlin (1987), which brings the cost down to \(O(N)\).</p>
 
 <h2 id="references">References</h2>
 
@@ -325,7 +325,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
     </figcaption></figure>
 
-<h2 id="why-a-body-released-from-rest-stays-on-one-side">Why a body released from rest stays on one side</h2>
+<h2 id="bodies-released-from-rest">Bodies released from rest</h2>
 
 <p>For equal masses, the equation for \(S\) from part 4 can be written with these two constants. Let \(R\) be the mean of the distances to the two centres, so that \(S = x/R\), and let \(f\) be the variable defined by \(df = dt/(R^2 - d^2 S^2)\). Then</p>
 
@@ -444,7 +444,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
     </figcaption></figure>
 
-<h2 id="what-the-scan-measured">What the scan measured</h2>
+<h2 id="running-the-scan-again">Running the scan again</h2>
 
 <p>In November 2026 I ran the scan again, this time recording the energy of every run. The first figure is reproduced, with 97% of the plotted area in common, when a run is stopped once two bodies are more than 100 apart. In 2024 I quoted the limit as 20 from the origin; with that limit the outer band would be missing, so the figure was made with the larger one.</p>
 
@@ -458,7 +458,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <p>So outside the circle the scan measured how quickly unbound systems separate, and inside it whether a fixed step survived the close encounters. The band around the figure-eight is the part that holds up. At the nearest grid point, \((0.35, 0.53)\), no two bodies are ever more than 2.01 apart and the energy varies by \(2.5 \times 10^{-12}\) of its value.</p>
 
-<h2 id="why-a-distance-limit-is-not-enough">Why a distance limit is not enough</h2>
+<h2 id="the-problem-with-a-distance-limit">The problem with a distance limit</h2>
 
 <p>Even with exact integration, a distance limit cannot separate bound motion from escape. In the two-body problem, negative energy forces a bounded orbit. With three bodies, two of them can form a tight binary whose potential energy is arbitrarily negative, which leaves the third body enough energy to travel arbitrarily far, and possibly return, while the total energy stays negative. With unit masses and \(G = 1\), the potential energy is</p>
 
@@ -526,19 +526,19 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <p>and \(H^1\) consists of paths that, together with their time derivatives, are square integrable, which is the right setting for the direct method. Throughout, \(T\) is the duration of this arc, one twelfth of the period of the final orbit.</p>
 
-<p>The conditions at the two ends do not change when the triangle is rotated, so a minimiser can be taken to have zero angular momentum: any rotation of the triangle along the way adds kinetic energy without changing \(U\). The problem then lives in the space of triangles up to rotation, which is \(\mathbb{R}^3\), a cone over the shape sphere with the size of the triangle as the radial direction.</p>
+<p>The conditions at the two ends do not change when the triangle is rotated, so a minimiser can be taken to have zero angular momentum: any rotation of the triangle along the way adds kinetic energy without changing \(U\). The problem can then be studied in the space of triangles up to rotation, which is \(\mathbb{R}^3\), a cone over the shape sphere with the size of the triangle as the radial direction.</p>
 
 <p>That a minimiser exists is standard. The difficulty is that for Newton’s \(1/r\) potential a path that runs into a collision still has finite action, so nothing so far prevents the minimiser from being such a path.</p>
 
 <h2 id="step-2-the-minimiser-has-no-collisions">Step 2: the minimiser has no collisions</h2>
 
-<h3 id="collisions-are-expensive">Collisions are expensive</h3>
+<h3 id="lower-bound-for-paths-with-collisions">Lower bound for paths with collisions</h3>
 
 <p>If a path in \(\Lambda\) has a collision (double or triple), its action is at least \(A_2\), where \(A_2\) is the action of the collinear two-body solution in which two unit masses start at collision and come to rest a time \(T\) later, with the centre of mass fixed. The reason is that removing the third mass can only lower the action, and for two bodies a theorem of Gordon identifies the cheapest path with a collision. Explicitly,</p>
 
 \[A_2 = \frac{3}{2}\left(\frac{\pi^2\, T}{2}\right)^{1/3} .\]
 
-<h3 id="a-cheaper-test-path">A cheaper test path</h3>
+<h3 id="a-test-path-without-collisions">A test path without collisions</h3>
 
 <p>The test path keeps the moment of inertia fixed at a value \(I_0\) and moves at constant speed along the level curve of \(U\) through the Euler configuration, from the Euler configuration to the isosceles one. Its length is \(\ell_0 \sqrt{I_0}\), where \(\ell_0\), the <em>Euler equipotential length</em>, is the length of the same curve on the shape sphere \(I = 1\). Both terms of the action are constant along this path, and choosing \(I_0\) to minimise their sum gives</p>
 
@@ -710,7 +710,7 @@ S_\tau := \sum_{k=1}^{n} \frac{\tau^{2k-1}}{2k-1} &gt; \frac{9}{20A} .
 
 <h2 id="the-regularising-variable-w">The regularising variable \(w\)</h2>
 
-<h3 id="where-the-singularities-come-from">Where the singularities come from</h3>
+<h3 id="how-singularities-arise">How singularities arise</h3>
 
 <p>The variable \(u\) regularises a collision between one particular pair of bodies, say \(m_0\) and \(m_1\). The equations of motion contain terms such as \(1/r_0\) and \(1/r_1\), where the \(r_i\) are mutual distances, so a collision involving a <em>different</em> pair still produces a singularity. We need a variable that treats all three pairs symmetrically.</p>
 
@@ -754,9 +754,9 @@ S_\tau := \sum_{k=1}^{n} \frac{\tau^{2k-1}}{2k-1} &gt; \frac{9}{20A} .
 
 <p>and the coordinates become power series in \(\tau\) that converge for \(\lvert\tau\rvert &lt; 1\). The whole real time axis, \(-\infty &lt; w &lt; \infty\), corresponds to the real interval \(-1 &lt; \tau &lt; 1\).</p>
 
-<p>This is also the source of the slow convergence: late times are squeezed towards the boundary \(\lvert\tau\rvert = 1\) of the disc of convergence, where power series converge very slowly.</p>
+<p>This is also the source of the slow convergence: late times are mapped close to the boundary \(\lvert\tau\rvert = 1\) of the disc of convergence, where power series converge very slowly.</p>
 
-<h3 id="when-does-it-work">When does it work?</h3>
+<h3 id="condition-on-the-angular-momentum">Condition on the angular momentum</h3>
 
 <p>The series exist whenever the total angular momentum is non-zero,</p>
 
@@ -873,7 +873,7 @@ x^2 &amp;= \sin^2 \sigma \left(\frac{z^2}{\cos^2 \sigma} - 1\right) = \frac{(z^2
 
   <p>Revised on 25 October and 11 November 2026. The discussion of which branch of \(\arcsin\) to take described \(\sigma\) in the range \(\pi/2 &lt; \sigma &lt; 3\pi/2\), but in these coordinates \(\sigma\) only runs from 0 to \(\pi\). The rule is now stated directly: \(\sigma = \sigma_1\) when \(z \ge 0\) and \(\sigma = \pi - \sigma_1\) when \(z &lt; 0\). The last section originally took the limited range of \(S\) as a disagreement with the theory and suggested giving the fixed centres very large masses instead of holding them in place. Holding them fixed is correct, and the limited range is what a satellite orbit shows.</p>
 
-</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Converting simulated trajectories from Cartesian to prolate spheroidal coordinates, and why the first results disagreed with the theory.]]></summary></entry><entry><title type="html">Understanding and Visualising the Shape Sphere</title><link href="https://henry-yip.github.io/ShapeSphere/" rel="alternate" type="text/html" title="Understanding and Visualising the Shape Sphere" /><published>2024-07-04T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/ShapeSphere</id><content type="html" xml:base="https://henry-yip.github.io/ShapeSphere/"><![CDATA[<div class="series-box">
+</div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Converting simulated trajectories from Cartesian to prolate spheroidal coordinates and comparing them with the theory.]]></summary></entry><entry><title type="html">Understanding and Visualising the Shape Sphere</title><link href="https://henry-yip.github.io/ShapeSphere/" rel="alternate" type="text/html" title="Understanding and Visualising the Shape Sphere" /><published>2024-07-04T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/ShapeSphere</id><content type="html" xml:base="https://henry-yip.github.io/ShapeSphere/"><![CDATA[<div class="series-box">
   <p>Part 5 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/EulerProblem/">Problem of Two Fixed Centres (Part I)</a><br />Next: <a href="/EulerProblemPlots/">Problem of Two Fixed Centres (Part II)</a></p>
 </div>
@@ -924,7 +924,7 @@ S \cdot (x_1, x_2, x_3) &amp;= (\bar{x}_1, \bar{x}_2, \bar{x}_3).
 
 <h2 id="the-figure-eight-on-the-shape-sphere">The figure-eight on the shape sphere</h2>
 
-<p>The sphere has a few landmarks. The collinear configurations form a great circle, the equator. The two poles are the equilateral triangles, one for each orientation. Three points on the equator, \(120^\circ\) apart, are the collisions of two bodies, and halfway between them are the three Euler configurations, in which one body sits at the midpoint of the other two.</p>
+<p>On the sphere, the collinear configurations form a great circle, the equator. The two poles are the equilateral triangles, one for each orientation. Three points on the equator, \(120^\circ\) apart, are the collisions of two bodies, and halfway between them are the three Euler configurations, in which one body sits at the midpoint of the other two.</p>
 
 <p>The figure-eight orbit crosses the equator six times in each period, always at an Euler configuration, and stays well away from the collision points:</p>
 
@@ -1047,7 +1047,7 @@ V=-\mu\, \frac{R+\beta b \cos \sigma}{R^2-b^2 \cos ^2 \sigma}, \\
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. Nothing in the results was wrong. The potential now comes with the definitions of \(\mu\) and \(\beta\), and the modulus is written \(k\) instead of \(k_{01}\). The note on the momentum bug moved to <a href="/SymplecticIntegrators/">part 2</a>, where the problem is described.</p>
+  <p>Revised on 25 October and 11 November 2026. The potential now comes with the definitions of \(\mu\) and \(\beta\), and the modulus is written \(k\) instead of \(k_{01}\). The note on the momentum bug moved to <a href="/SymplecticIntegrators/">part 2</a>, where the problem is described.</p>
 
 </div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Euler's three-body problem: a test mass attracted by two fixed masses. Prolate spheroidal coordinates, the Lagrangian, and Jacobi elliptic functions.]]></summary></entry><entry><title type="html">Ellipses and the Two-Body Problem</title><link href="https://henry-yip.github.io/TwoBodyProblemCont/" rel="alternate" type="text/html" title="Ellipses and the Two-Body Problem" /><published>2024-06-27T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/TwoBodyProblemCont</id><content type="html" xml:base="https://henry-yip.github.io/TwoBodyProblemCont/"><![CDATA[<div class="series-box">
   <p>Part 3 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
@@ -1133,7 +1133,7 @@ r \leq \frac{\mu}{\alpha^2} = 2a, \\
 
 \[r = \frac{C^2/\mu}{1 + e\cos\theta},\]
 
-<p>which is exactly the polar equation of a conic with a focus at the origin, semi-latus rectum \(p = C^2/\mu\) and eccentricity \(e = \lvert\mathbf{e}\rvert\). Bound orbits (\(e&lt;1\)) are ellipses: this is <strong>Kepler’s first law</strong>. The eccentricity vector points from the focus towards the point of closest approach.</p>
+<p>which is the polar equation of a conic with a focus at the origin, semi-latus rectum \(p = C^2/\mu\) and eccentricity \(e = \lvert\mathbf{e}\rvert\). Bound orbits (\(e&lt;1\)) are ellipses: this is <strong>Kepler’s first law</strong>. The eccentricity vector points from the focus towards the point of closest approach.</p>
 
 <p>The second and third laws are derived in <a href="/KeplerVirial/">my post on Kepler’s third law</a>.</p>
 
@@ -1147,6 +1147,6 @@ r \leq \frac{\mu}{\alpha^2} = 2a, \\
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October 2026. Nothing in the results was wrong, but the bound \(r \le 2a\) was stated without its derivation, and the derivation of the eccentricity vector stopped before reaching the orbit equation. Both are now complete, with \(\mu = GM\) throughout.</p>
+  <p>Revised on 25 October 2026. The bound \(r \le 2a\) was stated without its derivation, and the derivation of the eccentricity vector stopped before reaching the orbit equation. Both are now complete, with \(\mu = GM\) throughout.</p>
 
 </div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Polar equations of the ellipse, bound orbits from negative energy, and the Laplace–Runge–Lenz vector, which gives Kepler's first law.]]></summary></entry></feed>

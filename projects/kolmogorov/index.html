@@ -328,13 +328,13 @@
   <p class="xp-caption">How the kinetic energy is spread over wavenumber k, so over length scales 2π/k. At Re = 40 it is averaged over t = 100 to 600, at Re = 2000 over t = 5, 6, 7, 8 and 9. The vertical line marks the 2/3 cutoff that JAX-CFD applies to the nonlinear term; beyond it JAX-CFD’s spectrum falls away, because those wavenumbers receive no energy from the nonlinear term.</p>
 </div>
 
-<p>At \(Re = 40\) the spectra lie close together on this scale, though not exactly: they differ by up to 70 % at \(k = 2\) and 3 and by up to a factor of 8 far out in the tail, which the strongest bursts dominate. These differences are sampling, not a disagreement between the codes: the two halves of the Dedalus run differ from each other by more, by a factor of 4.7 at \(k = 2\). The spectrum has fallen by 14 decades at \(k = 40\), so a 128 × 128 grid resolves this flow with plenty to spare.</p>
+<p>At \(Re = 40\) the spectra lie close together on this scale, though not exactly: they differ by up to 70 % at \(k = 2\) and 3 and by up to a factor of 8 far out in the tail, which the strongest bursts dominate. These differences come from sampling: the two halves of the Dedalus run differ from each other by more, by a factor of 4.7 at \(k = 2\). The spectrum has fallen by 14 decades at \(k = 40\), so a 128 × 128 grid resolves this flow with plenty to spare.</p>
 
 <h2 id="re2000"><span class="num">6</span>Turbulence at Re = 2000</h2>
 
 <p>At \(Re = 2000\) the flow is turbulent, with filaments of vorticity far thinner than the forcing bands, so I used a 512 × 512 grid and a time step of 0.001. A statistically steady state at this Reynolds number takes thousands of time units to form, because energy collects in the largest scales and viscosity removes it only slowly. On one CPU thread, 2000 time units would take Dedalus about a week. Instead, both codes start from the same random field, with root-mean-square velocity 1 and typical wavenumber 6, and run for 10 time units.</p>
 
-<p>Dedalus did not finish: with the same fixed time step as JAX-CFD it became unstable at \(t = 9.7\), once the fastest velocity had grown above 6. This is a property of the schemes, not a bug. An explicit step for advection is stable only while \(\Delta t\, u_{\max}\, k_{\max}\) stays below a limit set by the scheme. That limit is 1.57 for the explicit part of Dedalus’s RK443 and 3.34 for JAX-CFD’s five-stage scheme. Dedalus’s nonlinear term also reaches wavenumber 256 instead of 170, because it pads rather than truncating. At \(t = 9.5\) the product was 1.62 for Dedalus, just past its limit, and 1.08 for JAX-CFD. In normal use Dedalus would shrink its step as the flow sped up, using its CFL tool. On this problem JAX-CFD can therefore take steps about three times longer. I compare the two runs up to \(t = 9.5\), where both are clean: the energy and dissipation agree to within \(10^{-4}\) until the moment Dedalus fails, and its spectrum shows no build-up before it.</p>
+<p>Dedalus did not finish: with the same fixed time step as JAX-CFD it became unstable at \(t = 9.7\), once the fastest velocity had grown above 6. An explicit step for advection is stable only while \(\Delta t\, u_{\max}\, k_{\max}\) stays below a limit set by the scheme. That limit is 1.57 for the explicit part of Dedalus’s RK443 and 3.34 for JAX-CFD’s five-stage scheme. Dedalus’s nonlinear term also reaches wavenumber 256 instead of 170, because it pads rather than truncating. At \(t = 9.5\) the product was 1.62 for Dedalus, just past its limit, and 1.08 for JAX-CFD. In normal use Dedalus would shrink its step as the flow sped up, using its CFL tool. On this problem JAX-CFD can therefore take steps about three times longer. I compare the two runs up to \(t = 9.5\), where both are clean: the energy and dissipation agree to within \(10^{-4}\) until the moment Dedalus fails, and its spectrum shows no build-up before it.</p>
 
 <div class="xp-widget" id="re2000-fields">
   <div class="xp-widget-head"><h3>Vorticity at Re = 2000 and t = 9.5, 512 × 512</h3></div>
@@ -436,17 +436,17 @@
   </tbody>
 </table>
 
-<p>With finite differences, the same gradient would need two runs for each of the 4096 directions. This is what makes gradient-based methods practical: finding unstable periodic orbits by minimising how far a flow is from repeating itself, as Page and coworkers did, fitting initial states to observations, or training a neural network inside the solver. Dedalus 3.0, the version I used, does not differentiate its solvers automatically; a gradient there needs an adjoint solver, written and checked separately.</p>
+<p>With finite differences, the same gradient would need two runs for each of the 4096 directions. Such gradients are used to find unstable periodic orbits by minimising how far a flow is from repeating itself, as Page and coworkers did, to fit initial states to observations, and to train neural networks inside the solver. Dedalus 3.0, the version I used, does not differentiate its solvers automatically; a gradient there needs an adjoint solver, written and checked separately.</p>
 
 <h2 id="verdict"><span class="num">9</span>Summary</h2>
 
-<p>Both codes agree with the exact solution, with linear theory and with each other’s statistics, so the choice depends on the problem.</p>
+<p>Both codes agree with the exact solution, with linear theory and with each other’s statistics.</p>
 
-<p>JAX-CFD is the better tool for flows in periodic boxes when you need many or long runs, GPUs, gradients, or a coupling to machine learning. On one CPU thread it was 6 to 17 times faster per step here, and it tolerated a longer step.</p>
+<p>For flows in periodic boxes I would use JAX-CFD, above all for many or long runs, on GPUs, or when gradients or machine learning are needed. On one CPU thread it was 6 to 17 times faster per step here, and it tolerated a longer step.</p>
 
-<p>Dedalus is the better tool when the problem is not a periodic box or not a standard equation: walls, discs or spheres, rotation, stratification, magnetic fields or extra fields, all typed in as equations. It scales across many cores with MPI. Writing the equations out as text also makes some mistakes harder, such as the misplaced forcing in section 3.</p>
+<p>I would use Dedalus when the problem is not a periodic box or not a standard equation: walls, discs or spheres, rotation, stratification, magnetic fields or extra fields, all typed in as equations. It scales across many cores with MPI. Writing the equations out as text also makes some mistakes harder, such as the misplaced forcing in section 3.</p>
 
-<p>For my project, a periodic box with many long runs, JAX-CFD was the natural choice, and its gradients make the optimisation methods used in this field available directly.</p>
+<p>My project needed many long runs in a periodic box, which suits JAX-CFD, and its gradients can be used directly in the optimisation methods of this field.</p>
 
 <h2 id="references"><span class="num">10</span>References</h2>
 

@@ -142,7 +142,7 @@
           </div>
         </section>
         <main class="xp-article" id="xp-main">
-          <p>Convolution is the basic operation behind blurring, sharpening and edge detection in image processing. 3Blue1Brown explains the mathematics and intuition beautifully:</p>
+          <p>Convolution is the basic operation behind blurring, sharpening and edge detection in image processing. This video by 3Blue1Brown explains the mathematics and the intuition:</p>
 
 <!-- Courtesy of embedresponsively.com -->
 
@@ -178,7 +178,7 @@
 
 <h2 id="the-code">The code</h2>
 
-<p>The steps follow the convolution theorem. The key is to filter each colour channel separately and recombine the channels at the end.</p>
+<p>The steps follow the convolution theorem. Each colour channel is filtered separately, and the channels are recombined at the end.</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
 <span class="kn">import</span> <span class="n">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
@@ -270,7 +270,7 @@
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 25 December 2026. The code shifted the filtered image by one pixel in each direction, because the padded kernel was not centred on the origin; this is fixed. The introduction is rewritten, the notation is simpler and the video is embedded properly. Previously titled “Image Processing using Python and Convolution Theorem”.</p>
+  <p>Revised on 25 October and 25 December 2026. The code shifted the filtered image by one pixel in each direction, because the padded kernel was not centred on the origin; this is fixed. The introduction is also rewritten. Previously titled “Image Processing using Python and Convolution Theorem”.</p>
 
 </div>
 

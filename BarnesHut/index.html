@@ -229,7 +229,7 @@
 
 <p>The bound is generous: for \(\theta = 0.5\) it allows 1,742 cells per level, while my code needed about 2,100 interactions per particle in total for a million particles of the Plummer sphere below, in a tree 17 levels deep.</p>
 
-<h3 id="when-it-fails">When it fails</h3>
+<h3 id="worst-case">Worst case</h3>
 
 <p>The proof needs \(D\) to grow like \(\log N\). This is true for random points, and for realistic star clusters, but not in general. Put particle \(k\) at \(x = 2^{-k}\) on a line: every split separates only one particle from the rest, the tree has \(N\) levels, and building it costs about \(N^2/2\). So “\(O(N \log N)\)” really means “\(O(N \log N)\) unless the particles are absurdly clustered”. Also \(C(\theta)\) blows up as \(\theta \to 0\), which is just the statement that \(\theta = 0\) is direct summation again.</p>
 
@@ -324,7 +324,7 @@
 <ul>
   <li>The error grows a bit faster than \(\theta^2\): between \(\theta = 0.2\) and \(0.8\) the median goes like \(\theta^{2.8}\) (and like \(\theta^{2.7}\) for the uniform cube, so it is not just the dense core). Each cell on its own is only wrong by about \(\theta^2\), so the steeper growth has to come from how the errors of many cells add up. I have not worked out the exponent properly.</li>
   <li>A small \(\theta\) is pointless at this size. At \(\theta = 0.1\) the tree does about as many interactions per particle (24,144) as direct summation does pairs per particle (25,000, thanks to Newton’s third law), and each of its interactions costs more because of the walk. It breaks even at about \(\theta = 0.25\).</li>
-  <li>The worst particles are much worse than the median: at \(\theta = 0.5\) the worst one is off by 3%. The 50 worst sit in the core of the cluster (median distance 0.13 from the centre, against 1.3 for all particles). Two things combine there: the net force is about 2.5 times smaller than typical, because the pulls from all sides nearly cancel, and the absolute error is about seven times larger, I think because that is where the cluster is densest.</li>
+  <li>The worst particles are much worse than the median: at \(\theta = 0.5\) the worst one is off by 3%. The 50 worst sit in the core of the cluster (median distance 0.13 from the centre, against 1.3 for all particles). There the net force is about 2.5 times smaller than typical, because the pulls from all sides nearly cancel, and the absolute error is about seven times larger, I think because that is where the cluster is densest.</li>
 </ul>
 
 <h3 id="run-time-against-n">Run time against N</h3>
@@ -375,13 +375,13 @@
 <ul>
   <li>Direct summation follows \(N^2\) exactly: the slope on the log-log plot is 2.00.</li>
   <li>Below somewhere between 5,000 and 10,000 particles direct summation wins (a simple double loop is hard to beat). At a million particles the tree is about 54 times faster.</li>
-  <li>Every time \(N\) is multiplied by 10, the interactions per particle go up by a roughly constant amount, which is exactly what \(\log N\) growth looks like: about 224 more per factor of 10 for the uniform cube. For the Plummer sphere it is about 650 per factor of 10 up to \(N = 10^5\), and only 398 from \(10^5\) to \(10^6\).</li>
-  <li>The run time of the tree grows with a log-log slope of 1.21, more than pure \(N \log N\) (1.09 in this range). About half of the extra is the algorithm itself: the total number of interactions grows with a slope of 1.15, because the count per particle is \(a \log N + b\) with a negative \(b\). The other half is memory. My particles are stored in random order, so one particle after the next walks a different part of the tree, and once the tree no longer fits in the processor’s cache the time per interaction rises, from 7.5 ns at \(N = 10^4\) to 10 ns at \(N = 10^6\). Visiting the particles in the order of the tree instead keeps it at about 6 ns, and the million-particle walk drops from 21 s to 12 s. So the algorithm is \(N \log N\), but my first version was not very kind to the computer!</li>
+  <li>Every time \(N\) is multiplied by 10, the interactions per particle go up by a roughly constant amount, as expected for \(\log N\) growth: about 224 more per factor of 10 for the uniform cube. For the Plummer sphere it is about 650 per factor of 10 up to \(N = 10^5\), and only 398 from \(10^5\) to \(10^6\).</li>
+  <li>The run time of the tree grows with a log-log slope of 1.21, more than pure \(N \log N\) (1.09 in this range). About half of the extra is the algorithm itself: the total number of interactions grows with a slope of 1.15, because the count per particle is \(a \log N + b\) with a negative \(b\). The rest comes from memory access: my particles are stored in random order, so one particle after the next walks a different part of the tree, and once the tree no longer fits in the processor’s cache the time per interaction rises, from 7.5 ns at \(N = 10^4\) to 10 ns at \(N = 10^6\). Visiting the particles in the order of the tree instead keeps it at about 6 ns, and the million-particle walk drops from 21 s to 12 s. So the algorithm is \(N \log N\), but my first version was not very kind to the computer!</li>
 </ul>
 
-<h2 id="is-this-verifiable">Is this verifiable?</h2>
+<h2 id="checks">Checks</h2>
 
-<p>Yes, and that was the point of setting it up like this. From the strongest check to the weakest:</p>
+<p>From the strongest check to the weakest:</p>
 
 <ol>
   <li>The accuracy is measured against the exact answer for the same particles, so the error table is not an estimate.</li>
@@ -393,7 +393,7 @@
 
 <p>Direct summation costs \(N(N-1)/2\) pair interactions. It is exact, and for fewer than a few thousand particles it is also the fastest. Barnes–Hut costs \(O(N \log N)\), as long as the particles are not absurdly clustered, in exchange for a small error that \(\theta\) controls. An opening angle of about 0.5 is a sensible choice: a median error of 0.1%, a worst particle off by 3%, and a speed-up that keeps growing with \(N\). At 0.7 the median is still only 0.3%, but the worst particle is off by 12%.</p>
 
-<p>Two things would make it better that I did not do here: storing the quadrupole moment of every cell (more accurate for the same \(\theta\)), and the fast multipole method of Greengard and Rokhlin (1987), which brings the cost down to \(O(N)\).</p>
+<p>I did not store the quadrupole moment of every cell, which would be more accurate for the same \(\theta\), or try the fast multipole method of Greengard and Rokhlin (1987), which brings the cost down to \(O(N)\).</p>
 
 <h2 id="references">References</h2>
 

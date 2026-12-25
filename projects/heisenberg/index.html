@@ -182,7 +182,7 @@
   <p class="xp-caption">Light squares are up spins, dark squares are down spins. Well below T<sub>c</sub> one direction takes over; well above it the lattice is noise. Near T<sub>c</sub> you get clusters on every scale, and with the Metropolis update they change slowly. The Wolff button switches to the cluster algorithm from section 6.</p>
 </div>
 
-<p>The model is used well outside magnetism, because many systems consist of two-state units that prefer to agree with their neighbours. If each site is read as occupied or empty, it becomes a lattice gas (Lee and Yang, 1952), and the liquid–gas critical point of real fluids has the same exponents as the 3D Ising model. It also describes order–disorder transitions in alloys such as β-brass (CuZn), where the two atom types arrange themselves on alternating sites. Hopfield networks (1982) and Boltzmann machines (1985) are Ising models whose couplings store patterns, and this was the work behind the 2024 Nobel Prize in Physics. Ising-type priors, in which neighbouring pixels tend to agree, were an early tool for denoising images (Geman and Geman, 1984). Problems such as max-cut can be written as finding the ground state of an Ising model, which is what quantum annealers are built to do, and the helix–coil transition of polypeptides follows a one-dimensional Ising-type model (Zimm and Bragg, 1959).</p>
+<p>The model is used well outside magnetism, because many systems consist of two-state units that prefer to agree with their neighbours. If each site is read as occupied or empty, it becomes a lattice gas (Lee and Yang, 1952), and the liquid–gas critical point of real fluids has the same exponents as the 3D Ising model. It also describes order–disorder transitions in alloys such as β-brass (CuZn), where the two atom types arrange themselves on alternating sites. Hopfield networks (1982) and Boltzmann machines (1985) are Ising models whose couplings store patterns, and this was the work behind the 2024 Nobel Prize in Physics.</p>
 
 <h2 id="vectors"><span class="num">3</span>From arrows to vectors</h2>
 
@@ -192,7 +192,7 @@
 
 <p>Heisenberg’s 1928 quantum version explained ferromagnetism through the exchange interaction; the classical model is its limit of large spin. Ising (\(n=1\) component), XY (\(n=2\)) and Heisenberg (\(n=3\)) together are the O(n) models.</p>
 
-<p>The important difference is the symmetry. Ising spins can only all be flipped, which is a discrete symmetry. Heisenberg spins can all be rotated together by any angle without changing the energy. A continuous symmetry allows spin waves, slow twists of the magnetisation across the sample that cost almost no energy, and in low dimensions these destroy order.</p>
+<p>Without a field, the Ising model has a discrete symmetry: the energy does not change when all the spins are flipped. In the Heisenberg model the energy does not change when all the spins are rotated together by any angle. This continuous symmetry allows spin waves, slow twists of the magnetisation across the sample that cost almost no energy, and in low dimensions these destroy order.</p>
 
 <div class="note"><span class="label">Mermin–Wagner theorem (1966)</span>
 <p>In one and two dimensions, a continuous symmetry cannot be spontaneously broken at any non-zero temperature if the interactions are short-ranged. A spin wave with wavevector \(k\) costs energy proportional to \(k^2\), so in two dimensions the total fluctuation \(\int \mathrm d^2k / k^2\) grows logarithmically with system size, and long-range order is lost.</p></div>
@@ -276,7 +276,7 @@
 
 \[\frac{2\beta}{\nu} + \frac{\gamma}{\nu} = d .\]
 
-<p>The exponents are universal: they depend only on the dimension, on the number of spin components \(n\) and on the interactions being short-ranged, not on the lattice or the coupling strength. Kadanoff’s block-spin argument (1966) and Wilson’s renormalisation group (1971) explain why. The table shows how close the 3D classes are, which is what makes the measurement non-trivial.</p>
+<p>The exponents are universal: they depend only on the dimension, on the number of spin components \(n\) and on the interactions being short-ranged, not on the lattice or the coupling strength. Kadanoff’s block-spin argument (1966) and Wilson’s renormalisation group (1971) explain why. The table shows how close the 3D classes are, so the exponents must be measured accurately to tell them apart.</p>
 
 <div class="table-scroll">
 <table>
@@ -319,7 +319,7 @@
 
 <h3 id="critical-slowing-down">Critical slowing down</h3>
 
-<p>Near \(T_c\), Metropolis gets slow exactly where the measurements have to be made. The system consists of correlated regions as large as the box, and changing them one spin at a time takes many sweeps. The autocorrelation time grows as \(\tau \sim L^{z}\), and for my Metropolis runs \(z \approx 1.8\): about 300 sweeps at \(L = 16\) and about 3700 at \(L = 64\). At \(L = 256\) that would make every independent measurement far too expensive.</p>
+<p>Near \(T_c\), Metropolis gets slow where the measurements have to be made. The system consists of correlated regions as large as the box, and changing them one spin at a time takes many sweeps. The autocorrelation time grows as \(\tau \sim L^{z}\), and for my Metropolis runs \(z \approx 1.8\): about 300 sweeps at \(L = 16\) and about 3700 at \(L = 64\). At \(L = 256\) that would make every independent measurement far too expensive.</p>
 
 <h3 id="wolff-cluster-updates">Wolff cluster updates</h3>
 
@@ -332,7 +332,7 @@
   <li>Flip the cluster.</li>
 </ol>
 
-<p>The reason this is exact is a short counting argument. Let \(n_{\text{same}}\) be the number of aligned bonds on the boundary of the cluster (all of which must have been rejected for the cluster to stop there) and \(n_{\text{opp}}\) the number of anti-aligned ones. Building the same cluster in the reverse move gives the factor \((1-P_{\text{add}})^{n_{\text{opp}}}\) instead of \((1-P_{\text{add}})^{n_{\text{same}}}\). The ratio, \(e^{-2J(n_{\text{same}} - n_{\text{opp}})/T}\), is exactly the Boltzmann factor of the energy change, so detailed balance holds with acceptance probability 1.</p>
+<p>To check detailed balance, let \(n_{\text{same}}\) be the number of aligned bonds on the boundary of the cluster (all of which must have been rejected for the cluster to stop there) and \(n_{\text{opp}}\) the number of anti-aligned ones. Building the same cluster in the reverse move gives the factor \((1-P_{\text{add}})^{n_{\text{opp}}}\) instead of \((1-P_{\text{add}})^{n_{\text{same}}}\). The ratio, \(e^{-2J(n_{\text{same}} - n_{\text{opp}})/T}\), is exactly the Boltzmann factor of the energy change, so detailed balance holds with acceptance probability 1.</p>
 
 <p>The widget grows one cluster bond by bond.</p>
 
@@ -360,7 +360,7 @@
       <div class="xp-key"><span><i style="--c:#d95926"></i>in the cluster</span><span><i style="--c:#199e70"></i>added, neighbours not yet checked</span><span><i class="ring"></i>seed and current site</span></div>
     </div>
   </div>
-  <p class="xp-caption">At low temperature P<sub>add</sub> is close to 1 and a cluster takes most of its domain. At high temperature clusters stay small. Near T<sub>c</sub> their sizes vary over every scale, roughly like the physical correlations, and that is why the algorithm decorrelates so quickly.</p>
+  <p class="xp-caption">At low temperature P<sub>add</sub> is close to 1 and a cluster takes most of its domain. At high temperature clusters stay small. Near T<sub>c</sub> their sizes vary over every scale, roughly like the physical correlations, so the algorithm decorrelates quickly.</p>
 </div>
 
 <p>For Heisenberg spins Wolff’s idea needs one extra step. Choose a random unit vector \(\hat{\mathbf r}\) and use reflections through the plane perpendicular to it as the cluster move,</p>
@@ -404,7 +404,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <p>The reflection move only works because the zero-field energy is symmetric under \(\mathbf S \to -\mathbf S\). A field breaks that, so for the critical-isotherm runs in section 11 I went back to Metropolis. (There is a way around this: add a “ghost” spin coupled to every site, so that the field becomes an ordinary bond; Kent-Dobias and Sethna, 2018.)</p>
 
-<h2 id="observables"><span class="num">7</span>What gets measured</h2>
+<h2 id="observables"><span class="num">7</span>Measured quantities</h2>
 
 <p>For each lattice size and temperature the simulation records:</p>
 
@@ -459,7 +459,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <h2 id="collapse"><span class="num">10</span>ν from a data collapse</h2>
 
-<p>The scaling form says that \(\xi_L / L\) depends on \(T\) and \(L\) only through \(x = (T - T_c)\, L^{1/\nu}\). If you plot the data against \(x\) with the right \(T_c\) and \(\nu\), all five lattice sizes should lie on one curve; with the wrong values they spread apart. The sliders below do exactly this with my data.</p>
+<p>The scaling form says that \(\xi_L / L\) depends on \(T\) and \(L\) only through \(x = (T - T_c)\, L^{1/\nu}\). If you plot the data against \(x\) with the right \(T_c\) and \(\nu\), all five lattice sizes should lie on one curve; with the wrong values they spread apart. The sliders below do this with my data.</p>
 
 <div class="xp-widget" id="collapse-lab">
   <div class="xp-widget-head"><h3>Data collapse</h3></div>
@@ -517,7 +517,7 @@ G(L, r) = A_L\left[r^{-(1+\eta)} + (L - r)^{-(1+\eta)}\right] + B_L, \\
 
 <h3 id="the-critical-isotherm">The critical isotherm</h3>
 
-<p>The last exponent describes the response to a field at \(T_c\), \(M_z \sim h^{1/\delta}\). A straight log–log fit on the largest lattice gives \(\delta_{\text{eff}} = 5.01\), well above the literature value. The problem is corrections to scaling in the field. The renormalisation group (derived in the appendix of my report) suggests</p>
+<p>The last exponent describes the response to a field at \(T_c\), \(M_z \sim h^{1/\delta}\). A straight log–log fit on the largest lattice gives \(\delta_{\text{eff}} = 5.01\), well above the literature value, because of corrections to scaling in the field. The renormalisation group (derived in the appendix of my report) suggests</p>
 
 \[\begin{gathered}
 M_z(L, h) = A_L\, h^{1/\delta}\left(1 + B_L\, h^{p} + C_L\, h^{2p}\right), \\
@@ -529,7 +529,7 @@ p = \frac{\omega \nu}{\beta \delta} \simeq 0.31 ,
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>Critical isotherm M<sub>z</sub>(h) at T<sub>c</sub></h3></div>
   <div id="chart-isotherm"></div>
-  <p class="xp-caption">Three of the eight lattice sizes are shown. Solid lines are the fit with correction terms over its range, h ≤ 0.1; the shaded region lies outside it. The dashed line is a pure power law with the literature δ. At larger fields the data fall below the pure power law, which is what biases a naive fit.</p>
+  <p class="xp-caption">Three of the eight lattice sizes are shown. Solid lines are the fit with correction terms over its range, h ≤ 0.1; the shaded region lies outside it. The dashed line is a pure power law with the literature δ. At larger fields the data fall below the pure power law, and a fit without corrections is biased.</p>
 </div>
 
 <p>The corrected fit gives \(\delta = 4.79 \pm 0.09\) with \(\chi^2/\text{dof} = 0.70\), against \(4.783(3)\) in the literature.</p>

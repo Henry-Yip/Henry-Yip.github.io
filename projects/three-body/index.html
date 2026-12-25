@@ -114,7 +114,7 @@
     <div class="xp-body">
       <nav class="xp-toc" id="xp-toc" aria-label="On this page"></nav>
       <main class="xp-article" id="xp-main">
-        <p>In the summer of 2024 I spent eight weeks on the gravitational three-body problem in the School of Physics and Astronomy at the University of Edinburgh, supervised by Prof. Jenni Smillie and funded by a Career Development Summer Scholarship. The project had two aims: to reproduce and visualise important orbits, and to understand two landmark results, the proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
+        <p>In the summer of 2024 I spent eight weeks on the gravitational three-body problem in the School of Physics and Astronomy at the University of Edinburgh, supervised by Prof. Jenni Smillie and funded by a Career Development Summer Scholarship. I reproduced and visualised important orbits, and studied the proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
 
 <p>The full write-up is in the <a href="/assets/Project_Report.pdf">final report (PDF)</a>; its values of the eccentricity parameter e for the two-centre orbits are wrong (see <a href="/TwoBodyProblemNew/">part 11 of the log</a>), section 5.3 wrongly calls the space of admissible paths compact, and its orbit search is rerun in <a href="/NewOrbits/">part 10</a>. I kept a <a href="#research-log">research log</a> while the project ran. One part became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a> on Euler’s problem of two fixed centres.</p>
 
@@ -177,7 +177,7 @@
 
 <ul>
   <li>The <em>2024 test</em> view is the 2024 search exactly as the code ran it, on a 201 × 201 grid.</li>
-  <li>In the <em>trust horizon</em> view, each orbit is run again with half the step, \(5 \times 10^{-4}\), and the map shows how long the two runs agree, with each body in the same place to within 0.01. Where halving the step does not change the answer, the computed orbit can be trusted. For 25 orbits I also compared with a run whose step is a hundred times smaller: the times came out the same or a little earlier, by at most a fifth, so the half-step comparison is a good, slightly generous guide.</li>
+  <li>In the <em>half-step check</em> view, each orbit is run again with half the step, \(5 \times 10^{-4}\), and the map shows how long the two runs agree, with each body in the same place to within 0.01. Where halving the step does not change the answer, the computed orbit can be trusted. For 25 orbits I also compared with a run whose step is a hundred times smaller: the times came out the same or a little earlier, by at most a fifth, so the half-step comparison is a good, slightly generous guide.</li>
   <li>
     <p>The <em>closest return</em> view is the method Šuvakov and Dmitrašinović used to find their orbits, here at a lower resolution, so it reproduces their search rather than finding new orbits. Each of 401 × 401 starting velocities is integrated to \(t = 100\) with the Forest–Ruth method and a step that shrinks during close encounters,</p>
 
@@ -192,7 +192,7 @@
   <div class="xp-stage even">
     <div class="xp-panel">
       <div class="xp-panel-title">Starting velocity: click or drag on the map</div>
-      <div class="xp-seg" role="group" aria-label="What the map shows" style="margin-bottom:6px"><button data-mapview="return" aria-pressed="true">Closest return</button><button data-mapview="energy" aria-pressed="false">2024 test</button><button data-mapview="trust" aria-pressed="false">Trust horizon</button></div>
+      <div class="xp-seg" role="group" aria-label="What the map shows" style="margin-bottom:6px"><button data-mapview="return" aria-pressed="true">Closest return</button><button data-mapview="energy" aria-pressed="false">2024 test</button><button data-mapview="trust" aria-pressed="false">Half-step check</button></div>
       <div class="tb-mapwrap"><canvas class="tb-map" tabindex="0" role="img" aria-label="Map of starting velocities a and b from 0 to 1. Bright points return close to their starting state, dark points lose a body. With the map focused, the arrow keys move the chosen point."></canvas><div class="xp-tip"></div></div>
       <div class="xp-key" data-key="return"><span><i class="tb-ramp"></i>closest return, 3 (dim) to 0.001 (bright)</span><span><i style="--c:#1d2430"></i>a body escaped before t = 100</span><span><i style="--c:#5c626e"></i>not resolved</span><span><i class="ring"></i>known periodic orbit</span><span><i class="tb-arc"></i>zero total energy</span></div>
       <div class="xp-key" data-key="energy" hidden=""><span><i class="tb-ramp"></i>passes: energy deviation 1 (dim) to 10<sup>−14</sup> (bright)</span><span><i style="--c:#1d2430"></i>fails: two bodies more than 5 apart</span><span><i style="--c:#5c626e"></i>fails: energy deviation 1 or more</span><span><i class="ring"></i>known periodic orbit</span><span><i class="tb-arc"></i>zero total energy</span></div>
@@ -242,7 +242,7 @@
 
 <p>My 2024 observation about the figure-eight holds. Along the lines through it, the passing region spans \(a\) = 0.22 to 0.495 but only \(b\) = 0.525 to 0.545. The closest-return view shows the same long, thin island, with returns closer than 0.1 for \(a\) = 0.22 to 0.425 and \(b\) = 0.525 to 0.55.</p>
 
-<p>The 2024 test therefore did two things at once. Where the bodies really fly apart, which is most of the map, it rightly fails the orbit. Among the rest, it measured where a fixed step of \(10^{-3}\) gets through 50 time units without a close encounter. This is not the same as well-behaved, because it rejects most of the known periodic orbits, but it did find the stable island around the figure-eight and its shape.</p>
+<p>Where the bodies really fly apart, which is most of the map, the 2024 test therefore rightly fails the orbit. Among the rest, it measured where a fixed step of \(10^{-3}\) gets through 50 time units without a close encounter. This is not the same as well-behaved, because it rejects most of the known periodic orbits, but it did find the stable island around the figure-eight and its shape.</p>
 
 <h3 id="the-closest-return-map">The closest-return map</h3>
 

@@ -149,7 +149,7 @@
 
 <p>This post explains what makes an integrator <em>symplectic</em>, and compares second-, third- and fourth-order symplectic schemes on the figure-eight orbit.</p>
 
-<h2 id="what-is-a-symplectic-integrator">What is a symplectic integrator?</h2>
+<h2 id="definition-of-symplectic-integrators">Definition of symplectic integrators</h2>
 
 <p>Start from <a href="https://en.wikipedia.org/wiki/Liouville%27s_theorem_(Hamiltonian)">Liouville’s theorem</a> in Hamiltonian mechanics: the flow of a Hamiltonian system preserves phase-space volume. For one degree of freedom, a small region of the \((x, p)\) plane keeps the same area as it evolves, \(dA = dA'\):</p>
 
@@ -161,7 +161,7 @@
 
 <p>So evolving Newton’s equations forward by a finite time defines an area-preserving (more generally, <em>symplectic</em>) map of phase space. A <strong>symplectic integrator</strong> is a numerical method whose single step is itself a symplectic map.</p>
 
-<p>This matters for long simulations. A symplectic integrator does not conserve the energy exactly. What it conserves, up to an error that shrinks exponentially as the step is reduced, is a slightly modified (“shadow”) Hamiltonian, so the computed energy oscillates within a fixed band instead of drifting. Non-symplectic methods such as the explicit Euler method and RK4 show a steady energy drift.</p>
+<p>A symplectic integrator does not conserve the energy exactly. What it conserves, up to an error that shrinks exponentially as the step is reduced, is a slightly modified (“shadow”) Hamiltonian, so the computed energy oscillates within a fixed band instead of drifting. Non-symplectic methods such as the explicit Euler method and RK4 show a steady energy drift.</p>
 
 <h3 id="checking-whether-a-scheme-is-symplectic">Checking whether a scheme is symplectic</h3>
 

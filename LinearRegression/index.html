@@ -153,7 +153,7 @@
   <li><strong>Stochastic gradient descent (SGD)</strong>, via <code class="language-plaintext highlighter-rouge">SGDRegressor</code>, which minimises a (regularised) squared-error loss iteratively.</li>
 </ul>
 
-<h2 id="how-good-is-the-fit">How good is the fit?</h2>
+<h2 id="how-to-know-if-your-linear-regression-model-is-accurate">How to know if your linear regression model is accurate</h2>
 
 <ul>
   <li><strong>\(R^2\) score:</strong> the proportion of the variance in the dependent variable explained by the model. (<code class="language-plaintext highlighter-rouge">sklearn.metrics.r2_score</code>)</li>
@@ -208,7 +208,7 @@
 
 <figure class=""><a href="/assets/images/Population_Regression.png" class="image-popup"><img src="/assets/images/Population_Regression.png" alt="Scatter plot of world population against year with two nearly overlapping regression lines." loading="lazy" decoding="async" /></a></figure>
 
-<p>The two rows are not directly comparable: in the code below the OLS model is scored on the held-out test set, while the SGD model is trained and scored on all the data. To compare them fairly, train both on the same training set and evaluate both on the same test set. For a one-variable linear model, OLS is also the natural choice, since its exact solution leaves nothing for SGD to improve on; SGD comes into its own for very large datasets and models.</p>
+<p>The two rows are not directly comparable: in the code below the OLS model is scored on the held-out test set, while the SGD model is trained and scored on all the data. To compare them fairly, train both on the same training set and evaluate both on the same test set. For a one-variable linear model, OLS is also the natural choice, since its exact solution leaves nothing for SGD to improve on; SGD is useful for very large datasets and models.</p>
 
 <h2 id="code">Code</h2>
 
@@ -274,7 +274,7 @@
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October 2026. Nothing in the content was wrong. The introduction and explanations are shorter and clearer. Previously titled “Linear Regression using OLS and SGD Methods in Python”.</p>
+  <p>Revised on 25 October 2026. The introduction and explanations are shorter. Previously titled “Linear Regression using OLS and SGD Methods in Python”.</p>
 
 </div>
 
