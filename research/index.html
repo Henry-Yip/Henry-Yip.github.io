@@ -157,7 +157,7 @@
 
 <h2 id="masters-thesis-februaryaugust-2027-planned">Master’s thesis (February–August 2027, planned)</h2>
 
-<p><em>Incorporating extratropical transition into the Epimetheus tropical cyclone tracker</em>, in the Atmospheric Physics group at ETH Zürich, supervised by Prof. Ulrike Lohmann and Dr Bernhard Enz. Epimetheus is the tracker of <a href="https://doi.org/10.5194/gmd-16-5093-2023">Enz et al. (2023)</a> for output of the ICON model. It runs many threshold combinations in parallel and merges the tracks, but it does not identify extratropical transition. I will compare definitions of the transition based on the cyclone phase space, find at which stage of it the tracks end, and measure how much of the accumulated cyclone energy falls during and after it. The start and end of the transition will then be marked along each track in the tracker output.</p>
+<p>My thesis, <em>Incorporating extratropical transition into the Epimetheus tropical cyclone tracker</em>, is supervised by Prof. Ulrike Lohmann and Dr Bernhard Enz in the Atmospheric Physics group at ETH Zürich. Epimetheus, the tracker of <a href="https://doi.org/10.5194/gmd-16-5093-2023">Enz et al. (2023)</a> for output of the ICON model, runs many combinations of detection thresholds in parallel and merges the tracks. However, it does not identify extratropical transition, the change of a tropical cyclone into an extratropical one, so its tracks can end at any stage of the transition or continue beyond it. I will therefore compare definitions of the transition based on the cyclone phase space, and find at which stage the tracks end. Where a track ends also decides which of its points count towards the accumulated cyclone energy, so I will measure how much of this energy falls during and after the transition. The start and end of the transition will then be marked along each track in the tracker output.</p>
 
 <h2 id="hko-internship">Hong Kong Observatory internship (June–September 2026)</h2>
 
@@ -165,35 +165,33 @@
 
 <h2 id="semester-project-2026-effects-of-spatial-and-temporal-remapping-on-tropical-cyclone-potential-intensity">Semester project (2026): effects of spatial and temporal remapping on tropical cyclone potential intensity</h2>
 
-<p>A semester project in the Atmospheric Physics group at ETH Zürich, supervised by Prof. Ulrike Lohmann and Dr Bernhard Enz. Using the ERA5 ensemble reanalysis over the western tropical Atlantic, I looked at how the potential intensity of tropical cyclones depends on the spatial and temporal resolution of its inputs.</p>
+<p>In this project I looked at how the potential intensity of tropical cyclones depends on the spatial and temporal resolution of its inputs. Potential intensity is a theoretical upper limit on how strong a tropical cyclone can become in a given environment, and I took its inputs from the ERA5 ensemble reanalysis over the western tropical Atlantic. The project was supervised by Prof. Ulrike Lohmann and Dr Bernhard Enz in the Atmospheric Physics group at ETH Zürich.</p>
 
 <p><a href="/projects/potential-intensity/">Background</a></p>
 
 <h2 id="computational-statistical-physics-2026-the-3d-heisenberg-model">Computational statistical physics (2026): the 3D Heisenberg model</h2>
 
-<p>My final project for <em>Computational Statistical Physics</em> at ETH Zürich: a Monte Carlo study of the three-dimensional classical Heisenberg model, measuring the critical temperature and five critical exponents with Metropolis and Wolff cluster simulations on lattices up to 256³ spins. All six results are within 1σ of the 3D O(3) literature values.</p>
+<p>My final project for <em>Computational Statistical Physics</em> at ETH Zürich was a Monte Carlo study of the three-dimensional classical Heisenberg model, a model of a magnet in which each spin can point in any direction. I measured its critical temperature and five critical exponents with Metropolis and Wolff cluster simulations on lattices up to 256³ spins. These six values are all within 1σ of the 3D O(3) literature values.</p>
 
 <p><a href="/projects/heisenberg/">Write-up</a></p>
 
 <h2 id="summer-research-project-2025-synchronisation-in-2d-turbulence">Summer research project (2025): synchronisation in 2D turbulence</h2>
 
-<p>I studied the synchronisation of small scales in two-dimensional turbulence driven by Kolmogorov forcing, using JAX-CFD, and checked my code against results in the literature, and began extending the analysis to include Coriolis effects on the beta-plane. The project was supervised by Dr Jacob Page, with assistance from Dr Dmitriy Zhigunov.</p>
+<p>In this project, supervised by Dr Jacob Page with assistance from Dr Dmitriy Zhigunov, I used JAX-CFD to study the synchronisation of small scales in two-dimensional turbulence driven by Kolmogorov forcing. The small scales synchronise if two simulations that share only their large scales end up with the same small scales as well. I checked my code against results in the literature, and I also began extending the analysis to include Coriolis effects on the beta-plane.</p>
 
 <p><a href="/projects/kolmogorov/">JAX-CFD and Dedalus on Kolmogorov flow</a></p>
 
 <h2 id="summer-research-project-2024-the-three-body-problem">Summer research project (2024): the three-body problem</h2>
 
-<p>An eight-week project in the School of Physics and Astronomy, University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
+<p>In this eight-week project at the School of Physics and Astronomy, University of Edinburgh, supervised by Prof. Jenni Smillie, I wrote symplectic integrators up to fourth order. I used these integrators to study the Lagrange, figure-eight and Broucke–Hadjidemetriou–Hénon orbits and Euler’s problem of two fixed centres, and ended with a search for new well-behaved orbits. I also studied Chenciner and Montgomery’s proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
 
-<p>I wrote symplectic integrators up to fourth order, used them to study the Lagrange, figure-eight and Broucke–Hadjidemetriou–Hénon orbits and Euler’s problem of two fixed centres, and ended with a search for new well-behaved orbits. I also studied Chenciner and Montgomery’s proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
+<p><a href="/projects/three-body/">Write-up</a>, <a href="/assets/Project_Report.pdf">final report (PDF)</a> and <a href="https://three-body-problem.vercel.app/">visualisation with Allison Lau</a>. In the report, the values of the eccentricity parameter e for the two-centre orbits (0.986, 1.08 and 2.56) are wrong, and section 5.3 wrongly calls the space of admissible paths compact. The report’s orbit search (section 7) is superseded by <a href="/NewOrbits/">part 10 of the log</a>, where I ran the search again and interpreted its results differently.</p>
 
-<p><a href="/projects/three-body/">Write-up</a>, <a href="/assets/Project_Report.pdf">final report (PDF)</a> and <a href="https://three-body-problem.vercel.app/">visualisation with Allison Lau</a>. Three things in the report are wrong or superseded: its values of the eccentricity parameter e for the two-centre orbits (0.986, 1.08 and 2.56) are wrong, section 5.3 wrongly calls the space of admissible paths compact, and its orbit search (section 7) is rerun and reinterpreted in <a href="/NewOrbits/">part 10 of the log</a>.</p>
-
-<p>I kept a public <a href="/projects/three-body/#research-log">research log</a> of eleven posts while the project ran; it is listed on the project page.</p>
+<p>While the project ran I also kept a public <a href="/projects/three-body/#research-log">research log</a> of eleven posts, which is listed on the project page.</p>
 
 <h2 id="research-problem-liquid-slosh-with-pendulums-and-waves">Research problem: liquid slosh with pendulums and waves</h2>
 
-<p>This began as a group research project at the Edinburgh Scientific Researchers Association (ESRA), with Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen. Starting from a published single-pendulum model of liquid slosh in packaging machines, we looked at two ways of capturing the shape of the liquid surface rather than just its tilt: several coupled pendulums, and a wave equation for the surface.</p>
+<p>This began as a group research project at the Edinburgh Scientific Researchers Association (ESRA), with Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen. We started from a published single-pendulum model of liquid slosh in packaging machines, which only gives the tilt of the liquid surface. To capture the shape of the surface as well, we looked at several coupled pendulums and at a wave equation for the surface.</p>
 
 <p><a href="/ESRAProject/">The problem, the models and simulations</a></p>
 
