@@ -177,7 +177,7 @@
 
 <h2 id="summer-research-project-2025-synchronisation-in-2d-turbulence">Summer research project (2025): synchronisation in 2D turbulence</h2>
 
-<p>In this project, supervised by Dr Jacob Page with assistance from Dr Dmitriy Zhigunov, I used JAX-CFD to study the synchronisation of small scales in two-dimensional turbulence driven by Kolmogorov forcing. The small scales synchronise if two simulations that share only their large scales end up with the same small scales as well. I checked my code against results in the literature, and I also began extending the analysis to include Coriolis effects on the beta-plane.</p>
+<p>In this project, supervised by Dr Jacob Page with assistance from Dr Dmitriy Zhigunov, I used JAX-CFD to study the synchronisation of small scales in two-dimensional turbulence driven by Kolmogorov forcing. The small scales synchronise if a simulation that is given only the large scales of a flow also recovers its small scales over time, whatever small scales it starts with. This was found in simulations of three-dimensional turbulence (<a href="https://doi.org/10.1103/PhysRevLett.110.084102">Lalescu et al., 2013</a>), and I looked at the two-dimensional case. I checked my code against results in the literature, and I also began extending the analysis to include Coriolis effects on the beta-plane.</p>
 
 <p><a href="/projects/kolmogorov/">JAX-CFD and Dedalus on Kolmogorov flow</a></p>
 
