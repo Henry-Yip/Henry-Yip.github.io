@@ -114,19 +114,19 @@
     <div class="xp-body">
       <nav class="xp-toc" id="xp-toc" aria-label="On this page"></nav>
       <main class="xp-article" id="xp-main">
-        <p>My semester project in the Atmospheric Physics group at ETH Zürich looked at the potential intensity of a tropical cyclone, the strongest wind its surroundings could in principle support, and at how much it depends on how finely the input fields are gridded and on how long they are averaged.</p>
+        <p>In my semester project in the Atmospheric Physics group at ETH Zürich I looked at the potential intensity of a tropical cyclone, the strongest wind its surroundings could in principle support. The project was about how much this wind speed depends on the grid spacing of the input fields and on how long they are averaged.</p>
 
-<p>The results of the project are not on this page. It covers the background: where the potential-intensity formula comes from, how well it works, what the ERA5 data are, and what regridding and averaging do. The interactive figures use synthetic or idealised data.</p>
+<p>The results of the project are not on this page. Instead, the page explains where the potential-intensity formula comes from, how well it works, what the ERA5 data are, and what regridding and averaging do to them. Its interactive figures use synthetic or idealised data.</p>
 
 <h2 id="why"><span class="num">1</span>Motivation</h2>
 
-<p>In 2005 Hurricane Katrina killed well over a thousand people and caused more than 100 billion US dollars of damage, and Rita and Wilma followed within weeks. Forecasting where a storm goes has improved steadily for decades. Forecasting how strong it gets, and especially when it will intensify rapidly, remains much harder.</p>
+<p>In 2005 Hurricane Katrina killed well over a thousand people and caused more than 100 billion US dollars of damage, and Rita and Wilma followed within weeks. Forecasts of where such storms go have improved steadily for decades, while forecasting how strong they get, and especially when they will intensify rapidly, remains much harder.</p>
 
-<p>How strong a storm can become depends largely on its environment: how warm the ocean is, how cold the upper troposphere is, and how moist the air near the surface is. Potential intensity (PI) condenses this into one wind speed. It is used as a predictor in statistical intensity forecasts such as SHIPS (DeMaria and Kaplan, 1994) and in rapid-intensification indices, and in climate studies of how storm intensity might change with warming.</p>
+<p>How strong a storm can become depends largely on its environment, in particular on how warm the ocean is, how cold the upper troposphere is and how moist the air near the surface is. Potential intensity (PI) condenses these conditions into one wind speed. It is used as a predictor in statistical intensity forecasts such as SHIPS (DeMaria and Kaplan, 1994) and in rapid-intensification indices, and in climate studies of how storm intensity might change with warming.</p>
 
 <h2 id="carnot"><span class="num">2</span>A hurricane as a heat engine</h2>
 
-<p>Kerry Emanuel’s insight, developed in the 1980s (Emanuel, 1986, 1988), was that a mature hurricane works like a Carnot heat engine. Follow a parcel of air around the circulation in the figure below:</p>
+<p>Kerry Emanuel’s insight, developed in the 1980s (Emanuel, 1986, 1988), was that a mature hurricane works like a Carnot heat engine. A parcel of air goes through the steps of this engine as it moves around the circulation in the figure below:</p>
 
 <ol>
   <li>Inflow: air spirals in towards the centre along the sea surface. It stays at roughly the sea-surface temperature \(T_s\) and picks up heat and moisture from the ocean, mostly through evaporation.</li>
@@ -138,26 +138,26 @@
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>A hurricane as a heat engine</h3></div>
   <canvas class="xp-engine" id="hero-engine" role="img" aria-label="Animated cross-section of a hurricane drawn as a heat engine: air flows in along the warm sea surface, rises in the eyewall, flows out near the cold tropopause and slowly sinks far from the centre."></canvas>
-  <p class="xp-caption">Warm air goes in at the bottom and cold air comes out at the top. Schematic, not to scale.</p>
+  <p class="xp-caption">In this schematic, which is not to scale, warm air goes in at the bottom and cold air comes out at the top.</p>
 </div>
 
 <p>Heat goes in at the warm end and out at the cold end. A Carnot engine working between these two temperatures converts a fraction</p>
 
 \[\varepsilon = \frac{T_s - T_o}{T_s}\]
 
-<p>of the heat it takes in into mechanical work. With \(T_s \approx 300\) K and \(T_o \approx 200\) K that is about one third. In the hurricane, the work keeps the winds going against friction at the sea surface.</p>
+<p>of the heat it takes in into mechanical work. With \(T_s \approx 300\) K and \(T_o \approx 200\) K, about one third of the heat becomes work. In the hurricane, this work keeps the winds going against friction at the sea surface.</p>
 
 <h3 id="from-the-energy-balance-to-a-wind-speed">From the energy balance to a wind speed</h3>
 
-<p>Consider the region near the radius of maximum wind and work per unit area of sea surface. The ocean supplies heat at a rate set by bulk formulas,</p>
+<p>To get a wind speed, we compare this work with the friction near the radius of maximum wind, both per unit area of sea surface. The work comes from the heat of the ocean, which is supplied at a rate given by bulk formulas,</p>
 
 \[\text{heat input} \propto \rho\, C_k\, |V|\, (k_0^* - k),\]
 
-<p>where \(C_k\) is the exchange coefficient for enthalpy, \(k_0^*\) is the saturation enthalpy of air at the sea-surface temperature and \(k\) is the enthalpy of the boundary-layer air. Their difference measures how far the air and the sea are from equilibrium. Friction dissipates kinetic energy at the rate</p>
+<p>where \(C_k\) is the exchange coefficient for enthalpy, \(k_0^*\) is the saturation enthalpy of air at the sea-surface temperature and \(k\) is the enthalpy of the boundary-layer air. The difference \(k_0^* - k\) measures how far the air is from equilibrium with the sea. Friction, on the other hand, dissipates kinetic energy at the rate</p>
 
 \[\text{dissipation} \propto \rho\, C_d\, |V|^3 ,\]
 
-<p>with drag coefficient \(C_d\). The dissipated energy turns into heat in the boundary layer, so it is fed back into the engine as extra heat input (Bister and Emanuel, 1998). In a steady state, work produced equals work dissipated:</p>
+<p>with drag coefficient \(C_d\). The dissipated energy turns into heat in the boundary layer, so it is fed back into the engine as extra heat input (Bister and Emanuel, 1998). In a steady state, the work done by the engine equals this dissipation:</p>
 
 \[C_d |V|^3 = \varepsilon \left[ C_k |V| (k_0^* - k) + C_d |V|^3 \right].\]
 
@@ -200,46 +200,46 @@
       </tbody>
     </table></div>
   </div>
-  <p class="xp-caption">The simplified formula from section 2, evaluated for the inputs set by the sliders. Temperatures enter in kelvin. The last row applies the factor of about 0.8 that converts the wind at the top of the boundary layer to a 10 m wind. In the real atmosphere these inputs are not independent of one another, and the full calculation uses the measured temperature and humidity profile, so the numbers are illustrative.</p>
+  <p class="xp-caption">The table evaluates the simplified formula from section 2 for the inputs set by the sliders, with the temperatures in kelvin. The last row applies the factor of about 0.8 that converts the wind at the top of the boundary layer to a 10 m wind. In the real atmosphere these inputs are not independent of one another, and the full calculation uses the measured temperature and humidity profile, so the numbers are illustrative.</p>
 </div>
 
-<p>With the default settings, raising the sea surface temperature from 24 to 32 °C only moves the efficiency factor from 0.50 to 0.54, while the air–sea disequilibrium \(k_0^* - k\) grows from 12.4 to 19.2 kJ/kg, because the saturation humidity rises by about 6% per degree at these temperatures (the Clausius–Clapeyron relation). The near-surface humidity has a larger effect: going from 90% to 70% relative humidity at 29 °C roughly doubles the disequilibrium, from 10.5 to 22.2 kJ/kg. A colder outflow raises the potential intensity through the efficiency factor, which is 0.49 at −70 °C and 0.56 at −80 °C. The ratio \(C_k/C_d\) enters directly, and it is one of the less certain parts of the theory: measurements in strong winds are difficult, and estimates of the ratio in hurricane conditions mostly fall somewhat below 1.</p>
+<p>With the default settings, raising the sea surface temperature from 24 to 32 °C only moves the efficiency factor from 0.50 to 0.54. The air–sea disequilibrium \(k_0^* - k\) grows much more, from 12.4 to 19.2 kJ/kg, because the saturation humidity rises by about 6% per degree at these temperatures (the Clausius–Clapeyron relation). The near-surface humidity has an even larger effect, since going from 90% to 70% relative humidity at 29 °C roughly doubles the disequilibrium, from 10.5 to 22.2 kJ/kg. A colder outflow raises the potential intensity through the efficiency factor, which is 0.49 at −70 °C and 0.56 at −80 °C. The ratio \(C_k/C_d\) also enters the formula directly, and it is one of the less certain parts of the theory, because measurements in strong winds are difficult. Most estimates of the ratio in hurricane conditions fall somewhat below 1.</p>
 
 <h2 id="bound"><span class="num">4</span>Potential intensity as an upper bound</h2>
 
-<p>Potential intensity is an upper bound, and most storms never get near it. Emanuel (2000) found that once a storm’s peak intensity is expressed as a fraction of its potential intensity, the values are spread widely below 1. Storms are held back by things the theory leaves out: vertical wind shear tilting the vortex, dry air mixing into the core, the storm cooling the ocean beneath it by stirring up colder water, and landfall.</p>
+<p>Potential intensity is an upper bound, and most storms never get near it. Emanuel (2000) found that once a storm’s peak intensity is expressed as a fraction of its potential intensity, the values are spread widely below 1. These values are below 1 because the theory leaves out effects that hold storms back. For example, vertical wind shear tilts the vortex, dry air mixes into the core, the storm cools the ocean beneath it by stirring up colder water, or it makes landfall.</p>
 
-<p>Observed winds can still exceed the bound, for several reasons. The theory assumes that the wind is in gradient balance, which does not hold in the boundary layer of strong storms, and axisymmetric simulations produce winds that exceed potential intensity by a substantial margin, an effect called superintensity (Persing and Montgomery, 2003; Bryan and Rotunno, 2009). PI is also computed from the fields at or near the storm. A storm moving slowly over its own cold wake lowers the sea-surface temperature there, so the PI evaluated under the storm can be lower than the PI of the environment the storm drew its energy from.</p>
+<p>Observed winds can still exceed the bound. One reason is that the theory assumes that the wind is in gradient balance, which does not hold in the boundary layer of strong storms. Axisymmetric simulations also produce winds that exceed potential intensity by a substantial margin, an effect called superintensity (Persing and Montgomery, 2003; Bryan and Rotunno, 2009). Another reason is that PI is computed from the fields at or near the storm, and the storm itself changes these fields. If it moves slowly over its own cold wake, the sea-surface temperature under it drops, so the PI there can be lower than the PI of the environment the storm drew its energy from.</p>
 
-<p>Best-track intensities are 1-minute sustained winds, while potential intensity is a theoretical gradient-level or reduced surface wind, and the conversions between them are approximate. During extratropical transition a storm starts to draw energy from horizontal temperature gradients, which a heat-engine argument does not include. Finally, the wind on one side of a moving storm is the rotational wind plus the translation speed.</p>
+<p>The observed and the theoretical winds are also not the same quantity, because best-track intensities are 1-minute sustained winds, while PI is a gradient-level wind or a wind reduced to the surface. The conversion between these winds is only approximate. In a moving storm, the observed wind on one side also includes the translation speed, which adds to the rotational wind. Finally, during extratropical transition a storm starts to draw energy from horizontal temperature gradients, which a heat-engine argument does not include.</p>
 
-<p>For most of a storm’s life PI does behave as an upper bound; the cases where winds exceed it are usually short and fall into one of these categories.</p>
+<p>For most of a storm’s life PI does behave as an upper bound, and the cases where the winds exceed it are usually short and have one of these causes.</p>
 
 <h2 id="era5"><span class="num">5</span>ERA5</h2>
 
 <p>To compute potential intensity everywhere and at every time, you need the temperature and humidity of the whole atmosphere above each point of ocean. No observing system measures that directly, so the project used a reanalysis.</p>
 
-<p>A reanalysis runs a weather-forecast model through the past and corrects it continuously with observations from satellites, weather balloons, aircraft, ships and buoys. ERA5, produced by ECMWF, covers 1940 to the present (Hersbach et al., 2020). Every 12 hours a 4D-Var data assimilation step combines the model state with the observations available in that window, giving a physically consistent best estimate of the atmosphere.</p>
+<p>A reanalysis runs a weather-forecast model through the past and corrects it continuously with observations from satellites, weather balloons, aircraft, ships and buoys. The reanalysis used here is ERA5, which is produced by ECMWF and covers 1940 to the present (Hersbach et al., 2020). Every 12 hours a 4D-Var data assimilation step combines the model state with the observations available in that window, which gives a physically consistent best estimate of the atmosphere.</p>
 
-<p>The main product is hourly on a 0.25° grid (about 28 km); the model itself runs at about 31 km. ERA5 also has a 10-member ensemble at 0.5° and 3-hourly resolution. Each member is run with perturbed observations, sea-surface temperatures and model physics, so their spread gives an estimate of the uncertainty of the reanalysis itself. Internally the model has 137 vertical levels; the data are distributed on 37 standard pressure levels from 1000 hPa near the surface up to 1 hPa.</p>
+<p>The main product is hourly on a 0.25° grid (about 28 km), while the model itself runs at about 31 km. ERA5 also has a 10-member ensemble at 0.5° and 3-hourly resolution. Each member is run with perturbed observations, sea-surface temperatures and model physics, so the spread of the members gives an estimate of the uncertainty of the reanalysis itself. In the vertical, the model has 137 levels, but the pressure-level data are given on 37 standard levels from 1000 hPa near the surface up to 1 hPa.</p>
 
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>ERA5's 37 pressure levels against a tropical temperature profile</h3></div>
   <div id="era5-levels"></div>
-  <p class="xp-caption">Each dot is one ERA5 pressure level; hover for its approximate height. The temperature profile is idealised: a saturated moist adiabat from 26 °C at 1000 hPa up to a tropopause near 100 hPa, then typical stratospheric values. The levels are closely spaced near the surface and in the region where the outflow temperature is set.</p>
+  <p class="xp-caption">Each dot is one ERA5 pressure level, and hovering over it shows its approximate height. The temperature profile is idealised and follows a saturated moist adiabat from 26 °C at 1000 hPa up to a tropopause near 100 hPa, with typical stratospheric values above. The levels are closely spaced near the surface and in the region where the outflow temperature is set.</p>
 </div>
 
-<p>For potential intensity the inputs are the sea-surface temperature, the mean sea-level pressure, and the temperature and specific humidity on the pressure levels. The outflow temperature \(T_o\) is not an input: it comes out of the calculation as the temperature at which a parcel lifted from the sea surface stops being buoyant, usually near the tropopause.</p>
+<p>For potential intensity the inputs are the sea-surface temperature, the mean sea-level pressure, and the temperature and specific humidity on the pressure levels. The outflow temperature \(T_o\) is not an input, because it comes out of the calculation as the temperature at which a parcel lifted from the sea surface stops being buoyant, usually near the tropopause.</p>
 
 <h2 id="spatial"><span class="num">6</span>Spatial remapping</h2>
 
-<p>Remapping means transferring a field from one grid to another. A coarser grid is often what is available or affordable: statistical intensity predictors are traditionally computed from fields at 1° to 2.5°, and climatologies of potential intensity are often built on grids of about 2.5°.</p>
+<p>Remapping means transferring a field from one grid to another. The new grid is often coarser, because that is what is available or affordable. For example, statistical intensity predictors are traditionally computed from fields at 1° to 2.5°, and climatologies of potential intensity are often built on grids of about 2.5°.</p>
 
 <p>Nearest-neighbour remapping copies the closest value, and bilinear remapping interpolates between neighbours. Conservative remapping (Jones, 1999), which my project used through the CDO toolkit, gives each target cell \(T\) the area-weighted mean of the source cells \(i\) that overlap it:</p>
 
 \[\phi_T = \frac{\sum_{i} A_{iT}\, \phi_i}{\sum_{i} A_{iT}},\]
 
-<p>where \(A_{iT}\) is the area of overlap. It conserves the area integral of the field, which is why it is the usual choice for fluxes and averages.</p>
+<p>where \(A_{iT}\) is the area of overlap. Because this mean conserves the area integral of the field, it is the usual choice for fluxes and averages.</p>
 
 <div class="xp-widget" id="remap">
   <div class="xp-widget-head"><h3>Conservative remapping of a sea-surface temperature field</h3></div>
@@ -259,16 +259,16 @@
     </dl>
     <div class="xp-key"><span><i style="--c:#2a3140"></i>land</span><span><i style="background:linear-gradient(90deg,#5b3324,#f2b98c)"></i>colder → warmer sea</span><span><i class="ring"></i>target cell overlapping both land and sea</span></div>
   </div>
-  <p class="xp-caption">A synthetic field on a 6° × 6° box. Land cells have no sea-surface temperature and are skipped in the average, which is what CDO does when missing values are flagged. As the target grid coarsens, the small warm eddy is averaged with its cooler surroundings, so its peak drops, and more target cells straddle the coastline.</p>
+  <p class="xp-caption">The figure shows a synthetic field on a 6° × 6° box. Its land cells have no sea-surface temperature and are skipped in the average, as CDO does when missing values are flagged. As the target grid coarsens, the small warm eddy is averaged with its cooler surroundings, so its peak drops, and more target cells straddle the coastline.</p>
 </div>
 
 <p>Remapping averages a narrow maximum with its surroundings, so the coarse grid sees a weaker peak, and sometimes a different feature becomes the maximum. Because potential intensity is a nonlinear function of its inputs, coarsening the inputs and then computing PI is also not the same as computing PI and then coarsening it.</p>
 
-<p>A target cell that straddles the coastline gets its sea-surface temperature only from the sea part, but its atmospheric profile is an average over sea and land, and the air over land can be very different. The result can be a physically inconsistent column that still produces a finite, plausible-looking number. Comparisons between grids therefore have to deal with coastlines explicitly, for example by keeping only cells that are entirely ocean on both grids, or by measuring the distance of each point from the coast.</p>
+<p>Coarsening also mixes sea and land, because a target cell that straddles the coastline gets its sea-surface temperature only from the sea part, but its atmospheric profile is an average over both. The air over land can be very different, so the result can be a physically inconsistent column that still produces a finite, plausible-looking number. Comparisons between grids therefore have to deal with coastlines explicitly, for example by keeping only cells that are entirely ocean on both grids, or by measuring the distance of each point from the coast.</p>
 
 <h2 id="temporal"><span class="num">7</span>Temporal remapping</h2>
 
-<p>ERA5’s ensemble provides fields every 3 hours, but many applications use daily or monthly means. One can compute PI at every 3-hourly time step and then average the results, or average the input fields over the window first and compute PI once, which is much cheaper. The results are not equal, because PI is a nonlinear function of its inputs: for a concave function \(f\), the average of \(f(x)\) is smaller than \(f\) of the average (Jensen’s inequality). Separately from that, any averaging removes short-lived peaks.</p>
+<p>ERA5’s ensemble provides fields every 3 hours, but many applications use daily or monthly means. One can compute PI at every 3-hourly time step and then average the results, or average the input fields over the window first and compute PI once, which is much cheaper. The two results are not equal, because PI is a nonlinear function of its inputs. For a concave function \(f\), for example, the average of \(f(x)\) is smaller than \(f\) of the average (Jensen’s inequality). Separately from that, any averaging removes short-lived peaks.</p>
 
 <div class="xp-widget" id="temporal-lab">
   <div class="xp-widget-head"><h3>Averaging before or after computing PI</h3></div>
@@ -282,7 +282,7 @@
       <div><dt>Largest gap between the two orders</dt><dd data-out="cut">–</dd></div>
     </dl>
   </div>
-  <p class="xp-caption">A synthetic month of 3-hourly inputs with a daily cycle, a short favourable spell around day 12 (warmer sea, colder outflow, drier near-surface air) and a cooler period later on. PI is computed with the formula from section 3. As the window grows, the brief peak around day 12 disappears. Here the two orders of averaging agree to a few hundredths of a m/s, because the inputs vary little within each window; the gap grows with the spread of the inputs inside the window and with how curved the PI function is over that spread.</p>
+  <p class="xp-caption">A synthetic month of 3-hourly inputs with a daily cycle, a short favourable spell around day 12 (warmer sea, colder outflow, drier near-surface air) and a cooler period later on. PI is computed from these inputs with the formula from section 3. The brief peak around day 12 disappears as the averaging window grows. The two orders of averaging agree here to a few hundredths of a m/s, because the inputs vary little within each window. The gap grows with the spread of the inputs inside the window and with how curved the PI function is over that spread.</p>
 </div>
 
 <p>Rapid intensification, usually defined as an increase of at least 30 knots in 24 hours (Kaplan and DeMaria, 2003), is a short-lived event. A monthly-mean potential intensity is fine for climatology, but it removes the brief high-PI conditions that rapid-intensification predictors are meant to pick up.</p>

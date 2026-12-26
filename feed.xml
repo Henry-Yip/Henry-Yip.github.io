@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://henry-yip.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://henry-yip.github.io/" rel="alternate" type="text/html" /><updated>2026-12-26T10:50:56+00:00</updated><id>https://henry-yip.github.io/feed.xml</id><title type="html">Henry Yip</title><subtitle>Henry Yip, MSc Physics student at ETH Zürich: tropical cyclones, atmospheric modelling, machine learning for weather prediction and computational physics.</subtitle><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><entry><title type="html">The Barnes–Hut Algorithm</title><link href="https://henry-yip.github.io/BarnesHut/" rel="alternate" type="text/html" title="The Barnes–Hut Algorithm" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-11-16T00:00:00+00:00</updated><id>https://henry-yip.github.io/BarnesHut</id><content type="html" xml:base="https://henry-yip.github.io/BarnesHut/"><![CDATA[<p>Today we are looking at the Barnes–Hut algorithm, the trick behind many gravity simulations of galaxies and of the large-scale structure of the universe. I wrote one in Python (compiled with Numba, otherwise we would be here all day), tested it against the exact answer, and checked whether it really is as fast as people say.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://henry-yip.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://henry-yip.github.io/" rel="alternate" type="text/html" /><updated>2026-12-26T11:00:51+00:00</updated><id>https://henry-yip.github.io/feed.xml</id><title type="html">Henry Yip</title><subtitle>Henry Yip, MSc Physics student at ETH Zürich: tropical cyclones, atmospheric modelling, machine learning for weather prediction and computational physics.</subtitle><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><entry><title type="html">The Barnes–Hut Algorithm</title><link href="https://henry-yip.github.io/BarnesHut/" rel="alternate" type="text/html" title="The Barnes–Hut Algorithm" /><published>2026-11-14T00:00:00+00:00</published><updated>2026-11-16T00:00:00+00:00</updated><id>https://henry-yip.github.io/BarnesHut</id><content type="html" xml:base="https://henry-yip.github.io/BarnesHut/"><![CDATA[<p>Today we are looking at the Barnes–Hut algorithm, the trick behind many gravity simulations of galaxies and of the large-scale structure of the universe. I wrote one in Python (compiled with Numba, otherwise we would be here all day), tested it against the exact answer, and checked whether it really is as fast as people say.</p>
 
 <h2 id="the-problem-with-direct-summation">The problem with direct summation</h2>
 
@@ -35,13 +35,13 @@
   </li>
 </ol>
 
-<p>The parameter \(\theta\) is the opening angle: \(s/d\) is roughly the angle the cell takes up in the sky, seen from the particle. With \(\theta = 0\) every cell gets opened and we are back to direct summation (only slower, because of the tree). A larger \(\theta\) means fewer and bigger cells, so it is faster but less accurate.</p>
+<p>The parameter \(\theta\) is called the opening angle, because \(s/d\) is roughly the angle the cell takes up in the sky, seen from the particle. With \(\theta = 0\) every cell gets opened and we are back to direct summation (only slower, because of the tree). A larger \(\theta\) means fewer and bigger cells, so it is faster but less accurate.</p>
 
 <p>The picture below shows this in 2D for 400 particles. The starred particle needs 36 cells and 20 single particles, so 56 interactions instead of 399. Notice that the cells it uses get bigger the further away they are.</p>
 
-<figure class=""><a href="/assets/images/barnes-hut/bh_quadtree.png" class="image-popup" title="A 2D version with θ = 0.5. Shaded squares are cells used as one mass, orange points are particles used on their own.
+<figure class=""><a href="/assets/images/barnes-hut/bh_quadtree.png" class="image-popup" title="A 2D version with θ = 0.5. Shaded squares are cells used as one mass, and orange points are particles used on their own.
 "><img src="/assets/images/barnes-hut/bh_quadtree.png" alt="A quadtree drawn over 400 points. Around one starred point, nearby points are marked individually, while further away whole squares, larger with distance, are shaded and marked at their centre of mass." loading="lazy" decoding="async" /></a><figcaption>
-      A 2D version with θ = 0.5. Shaded squares are cells used as one mass, orange points are particles used on their own.
+      A 2D version with θ = 0.5. Shaded squares are cells used as one mass, and orange points are particles used on their own.
 
     </figcaption></figure>
 
@@ -83,11 +83,11 @@
 
 <p>With \(D \approx \tfrac{2}{3}\log_2 N\), building the tree costs \(O(N \log N)\) and walking it costs \(O(N \log N)\) for any fixed \(\theta &gt; 0\) (for small \(\theta\) the constant grows like \(\theta^{-3}\)). So one force evaluation costs \(O(N \log N)\).</p>
 
-<p>The bound is generous: for \(\theta = 0.5\) it allows 1,742 cells per level, while my code needed about 2,100 interactions per particle in total for a million particles of the Plummer sphere below, in a tree 17 levels deep.</p>
+<p>The bound is generous, since for \(\theta = 0.5\) it allows 1,742 cells per level, while my code needed about 2,100 interactions per particle in total for a million particles of the Plummer sphere below, in a tree 17 levels deep.</p>
 
 <h3 id="worst-case">Worst case</h3>
 
-<p>The proof needs \(D\) to grow like \(\log N\). This is true for random points, and for realistic star clusters, but not in general. Put particle \(k\) at \(x = 2^{-k}\) on a line: every split separates only one particle from the rest, the tree has \(N\) levels, and building it costs about \(N^2/2\). So “\(O(N \log N)\)” really means “\(O(N \log N)\) unless the particles are absurdly clustered”. Also \(C(\theta)\) blows up as \(\theta \to 0\), which is just the statement that \(\theta = 0\) is direct summation again.</p>
+<p>The proof needs \(D\) to grow like \(\log N\). This is true for random points, and for realistic star clusters, but not in general. For example, if we put particle \(k\) at \(x = 2^{-k}\) on a line, every split separates only one particle from the rest, the tree has \(N\) levels, and building it costs about \(N^2/2\). So “\(O(N \log N)\)” really means “\(O(N \log N)\) unless the particles are absurdly clustered”. Also \(C(\theta)\) blows up as \(\theta \to 0\), which is just the statement that \(\theta = 0\) is direct summation again.</p>
 
 <h2 id="testing-it">Testing it</h2>
 
@@ -178,9 +178,9 @@
 <p>A few things to notice:</p>
 
 <ul>
-  <li>The error grows a bit faster than \(\theta^2\): between \(\theta = 0.2\) and \(0.8\) the median goes like \(\theta^{2.8}\) (and like \(\theta^{2.7}\) for the uniform cube, so it is not just the dense core). Each cell on its own is only wrong by about \(\theta^2\), so the steeper growth has to come from how the errors of many cells add up. I have not worked out the exponent properly.</li>
+  <li>The error grows a bit faster than \(\theta^2\), since between \(\theta = 0.2\) and \(0.8\) the median goes like \(\theta^{2.8}\) (and like \(\theta^{2.7}\) for the uniform cube, so it is not just the dense core). Each cell on its own is only wrong by about \(\theta^2\), so the steeper growth has to come from how the errors of many cells add up. I have not worked out the exponent properly.</li>
   <li>A small \(\theta\) is pointless at this size. At \(\theta = 0.1\) the tree does about as many interactions per particle (24,144) as direct summation does pairs per particle (25,000, thanks to Newton’s third law), and each of its interactions costs more because of the walk. It breaks even at about \(\theta = 0.25\).</li>
-  <li>The worst particles are much worse than the median: at \(\theta = 0.5\) the worst one is off by 3%. The 50 worst sit in the core of the cluster (median distance 0.13 from the centre, against 1.3 for all particles). There the net force is about 2.5 times smaller than typical, because the pulls from all sides nearly cancel, and the absolute error is about seven times larger, I think because that is where the cluster is densest.</li>
+  <li>The worst particles are much worse than the median, and at \(\theta = 0.5\) the worst one is off by 3%. The 50 worst sit in the core of the cluster (median distance 0.13 from the centre, against 1.3 for all particles). There the net force is about 2.5 times smaller than typical, because the pulls from all sides nearly cancel, and the absolute error is about seven times larger, I think because that is where the cluster is densest.</li>
 </ul>
 
 <h3 id="run-time-against-n">Run time against N</h3>
@@ -229,10 +229,10 @@
 </table>
 
 <ul>
-  <li>Direct summation follows \(N^2\) exactly: the slope on the log-log plot is 2.00.</li>
+  <li>Direct summation follows \(N^2\) exactly, with a slope of 2.00 on the log-log plot.</li>
   <li>Below somewhere between 5,000 and 10,000 particles direct summation wins (a simple double loop is hard to beat). At a million particles the tree is about 54 times faster.</li>
   <li>Every time \(N\) is multiplied by 10, the interactions per particle go up by a roughly constant amount, as expected for \(\log N\) growth: about 224 more per factor of 10 for the uniform cube. For the Plummer sphere it is about 650 per factor of 10 up to \(N = 10^5\), and only 398 from \(10^5\) to \(10^6\).</li>
-  <li>The run time of the tree grows with a log-log slope of 1.21, more than pure \(N \log N\) (1.09 in this range). About half of the extra is the algorithm itself: the total number of interactions grows with a slope of 1.15, because the count per particle is \(a \log N + b\) with a negative \(b\). The rest comes from memory access: my particles are stored in random order, so one particle after the next walks a different part of the tree, and once the tree no longer fits in the processor’s cache the time per interaction rises, from 7.5 ns at \(N = 10^4\) to 10 ns at \(N = 10^6\). Visiting the particles in the order of the tree instead keeps it at about 6 ns, and the million-particle walk drops from 21 s to 12 s. So the algorithm is \(N \log N\), but my first version was not very kind to the computer!</li>
+  <li>The run time of the tree grows with a log-log slope of 1.21, more than pure \(N \log N\) (1.09 in this range). About half of the extra is the algorithm itself, since the total number of interactions grows with a slope of 1.15, because the count per particle is \(a \log N + b\) with a negative \(b\). The rest comes from memory access. My particles are stored in random order, so one particle after the next walks a different part of the tree, and once the tree no longer fits in the processor’s cache the time per interaction rises from 7.5 ns at \(N = 10^4\) to 10 ns at \(N = 10^6\). Visiting the particles in the order of the tree instead keeps it at about 6 ns, and the million-particle walk drops from 21 s to 12 s. So the algorithm is \(N \log N\), but my first version was not very kind to the computer!</li>
 </ul>
 
 <h2 id="checks">Checks</h2>
@@ -247,7 +247,7 @@
 
 <h2 id="conclusion">Conclusion</h2>
 
-<p>Direct summation costs \(N(N-1)/2\) pair interactions. It is exact, and for fewer than a few thousand particles it is also the fastest. Barnes–Hut costs \(O(N \log N)\), as long as the particles are not absurdly clustered, in exchange for a small error that \(\theta\) controls. An opening angle of about 0.5 is a sensible choice: a median error of 0.1%, a worst particle off by 3%, and a speed-up that keeps growing with \(N\). At 0.7 the median is still only 0.3%, but the worst particle is off by 12%.</p>
+<p>Direct summation costs \(N(N-1)/2\) pair interactions. It is exact, and for fewer than a few thousand particles it is also the fastest. Barnes–Hut costs \(O(N \log N)\), as long as the particles are not absurdly clustered, in exchange for a small error that \(\theta\) controls. An opening angle of about 0.5 is a sensible choice, with a median error of 0.1%, a worst particle off by 3%, and a speed-up that keeps growing with \(N\). At 0.7 the median is still only 0.3%, but the worst particle is off by 12%.</p>
 
 <p>I did not store the quadrupole moment of every cell, which would be more accurate for the same \(\theta\), or try the fast multipole method of Greengard and Rokhlin (1987), which brings the cost down to \(O(N)\).</p>
 
@@ -297,7 +297,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <p>\(H\) is the energy, and \(G\) is the additional constant of motion discovered by Euler, which makes the problem integrable. The mass of the moving body drops out of the equations of motion, so \(p_x\) and \(p_y\) are momenta per unit mass.</p>
 
-<p>The paper <a href="https://arxiv.org/abs/1509.05220"><em>Syzygies in the Two Center Problem</em></a> shows that the values of \(H\) and \(G\) determine the type of orbit: \(S\) (satellite, the type found in part 6), \(L\) (lemniscate) and \(P\) (planetary).</p>
+<p>The paper <a href="https://arxiv.org/abs/1509.05220"><em>Syzygies in the Two Center Problem</em></a> shows that the values of \(H\) and \(G\) determine the type of orbit, which is \(S\) (satellite, the type found in part 6), \(L\) (lemniscate) or \(P\) (planetary).</p>
 
 <figure class=""><a href="/assets/images/SLP.png" class="image-popup" title="Orbit types for negative energy, with \(G\) along the horizontal axis and \(H\) along the vertical one, in the units of the paper. Figure from Syzygies in the Two Center Problem.
 "><img src="/assets/images/SLP.png" alt="Regions of the (G, H) plane corresponding to satellite, lemniscate and planetary orbits. Satellite orbits have negative G." loading="lazy" decoding="async" /></a><figcaption>
@@ -376,14 +376,14 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. The original quoted values of the book’s parameter \(e\) for the three orbits (2.5, 0.98 and 1.08). They came from a bug in the code that computed them and are removed. The original also left two things open: why \(S\) did not look like \(\operatorname{sn}\), and whether the mass of the moving body matters. Both are now answered in the text. The equation for \(S\) in terms of \(G\) and \(H\), the argument about bodies released from rest and the last figure were added in the second revision.</p>
+  <p>Revised on 25 October and 11 November 2026. The original quoted values of the book’s parameter \(e\) for the three orbits (2.5, 0.98 and 1.08). They came from a bug in the code that computed them and are removed. The original also left open why \(S\) did not look like \(\operatorname{sn}\) and whether the mass of the moving body matters. Both are now answered in the text. The equation for \(S\) in terms of \(G\) and \(H\), the argument about bodies released from rest and the last figure were added in the second revision.</p>
 
 </div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Two constants of motion sort the orbits of the two-centre problem into satellite, lemniscate and planetary types, and explain why a body released from rest stays on one side.]]></summary></entry><entry><title type="html">Scanning the Initial Velocities of Three Equal Masses</title><link href="https://henry-yip.github.io/NewOrbits/" rel="alternate" type="text/html" title="Scanning the Initial Velocities of Three Equal Masses" /><published>2024-07-22T00:00:00+01:00</published><updated>2026-12-25T00:00:00+00:00</updated><id>https://henry-yip.github.io/NewOrbits</id><content type="html" xml:base="https://henry-yip.github.io/NewOrbits/"><![CDATA[<div class="series-box">
   <p>Part 10 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a><br />Next: <a href="/TwoBodyProblemNew/">Problem of Two Fixed Centres (Part III)</a></p>
 </div>
 
-<p>This post describes a first systematic search for interesting orbits: a scan over a family of initial conditions, recording which ones keep the three bodies together.</p>
+<p>This post describes a first systematic search for interesting orbits. It is a scan over a family of initial conditions that records which ones keep the three bodies together.</p>
 
 <h2 id="set-up">Set-up</h2>
 
@@ -446,13 +446,13 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <h2 id="running-the-scan-again">Running the scan again</h2>
 
-<p>In November 2026 I ran the scan again, this time recording the energy of every run. The first figure is reproduced, with 97% of the plotted area in common, when a run is stopped once two bodies are more than 100 apart. In 2024 I quoted the limit as 20 from the origin; with that limit the outer band would be missing, so the figure was made with the larger one.</p>
+<p>In November 2026 I ran the scan again, this time recording the energy of every run. The first figure is reproduced, with 97% of the plotted area in common, when a run is stopped once two bodies are more than 100 apart. In 2024 I quoted the limit as 20 from the origin, but with that limit the outer band would be missing, so the figure was made with the larger one.</p>
 
 <p>The total energy of this family is</p>
 
 \[E = 3\left(a^2+b^2\right) - \tfrac{5}{2},\]
 
-<p>because the kinetic energy is \(3(a^2+b^2)\) and the three pairs start at distances 2, 1 and 1. It is positive outside the circle \(a^2+b^2 = \tfrac56\), of radius 0.913. With positive energy the bodies cannot stay together: the moment of inertia \(I = \sum_i \lvert\mathbf r_i\rvert^2\) obeys the Lagrange–Jacobi identity \(\ddot I = 4E - 2V\), and \(V &lt; 0\), so \(I\) grows without limit. Yet the dense band in the figure reaches \(\sqrt{a^2+b^2} = 1.1\). Those runs pass only because 50 time units is too short for the bodies to move 100 apart. Of the \(4\,539\) points that pass, 43% have positive energy.</p>
+<p>because the kinetic energy is \(3(a^2+b^2)\) and the three pairs start at distances 2, 1 and 1. It is positive outside the circle \(a^2+b^2 = \tfrac56\), of radius 0.913. With positive energy the bodies cannot stay together, because the moment of inertia \(I = \sum_i \lvert\mathbf r_i\rvert^2\) obeys the Lagrange–Jacobi identity \(\ddot I = 4E - 2V\), and \(V &lt; 0\), so \(I\) grows without limit. Yet the dense band in the figure reaches \(\sqrt{a^2+b^2} = 1.1\). Those runs pass only because 50 time units is too short for the bodies to move 100 apart. Of the \(4\,539\) points that pass, 43% have positive energy.</p>
 
 <p>Inside the circle, \(4\,056\) runs fail, and in all but three of them the energy changed by more than its own magnitude. A close encounter that a step of \(0.001\) cannot resolve gave one body a kick, and that body then left. Whether those systems would really have broken up, the run cannot say. The passes thin out towards small \(a\) and \(b\) because bodies that start slowly fall almost straight towards each other.</p>
 
@@ -512,7 +512,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
   <li>Reconstruct the motion in the plane from that curve, and show that the three bodies follow a single figure-eight-shaped curve.</li>
 </ol>
 
-<p>The figure eight is special: numerical work by Simó indicates that it is <em>stable</em>, which is very rare among choreographies (orbits in which all the bodies follow the same curve). By contrast, Lagrange’s equilateral circular orbit with three equal masses is a choreography too, but it is unstable (see Routh’s criterion in <a href="/Convergence/">part 8</a>).</p>
+<p>The figure eight is special, because numerical work by Simó indicates that it is <em>stable</em>, which is very rare among choreographies (orbits in which all the bodies follow the same curve). By contrast, Lagrange’s equilateral circular orbit with three equal masses is a choreography too, but it is unstable (see Routh’s criterion in <a href="/Convergence/">part 8</a>).</p>
 
 <h2 id="step-1-finding-minimisers">Step 1: finding minimisers</h2>
 
@@ -526,7 +526,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <p>and \(H^1\) consists of paths that, together with their time derivatives, are square integrable, which is the right setting for the direct method. Throughout, \(T\) is the duration of this arc, one twelfth of the period of the final orbit.</p>
 
-<p>The conditions at the two ends do not change when the triangle is rotated, so a minimiser can be taken to have zero angular momentum: any rotation of the triangle along the way adds kinetic energy without changing \(U\). The problem can then be studied in the space of triangles up to rotation, which is \(\mathbb{R}^3\), a cone over the shape sphere with the size of the triangle as the radial direction.</p>
+<p>The conditions at the two ends do not change when the triangle is rotated, so a minimiser can be taken to have zero angular momentum, since any rotation of the triangle along the way adds kinetic energy without changing \(U\). The problem can then be studied in the space of triangles up to rotation, which is \(\mathbb{R}^3\), a cone over the shape sphere with the size of the triangle as the radial direction.</p>
 
 <p>That a minimiser exists is standard. The difficulty is that for Newton’s \(1/r\) potential a path that runs into a collision still has finite action, so nothing so far prevents the minimiser from being such a path.</p>
 
@@ -534,7 +534,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <h3 id="lower-bound-for-paths-with-collisions">Lower bound for paths with collisions</h3>
 
-<p>If a path in \(\Lambda\) has a collision (double or triple), its action is at least \(A_2\), where \(A_2\) is the action of the collinear two-body solution in which two unit masses start at collision and come to rest a time \(T\) later, with the centre of mass fixed. The reason is that removing the third mass can only lower the action, and for two bodies a theorem of Gordon identifies the cheapest path with a collision. Explicitly,</p>
+<p>If a path in \(\Lambda\) has a collision (double or triple), its action is at least \(A_2\). Here \(A_2\) is the action of the collinear two-body solution in which two unit masses start at collision and come to rest a time \(T\) later, with the centre of mass fixed. The reason is that removing the third mass can only lower the action, and for two bodies a theorem of Gordon identifies the cheapest path with a collision. Explicitly,</p>
 
 \[A_2 = \frac{3}{2}\left(\frac{\pi^2\, T}{2}\right)^{1/3} .\]
 
@@ -606,7 +606,7 @@ H&amp;=\frac{1}{2}\left(p_x^2+p_y^2\right) \\
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. The outline stated the key step the wrong way round. It said to show that every collision-free path has a smaller action than the cheapest path with a collision. What the proof needs is one collision-free test path whose action is below a lower bound for all paths with collisions; then the minimiser cannot collide. The outline is rewritten in numbered steps, and the configuration space is written \(X\) instead of \(\chi\). The second revision added the formulas and numerical values of the actions from the paper, the reason the minimiser has zero angular momentum, and the reflection argument that joins the arcs. Previously titled “A Proof of the Existence of the Figure-8 Orbit using Actions and the Shape Sphere”.</p>
+  <p>Revised on 25 October and 11 November 2026. The outline stated the key step the wrong way round. It said to show that every collision-free path has a smaller action than the cheapest path with a collision. What the proof needs is one collision-free test path whose action is below a lower bound for all paths with collisions, because then the minimiser cannot collide. The outline is rewritten in numbered steps, and the configuration space is written \(X\) instead of \(\chi\). The second revision added the formulas and numerical values of the actions from the paper, the reason the minimiser has zero angular momentum, and the reflection argument that joins the arcs. Previously titled “A Proof of the Existence of the Figure-8 Orbit using Actions and the Shape Sphere”.</p>
 
 </div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[An outline of Chenciner and Montgomery's variational proof: minimise the action over one twelfth of the orbit, rule out collisions, and assemble the figure eight.]]></summary></entry><entry><title type="html">Sundman’s Power Series Solution to the Three-Body Problem (Part II)</title><link href="https://henry-yip.github.io/Convergence/" rel="alternate" type="text/html" title="Sundman’s Power Series Solution to the Three-Body Problem (Part II)" /><published>2024-07-16T00:00:00+01:00</published><updated>2026-10-25T00:00:00+01:00</updated><id>https://henry-yip.github.io/Convergence</id><content type="html" xml:base="https://henry-yip.github.io/Convergence/"><![CDATA[<div class="series-box">
   <p>Part 8 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
@@ -895,7 +895,7 @@ R_\theta \cdot (x_1, x_2, x_3) &amp;= (e^{i\theta} x_1, e^{i\theta} x_2, e^{i\th
 S \cdot (x_1, x_2, x_3) &amp;= (\bar{x}_1, \bar{x}_2, \bar{x}_3).
 \end{aligned}\]
 
-<p>Taking the quotient of \(X\) by the rotation group \(SO(2)\) gives a space homeomorphic to \(\mathbb{R}^3\), whose points are oriented congruence classes of triangles. Fixing the overall size as well, by setting the moment of inertia to \(I = 1\), leaves a 2-sphere whose points are <strong>oriented similarity classes</strong> of triangles: the <strong>shape sphere</strong>.</p>
+<p>Taking the quotient of \(X\) by the rotation group \(SO(2)\) gives a space homeomorphic to \(\mathbb{R}^3\), whose points are oriented congruence classes of triangles. Fixing the overall size as well, by setting the moment of inertia to \(I = 1\), leaves a 2-sphere whose points are <strong>oriented similarity classes</strong> of triangles. This is the <strong>shape sphere</strong>.</p>
 
 <h2 id="the-maps">The maps</h2>
 
@@ -941,14 +941,14 @@ S \cdot (x_1, x_2, x_3) &amp;= (\bar{x}_1, \bar{x}_2, \bar{x}_3).
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. The original called the quotient by rotations, which is homeomorphic to \(\mathbb{R}^3\), the set of oriented similarity classes of triangles. Those are its congruence classes; the similarity classes form the shape sphere. The domain of the Jacobi map was written \(\mathcal{X}\) instead of \(X\), and Hopf was misspelt. The description of the landmarks on the sphere was added, and the paper is now linked on arXiv.</p>
+  <p>Revised on 25 October and 11 November 2026. The original called the quotient by rotations, which is homeomorphic to \(\mathbb{R}^3\), the set of oriented similarity classes of triangles. Those are its congruence classes, while the similarity classes form the shape sphere. The domain of the Jacobi map was written \(\mathcal{X}\) instead of \(X\), and Hopf was misspelt. The description of the landmarks on the sphere was added, and the paper is now linked on arXiv.</p>
 
 </div>]]></content><author><name>Henry Yip</name><email>hoyiph@student.ethz.ch</email></author><category term="Three-Body Problem" /><category term="Classical Mechanics" /><summary type="html"><![CDATA[Reducing the planar three-body problem by translations, rotations and scaling: the Jacobi map, the Hopf map, and orbits drawn on the shape sphere.]]></summary></entry><entry><title type="html">Problem of Two Fixed Centres (Part I)</title><link href="https://henry-yip.github.io/EulerProblem/" rel="alternate" type="text/html" title="Problem of Two Fixed Centres (Part I)" /><published>2024-06-28T00:00:00+01:00</published><updated>2026-11-11T00:00:00+00:00</updated><id>https://henry-yip.github.io/EulerProblem</id><content type="html" xml:base="https://henry-yip.github.io/EulerProblem/"><![CDATA[<div class="series-box">
   <p>Part 4 of 11 of <a href="/projects/three-body/#research-log">the research log of my 2024 summer project on the three-body problem</a>, at the University of Edinburgh, supervised by Prof. Jenni Smillie.</p>
   <p>Previous: <a href="/TwoBodyProblemCont/">Ellipses and the Two-Body Problem</a><br />Next: <a href="/ShapeSphere/">Understanding and Visualising the Shape Sphere</a></p>
 </div>
 
-<p>This post introduces the <strong>problem of two fixed centres</strong>, also known as <em>Euler’s three-body problem</em>: a small body moving under the gravity of two masses held fixed in place. Unlike the general three-body problem, it is integrable.</p>
+<p>This post introduces the <strong>problem of two fixed centres</strong>, also known as <em>Euler’s three-body problem</em>, in which a small body moves under the gravity of two masses held fixed in place. Unlike the general three-body problem, it is integrable.</p>
 
 <h2 id="set-up">Set-up</h2>
 
@@ -1133,7 +1133,7 @@ r \leq \frac{\mu}{\alpha^2} = 2a, \\
 
 \[r = \frac{C^2/\mu}{1 + e\cos\theta},\]
 
-<p>which is the polar equation of a conic with a focus at the origin, semi-latus rectum \(p = C^2/\mu\) and eccentricity \(e = \lvert\mathbf{e}\rvert\). Bound orbits (\(e&lt;1\)) are ellipses: this is <strong>Kepler’s first law</strong>. The eccentricity vector points from the focus towards the point of closest approach.</p>
+<p>which is the polar equation of a conic with a focus at the origin, semi-latus rectum \(p = C^2/\mu\) and eccentricity \(e = \lvert\mathbf{e}\rvert\). Bound orbits (\(e&lt;1\)) are ellipses, which is <strong>Kepler’s first law</strong>. The eccentricity vector points from the focus towards the point of closest approach.</p>
 
 <p>The second and third laws are derived in <a href="/KeplerVirial/">my post on Kepler’s third law</a>.</p>
 

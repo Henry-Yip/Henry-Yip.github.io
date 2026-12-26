@@ -167,7 +167,7 @@
 \(\mathbf{v}_{i+1} = \mathbf{v}_i + \frac{\mathbf{F}_i + \mathbf{F}_{i+1}}{2m}\, \Delta t .\)</li>
 </ol>
 
-<p>The scheme needs one new force evaluation per step and is second-order accurate: halving \(\Delta t\) divides the error by four. I started to add the classical fourth-order Runge–Kutta method as well and then dropped it. It is more accurate per step, but it is not symplectic, so its energy error grows steadily over a long run, while Verlet’s stays bounded. <a href="/SymplecticIntegrators/">Part 2</a> explains why.</p>
+<p>The scheme needs one new force evaluation per step and is second-order accurate, so halving \(\Delta t\) divides the error by four. I started to add the classical fourth-order Runge–Kutta method as well and then dropped it, because it is not symplectic. It is more accurate per step, but its energy error grows steadily over a long run, while Verlet’s stays bounded. <a href="/SymplecticIntegrators/">Part 2</a> explains why.</p>
 
 <h2 id="results">Results</h2>
 
@@ -176,7 +176,7 @@
 <figure class="">
   <video class="gif-video" src="/assets/video/Moth1.mp4" poster="/assets/video/Moth1.jpg" width="640" height="480" autoplay="" loop="" muted="" playsinline="" aria-label="Animation of three bodies orbiting each other chaotically, with one occasionally flung away."></video></figure>
 
-<p>When two bodies pass very close to each other, the force between them becomes very large and one of them can leave at high speed. Part of this is physical: a close encounter transfers energy between the bodies, which is how a spacecraft gains speed in a <a href="https://en.wikipedia.org/wiki/Gravity_assist">gravity assist</a>. Part of it is numerical. With a fixed time step, a very close pass is covered by only a few steps, the energy is no longer conserved, and a body can be thrown out when it should not be. The two cases can be told apart by checking the total energy during the run, which is why the later posts track the energy error.</p>
+<p>When two bodies pass very close to each other, the force between them becomes very large and one of them can leave at high speed. Part of this is physical, because a close encounter transfers energy between the bodies, which is how a spacecraft gains speed in a <a href="https://en.wikipedia.org/wiki/Gravity_assist">gravity assist</a>. Part of it is numerical. With a fixed time step, a very close pass is covered by only a few steps, the energy is no longer conserved, and a body can be thrown out when it should not be. The two cases can be told apart by checking the total energy during the run, so the later posts track the energy error.</p>
 
 <h2 id="figure-eight-orbits">Figure-eight orbits</h2>
 

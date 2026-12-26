@@ -147,7 +147,7 @@
   <p>Previous: <a href="/Figure8Proof/">Proving the Figure-Eight Orbit Exists: Action Minimisation on the Shape Sphere</a><br />Next: <a href="/TwoBodyProblemNew/">Problem of Two Fixed Centres (Part III)</a></p>
 </div>
 
-<p>This post describes a first systematic search for interesting orbits: a scan over a family of initial conditions, recording which ones keep the three bodies together.</p>
+<p>This post describes a first systematic search for interesting orbits. It is a scan over a family of initial conditions that records which ones keep the three bodies together.</p>
 
 <h2 id="set-up">Set-up</h2>
 
@@ -210,13 +210,13 @@
 
 <h2 id="running-the-scan-again">Running the scan again</h2>
 
-<p>In November 2026 I ran the scan again, this time recording the energy of every run. The first figure is reproduced, with 97% of the plotted area in common, when a run is stopped once two bodies are more than 100 apart. In 2024 I quoted the limit as 20 from the origin; with that limit the outer band would be missing, so the figure was made with the larger one.</p>
+<p>In November 2026 I ran the scan again, this time recording the energy of every run. The first figure is reproduced, with 97% of the plotted area in common, when a run is stopped once two bodies are more than 100 apart. In 2024 I quoted the limit as 20 from the origin, but with that limit the outer band would be missing, so the figure was made with the larger one.</p>
 
 <p>The total energy of this family is</p>
 
 \[E = 3\left(a^2+b^2\right) - \tfrac{5}{2},\]
 
-<p>because the kinetic energy is \(3(a^2+b^2)\) and the three pairs start at distances 2, 1 and 1. It is positive outside the circle \(a^2+b^2 = \tfrac56\), of radius 0.913. With positive energy the bodies cannot stay together: the moment of inertia \(I = \sum_i \lvert\mathbf r_i\rvert^2\) obeys the Lagrange–Jacobi identity \(\ddot I = 4E - 2V\), and \(V &lt; 0\), so \(I\) grows without limit. Yet the dense band in the figure reaches \(\sqrt{a^2+b^2} = 1.1\). Those runs pass only because 50 time units is too short for the bodies to move 100 apart. Of the \(4\,539\) points that pass, 43% have positive energy.</p>
+<p>because the kinetic energy is \(3(a^2+b^2)\) and the three pairs start at distances 2, 1 and 1. It is positive outside the circle \(a^2+b^2 = \tfrac56\), of radius 0.913. With positive energy the bodies cannot stay together, because the moment of inertia \(I = \sum_i \lvert\mathbf r_i\rvert^2\) obeys the Lagrange–Jacobi identity \(\ddot I = 4E - 2V\), and \(V &lt; 0\), so \(I\) grows without limit. Yet the dense band in the figure reaches \(\sqrt{a^2+b^2} = 1.1\). Those runs pass only because 50 time units is too short for the bodies to move 100 apart. Of the \(4\,539\) points that pass, 43% have positive energy.</p>
 
 <p>Inside the circle, \(4\,056\) runs fail, and in all but three of them the energy changed by more than its own magnitude. A close encounter that a step of \(0.001\) cannot resolve gave one body a kick, and that body then left. Whether those systems would really have broken up, the run cannot say. The passes thin out towards small \(a\) and \(b\) because bodies that start slowly fall almost straight towards each other.</p>
 

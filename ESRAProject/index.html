@@ -144,17 +144,17 @@
           </div>
         </section>
         <main class="xp-article" id="xp-main">
-          <p>When a container of liquid starts or stops suddenly, as it does on a packaging line, the liquid sloshes. The full problem is governed by the Navier–Stokes equations, which have closed-form solutions only in special cases. This page sets out a simpler research problem: can a few coupled pendulums, or a simple wave equation, describe the moving surface well enough to be useful?</p>
+          <p>When a container of liquid starts or stops suddenly, as it does on a packaging line, the liquid sloshes. The full problem is governed by the Navier–Stokes equations, which have closed-form solutions only in special cases. This page sets out a simpler research problem, which is whether a few coupled pendulums, or a simple wave equation, can describe the moving surface well enough to be useful.</p>
 
 <p>It began as a group research project at the Edinburgh Scientific Researchers Association (ESRA), with Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen.</p>
 
 <h2 id="the-starting-point">The starting point</h2>
 
-<p>The paper <em>Modelling Transient Liquid Slosh Behavior at Variable Operating Speeds Induced by Intermittent Motions in Packaging Machines</em> represents the liquid surface as a plane that stays perpendicular to a single imaginary pendulum. A real surface does not stay flat, so we looked at two ways of letting it bend: several coupled pendulums, each setting the direction of part of the surface, and a continuous description of the surface as a wave.</p>
+<p>The paper <em>Modelling Transient Liquid Slosh Behavior at Variable Operating Speeds Induced by Intermittent Motions in Packaging Machines</em> represents the liquid surface as a plane that stays perpendicular to a single imaginary pendulum. A real surface does not stay flat, so we looked at two ways of letting it bend. The first uses several coupled pendulums, each setting the direction of part of the surface, and the second describes the surface continuously as a wave.</p>
 
 <h2 id="discrete-model-a-chain-of-pendulums">Discrete model: a chain of pendulums</h2>
 
-<p>The surface is split into straight pieces, and each piece takes its direction from a pendulum. The pendulums form a chain hanging from the centre of the surface, each from the one above. With \(n\) pendulums the surface has \(2n\) pieces, and the \(k\)-th piece on each side stays perpendicular to rod \(k\). One pendulum gives the flat, tilting surface of the original paper; more pendulums let the surface bend.</p>
+<p>The surface is split into straight pieces, and each piece takes its direction from a pendulum. The pendulums form a chain hanging from the centre of the surface, each from the one above. With \(n\) pendulums the surface has \(2n\) pieces, and the \(k\)-th piece on each side stays perpendicular to rod \(k\). One pendulum gives the flat, tilting surface of the original paper, while more pendulums let the surface bend.</p>
 
 <p>For a container of mass \(M\) at position \(x\) and bobs of mass \(m\) on rods of length \(\ell\), bob \(k\) sits at</p>
 
@@ -179,21 +179,21 @@
 &amp;\qquad+\left(\cos\theta_1\,\dot\theta_1+\cos\theta_2\,\dot\theta_2\right)^2\Bigr].
 \end{aligned}\]
 
-<p>There is no analytic solution, so the equations of motion are integrated numerically. To compare different \(n\) fairly, the totals are kept fixed: the rods add up to 10 cm, the bobs to 0.2 kg and the extra masses to 0.1 kg, in a 1 kg container. Starting at rest with every rod at 0.2 rad, a high-accuracy adaptive solver conserves the energy to better than \(10^{-12}\) for every \(n\) from 2 to 5, and fourth-order Runge–Kutta with a 1 ms step agrees with it to better than \(2\times10^{-7}\) rad.</p>
+<p>There is no analytic solution, so the equations of motion are integrated numerically. To compare different \(n\) fairly, the totals are kept fixed, so the rods add up to 10 cm, the bobs to 0.2 kg and the extra masses to 0.1 kg, in a 1 kg container. Starting at rest with every rod at 0.2 rad, a high-accuracy adaptive solver conserves the energy to better than \(10^{-12}\) for every \(n\) from 2 to 5. Fourth-order Runge–Kutta with a 1 ms step agrees with this solver to better than \(2\times10^{-7}\) rad.</p>
 
 <figure class="slosh" id="slosh-discrete" data-src="/assets/data/esra_discrete.json">
   <canvas role="img" aria-label="Animation of a container of liquid with a chain of pendulums hanging from the centre of the surface. As the pendulums swing, each piece of the surface stays perpendicular to its rod, so the surface tilts and bends."></canvas>
   <div class="slosh__bar"><button type="button" class="btn btn--inverse btn--small" data-act="play">Pause</button><span class="slosh__seg" role="group" aria-label="Number of pendulums"><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button><button type="button" data-n="5" aria-pressed="false">5</button> pendulums</span><span class="slosh__read" data-read=""></span></div>
-  <figcaption>The pendulum model at half speed; choose how many pendulums. They hang in a chain from the centre of the surface, top rod teal and bottom rod orange, and the k-th piece of the surface on each side stays perpendicular to rod k. The container is 20 cm wide and is free to move, so the liquid pushes it back and forth; the tick on the ground marks where it started.</figcaption>
+  <figcaption>The pendulum model at half speed, with the number of pendulums set by the buttons. They hang in a chain from the centre of the surface, top rod teal and bottom rod orange, and the k-th piece of the surface on each side stays perpendicular to rod k. The container is 20 cm wide and is free to move, so the liquid pushes it back and forth, and the tick on the ground marks where it started.</figcaption>
 </figure>
 
-<p>More pendulums let the surface bend more: the largest rod angle grows from 0.28 rad with two pendulums to 0.42 rad with five. The lowest sloshing frequency of the chain, found from its small oscillations, settles as \(n\) grows: 9.20, 9.46, 9.61 and 9.70 rad/s for \(n\) = 2, 3, 4 and 5. A real tank of the same size, 20 cm wide with 12 cm of liquid, sloshes at 12.1 rad/s, so with these parameters the chain is about 20 % too slow.</p>
+<p>More pendulums let the surface bend more, and the largest rod angle grows from 0.28 rad with two pendulums to 0.42 rad with five. The lowest sloshing frequency of the chain, found from its small oscillations, settles as \(n\) grows, with 9.20, 9.46, 9.61 and 9.70 rad/s for \(n\) = 2, 3, 4 and 5. A real tank of the same size, 20 cm wide with 12 cm of liquid, sloshes at 12.1 rad/s, so with these parameters the chain is about 20 % too slow.</p>
 
 <h2 id="continuous-model-the-surface-as-a-wave">Continuous model: the surface as a wave</h2>
 
 <p>The second model describes the surface as a smooth curve, the height \(\eta(x, t)\) of the surface above its resting level at each point \(x\) across the container, and asks how that curve moves.</p>
 
-<p>If one part of a guitar string is pulled up, its neighbours pull it back, and the disturbance travels along the string as a wave. A shallow layer of liquid behaves in the same way: where the surface is raised, the extra weight pushes the water underneath sideways, which lowers that part and raises its neighbours. For small motions this gives the wave equation</p>
+<p>If one part of a guitar string is pulled up, its neighbours pull it back, and the disturbance travels along the string as a wave. A shallow layer of liquid behaves in the same way, because where the surface is raised, the extra weight pushes the water underneath sideways, which lowers that part and raises its neighbours. For small motions this gives the wave equation</p>
 
 \[\frac{\partial^2 \eta}{\partial t^2} + \gamma\,\frac{\partial \eta}{\partial t} = c^2\,\frac{\partial^2 \eta}{\partial x^2}, \qquad c = \sqrt{gh},\]
 
@@ -203,12 +203,12 @@
 
 \[\ddot q_n + \gamma\,\dot q_n + \omega_n^2\, q_n = \frac{4h}{L}\,a(t), \qquad n = 1, 3, 5, \ldots\]
 
-<p>Only the odd modes are excited: the ones that raise one side of the surface and lower the other. This solution agrees with a direct simulation of the shallow-water equations to 0.2 % of the wave height.</p>
+<p>Only the odd modes, which raise one side of the surface and lower the other, are excited. This solution agrees with a direct simulation of the shallow-water equations to 0.2 % of the wave height.</p>
 
 <figure class="slosh" id="slosh-continuous">
   <canvas role="img" aria-label="Animation of a container of shallow liquid being shaken from side to side. The surface rises at one wall and falls at the other, and waves run back and forth."></canvas>
   <div class="slosh__bar"><button type="button" class="btn btn--inverse btn--small" data-act="play">Pause</button><span class="slosh__read" data-read=""></span></div>
-  <figcaption>The wave model at half speed, drawn to scale: a 20 cm wide container holding 3 cm of liquid, shaken back and forth over 1.2 cm about once a second (ω = 6 rad/s, a little below the lowest natural frequency ω₁ = 8.5 rad/s). The surface rises at one wall and falls at the other, by up to about 7 mm, and the waves set off at the start slowly die away.</figcaption>
+  <figcaption>The wave model at half speed, drawn to scale for a 20 cm wide container holding 3 cm of liquid, shaken back and forth over 1.2 cm about once a second (ω = 6 rad/s, a little below the lowest natural frequency ω₁ = 8.5 rad/s). The surface rises at one wall and falls at the other, by up to about 7 mm, and the waves set off at the start slowly die away.</figcaption>
 </figure>
 
 <script src="/assets/js/slosh.js" defer=""></script>
@@ -225,11 +225,11 @@
 
 <h2 id="credits">Credits</h2>
 
-<p>I thank Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen for their work on the original group project. In October 2026 I redid the calculations and simulations on this page; the parameter values in them are illustrative.</p>
+<p>I thank Patrick Truong, Gregory Barbanel and Abdullah Fouzuddeen for their work on the original group project. In October 2026 I redid the calculations and simulations on this page, and the parameter values in them are illustrative.</p>
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 and 26 October 2026. The introduction said the Navier–Stokes equations have no analytic solution. They do in special cases; what they lack is a general closed-form solution. The page also described the models only in words, and the group’s original calculations contained errors:</p>
+  <p>Revised on 25 and 26 October 2026. The introduction said the Navier–Stokes equations have no analytic solution. They do in special cases, but they lack a general closed-form solution. The page also described the models only in words, and the group’s original calculations contained errors:</p>
 
   <ul>
     <li>The solution given for the continuous model satisfied neither its equation nor its initial and boundary conditions, and its damping term, \(-d\,(\partial u/\partial t)^2\), did not oppose the motion.</li>

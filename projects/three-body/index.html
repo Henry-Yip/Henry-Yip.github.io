@@ -114,9 +114,9 @@
     <div class="xp-body">
       <nav class="xp-toc" id="xp-toc" aria-label="On this page"></nav>
       <main class="xp-article" id="xp-main">
-        <p>In the summer of 2024 I spent eight weeks on the gravitational three-body problem in the School of Physics and Astronomy at the University of Edinburgh, supervised by Prof. Jenni Smillie and funded by a Career Development Summer Scholarship. I reproduced and visualised important orbits, and studied the proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
+        <p>In the summer of 2024 I spent eight weeks on the gravitational three-body problem in the School of Physics and Astronomy at the University of Edinburgh. The project was supervised by Prof. Jenni Smillie and funded by a Career Development Summer Scholarship. In it I reproduced and visualised important orbits, and studied the proof that the figure-eight orbit exists and the convergence of Sundman’s series.</p>
 
-<p>The full write-up is in the <a href="/assets/Project_Report.pdf">final report (PDF)</a>; its values of the eccentricity parameter e for the two-centre orbits are wrong (see <a href="/TwoBodyProblemNew/">part 11 of the log</a>), section 5.3 wrongly calls the space of admissible paths compact, and its orbit search is rerun in <a href="/NewOrbits/">part 10</a>. I kept a <a href="#research-log">research log</a> while the project ran. One part became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a> on Euler’s problem of two fixed centres.</p>
+<p>The full write-up is in the <a href="/assets/Project_Report.pdf">final report (PDF)</a>. In this report, the values of the eccentricity parameter e for the two-centre orbits are wrong (see <a href="/TwoBodyProblemNew/">part 11 of the log</a>), and section 5.3 wrongly calls the space of admissible paths compact. Its orbit search is rerun in <a href="/NewOrbits/">part 10</a> of the <a href="#research-log">research log</a>, which I kept while the project ran. One part of the project, on Euler’s problem of two fixed centres, became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a>.</p>
 
 <h2 id="problem"><span class="num">1</span>The problem</h2>
 
@@ -124,7 +124,7 @@
 
 \[m_i\,\ddot{\mathbf r}_i = \sum_{j\neq i} \frac{G m_i m_j\,(\mathbf r_j-\mathbf r_i)}{\lVert \mathbf r_j-\mathbf r_i\rVert^3}, \qquad i = 1, 2, 3.\]
 
-<p>For two bodies this reduces to one body moving in a central force, and the orbits are conic sections: Kepler’s ellipses, parabolas and hyperbolas. With three bodies there is no such reduction. The conserved quantities (energy, momentum and angular momentum) are not enough to pin down the motion, and many motions are chaotic: two starting points that differ by a tiny amount end up far apart.</p>
+<p>For two bodies this reduces to one body moving in a central force, and the orbits are conic sections, which are Kepler’s ellipses, parabolas and hyperbolas. With three bodies there is no such reduction. The conserved quantities (energy, momentum and angular momentum) are not enough to pin down the motion, and many motions are chaotic, so two starting points that differ by a tiny amount end up far apart.</p>
 
 <p>Throughout this page the three masses are equal and I use units with \(G = m = 1\).</p>
 
@@ -145,7 +145,7 @@
 \mathbf x &amp;\leftarrow \mathbf x + d_k\,\Delta t\,\mathbf v, \qquad k = 1, \ldots, s.
 \end{aligned}\]
 
-<p>One kick and one drift give symplectic Euler. With \(c = (\tfrac12, \tfrac12)\) and \(d = (1, 0)\) this is the velocity Verlet method. Ruth’s third-order scheme and Forest and Ruth’s fourth-order scheme (the “Neri method” of my report and paper) use three and four stages with carefully chosen coefficients. A symplectic integrator does not conserve the energy exactly. What it conserves, up to an error that shrinks exponentially as the step is reduced, is a slightly modified Hamiltonian, so the energy error stays bounded instead of drifting. The classical fourth-order Runge–Kutta method is just as accurate per step but not symplectic, and its error keeps growing.</p>
+<p>One kick and one drift give symplectic Euler. With \(c = (\tfrac12, \tfrac12)\) and \(d = (1, 0)\) this is the velocity Verlet method. Ruth’s third-order scheme and Forest and Ruth’s fourth-order scheme (the “Neri method” of my report and paper) use three and four stages with carefully chosen coefficients. A symplectic integrator does not conserve the energy exactly. Instead it conserves a slightly modified Hamiltonian, up to an error that shrinks exponentially as the step is reduced, so the energy error stays bounded instead of drifting. The classical fourth-order Runge–Kutta method is just as accurate per step but not symplectic, and its error keeps growing.</p>
 
 <div class="xp-widget" id="drift-lab">
   <div class="xp-widget-head"><h3>Energy error of five integrators on the figure-eight orbit</h3></div>
@@ -158,32 +158,32 @@
       <tbody></tbody>
     </table></div>
   </div>
-  <p class="xp-caption">Each method integrates twenty periods of the figure-eight from the same starting point. The two dashed methods are not symplectic, and their errors keep growing; the symplectic ones level off. Forest–Ruth costs three force evaluations per step against four for Runge–Kutta, and at the default step its error is about eight times smaller.</p>
+  <p class="xp-caption">Each method integrates twenty periods of the figure-eight from the same starting point. The two dashed methods are not symplectic, and their errors keep growing, while the errors of the symplectic ones level off. Forest–Ruth costs three force evaluations per step against four for Runge–Kutta, and at the default step its error is about eight times smaller.</p>
 </div>
 
 <h2 id="orbits"><span class="num">4</span>Periodic orbits</h2>
 
-<p>Most three-body motions are chaotic, but special starting points give orbits that repeat exactly. A family studied by Šuvakov and Dmitrašinović starts with the three bodies on a line, at \((-1, 0)\), \((1, 0)\) and \((0, 0)\), with velocities \((a, b)\), \((a, b)\) and \((-2a, -2b)\), so that the total momentum and the angular momentum are both zero. Different values of \((a, b)\) give the figure-eight, butterflies, moths and yin-yangs. Šuvakov and Dmitrašinović found them by scanning the \((a, b)\) plane for starting points whose motion comes back close to where it began.</p>
+<p>Most three-body motions are chaotic, but special starting points give orbits that repeat exactly. A family studied by Šuvakov and Dmitrašinović starts with the three bodies on a line, at \((-1, 0)\), \((1, 0)\) and \((0, 0)\). Their velocities are \((a, b)\), \((a, b)\) and \((-2a, -2b)\), so the total momentum and the angular momentum are both zero. Different values of \((a, b)\) give the figure-eight, butterflies, moths and yin-yangs. Šuvakov and Dmitrašinović found these orbits by scanning the \((a, b)\) plane for starting points whose motion comes back close to where it began.</p>
 
 <p>The starting velocity also fixes the total energy. With \(G\) and the masses equal to 1, the outer bodies each have kinetic energy \(\tfrac12(a^2+b^2)\) and the middle one \(2(a^2+b^2)\), and the three pairs, at distances 2, 1 and 1, have potential energy \(-\tfrac12 - 1 - 1\). So</p>
 
 \[E = 3\left(a^2+b^2\right) - \tfrac52,\]
 
-<p>which is zero on the quarter circle \(a^2+b^2 = \tfrac56\), of radius 0.913, drawn dashed on the map below. Outside it, in the corner where the bodies start fastest, the energy is positive. That corner covers \(1-\tfrac{5\pi}{24}\), about 35 %, of the square \(0 \le a, b \le 1\). With positive energy the three bodies cannot stay together. Their moment of inertia about the centre of mass, \(I = \sum_i \lvert\mathbf r_i\rvert^2\), obeys the Lagrange–Jacobi identity \(\ddot I = 4E - 2V\), and the potential energy \(V\) is negative, so \(\ddot I &gt; 4E &gt; 0\). At the start \(I = 2\) and \(\dot I = 0\), so \(I &gt; 2 + 2Et^2\): the bodies spread out without limit. Inside the arc they can stay together, but they need not, and the closer the energy is to zero, the more room they take. On average the potential energy is \(2E\) (the virial theorem), so the bodies are typically about \(3/(2\lvert E\rvert)\) apart: 1.2 for the figure-eight, whose starting speed \(\sqrt{a^2+b^2}\) is 0.64, but 2.6 at a starting speed of 0.8.</p>
+<p>which is zero on the quarter circle \(a^2+b^2 = \tfrac56\), of radius 0.913, drawn dashed on the map below. Outside it, in the corner where the bodies start fastest, the energy is positive. That corner covers \(1-\tfrac{5\pi}{24}\), about 35 %, of the square \(0 \le a, b \le 1\). In this corner the three bodies cannot stay together, because their energy is positive. Their moment of inertia about the centre of mass, \(I = \sum_i \lvert\mathbf r_i\rvert^2\), obeys the Lagrange–Jacobi identity \(\ddot I = 4E - 2V\), and the potential energy \(V\) is negative, so \(\ddot I &gt; 4E &gt; 0\). Since \(I = 2\) and \(\dot I = 0\) at the start, this gives \(I &gt; 2 + 2Et^2\), so the bodies spread out without limit. Inside the arc they can stay together, but they need not, and the closer the energy is to zero, the more room they take. On average the potential energy is \(2E\) (the virial theorem), so the bodies are typically about \(3/(2\lvert E\rvert)\) apart. This distance is 1.2 for the figure-eight, whose starting speed \(\sqrt{a^2+b^2}\) is 0.64, but 2.6 at a starting speed of 0.8.</p>
 
-<p>The last part of my project was a search of this family for “well-behaved” orbits. I varied \(a\) and \(b\) from 0 to 1, integrated each orbit with the fourth-order method and a fixed step of \(10^{-3}\) for 50 time units, and called an orbit well-behaved if its energy deviation, \((E_{\max}-E_{\min})/\lvert E_0\rvert\), stayed below 1. To save time, the code stopped a run as soon as two bodies were more than 5 apart and counted the orbit as not well-behaved. I also noticed that the well-behaved region around the figure-eight is wider along \(a\) than along \(b\).</p>
+<p>The last part of my project was a search of this family for “well-behaved” orbits. I varied \(a\) and \(b\) from 0 to 1 and integrated each orbit with the fourth-order method and a fixed step of \(10^{-3}\) for 50 time units. I called an orbit well-behaved if its energy deviation, \((E_{\max}-E_{\min})/\lvert E_0\rvert\), stayed below 1. To save time, the code stopped a run as soon as two bodies were more than 5 apart and counted the orbit as not well-behaved. I also noticed that the well-behaved region around the figure-eight is wider along \(a\) than along \(b\).</p>
 
-<p>In October 2026 I recovered the code and ran the search again. The rerun reproduces every point of Figures 28 and 29 in the report, and I added the checks the search was missing. The map below shows three views of the family:</p>
+<p>In October 2026 I recovered the code, ran the search again and added the checks it was missing. The rerun reproduces every point of Figures 28 and 29 in the report. The map below shows three views of the family:</p>
 
 <ul>
   <li>The <em>2024 test</em> view is the 2024 search exactly as the code ran it, on a 201 × 201 grid.</li>
-  <li>In the <em>half-step check</em> view, each orbit is run again with half the step, \(5 \times 10^{-4}\), and the map shows how long the two runs agree, with each body in the same place to within 0.01. Where halving the step does not change the answer, the computed orbit can be trusted. For 25 orbits I also compared with a run whose step is a hundred times smaller: the times came out the same or a little earlier, by at most a fifth, so the half-step comparison is a good, slightly generous guide.</li>
+  <li>In the <em>half-step check</em> view, each orbit is run again with half the step, \(5 \times 10^{-4}\), and the map shows how long the two runs agree, with each body in the same place to within 0.01. Where halving the step does not change the answer, the computed orbit can be trusted. For 25 orbits I also compared with a run whose step is a hundred times smaller. The times came out the same or a little earlier, by at most a fifth, so the half-step comparison is a good, slightly generous guide.</li>
   <li>
     <p>The <em>closest return</em> view is the method Šuvakov and Dmitrašinović used to find their orbits, here at a lower resolution, so it reproduces their search rather than finding new orbits. Each of 401 × 401 starting velocities is integrated to \(t = 100\) with the Forest–Ruth method and a step that shrinks during close encounters,</p>
 
 \[\Delta t = \min\left(10^{-3},\; 0.005\, r_{\min}^{3/2}\right),\]
 
-    <p>where \(r_{\min}\) is the smallest distance between two of the bodies. The map records whether a body escapes, which I count as moving more than 20 from the centre of mass. If none does, it records the closest return: the smallest distance, over time, between the state and the starting state, measured over all positions and velocities. Bright points come back almost exactly, so they are candidates for periodic orbits. Orbits whose energy error exceeded \(10^{-3}\) are marked as not resolved: 4 % of the grid, most of them at small \(b\), where the bodies start almost in a line and pass very close to each other.</p>
+    <p>where \(r_{\min}\) is the smallest distance between two of the bodies. The map records whether a body escapes, which I count as moving more than 20 from the centre of mass. If none does, it records the closest return, which is the smallest distance, over time, between the state and the starting state, measured over all positions and velocities. Bright points come back almost exactly, so they are candidates for periodic orbits. Orbits whose energy error exceeded \(10^{-3}\) are marked as not resolved. They make up 4 % of the grid, and most of them lie at small \(b\), where the bodies start almost in a line and pass very close to each other.</p>
   </li>
 </ul>
 
@@ -225,14 +225,14 @@
       <div><dt>2024 run agrees with half the step</dt><dd data-out="horizon">–</dd></div>
     </dl>
   </div>
-  <p class="xp-caption">The maps are precomputed; switch between them above the map. Rings mark the sixteen orbits in Šuvakov and Dmitrašinović's table, the figure-eight among them; hover over a point to see its values in all three views. The chosen orbit is integrated live in your browser with the same method. At 1× it runs at 1.5 time units per second, so the figure-eight takes about four seconds per period. The space view shows the starting plane as a grid. The space–time view draws the motion in that plane with time running upwards, so each body traces one strand of a braid. The shape sphere keeps only the shape of the triangle (section 5).</p>
+  <p class="xp-caption">The maps are precomputed, and you can switch between them above the map. Rings mark the sixteen orbits in Šuvakov and Dmitrašinović's table, the figure-eight among them, and hovering over a point shows its values in all three views. The chosen orbit is integrated live in your browser with the same method. At 1× it runs at 1.5 time units per second, so the figure-eight takes about four seconds per period. The space view shows the starting plane as a grid, while the space–time view draws the motion in that plane with time running upwards, so each body traces one strand of a braid. The shape sphere keeps only the shape of the triangle (section 5).</p>
 </div>
 
 <h3 id="results-of-the-2024-test">Results of the 2024 test</h3>
 
 <p>Almost every verdict came from the stop at 5 apart rather than from the energy. 96.5 % of the grid fails that way, 0.2 % fails on the energy, and 3.3 % passes. To separate the stops that are real from those caused by the step, I ran the same test again with a step that shrinks during close encounters. The readout “Same limit of 5, accurate run” gives the result for any point.</p>
 
-<p>Outside the dashed arc every orbit fails, as it must. Inside it 95 % fail, and for 57 % of these the accurate run also takes two bodies more than 5 apart. For the other 43 % the accurate run keeps all three bodies within 5 of each other until \(t = 50\), so those stops come from the step. They include all sixteen known orbits, whose bodies never get more than 2.8 apart, yet the 2024 run fails thirteen of them between \(t = 1.5\) and \(t = 12.5\), because a step of \(10^{-3}\) is too coarse at a close encounter and the error throws a body out. Only the figure-eight, Moth I and Moth II pass. Over the whole map, 70 % of the orbits fail for a real reason, 27 % because of the step, and 3 % pass.</p>
+<p>Outside the dashed arc every orbit fails, as it must. Inside it 95 % fail, and for 57 % of these the accurate run also takes two bodies more than 5 apart. For the other 43 % the accurate run keeps all three bodies within 5 of each other until \(t = 50\), so those stops come from the step. The accurate run also keeps all sixteen known orbits within this limit, since their bodies never get more than 2.8 apart. The 2024 run nevertheless fails thirteen of them between \(t = 1.5\) and \(t = 12.5\), because a step of \(10^{-3}\) is too coarse at a close encounter and the error throws a body out. Only the figure-eight, Moth I and Moth II pass. Over the whole map, 70 % of the orbits fail for a real reason, 27 % because of the step, and 3 % pass.</p>
 
 <p>The real stops also explain why the passes end well inside the arc, with none starting faster than 0.78. The limit of 5 is generous where the bodies are typically 1 apart, but not where they are typically 3 apart. In the accurate run, the share of orbits that stay within 5 falls from 80 % at starting speeds of 0.60 to 0.65 to 46 % at 0.70 to 0.75, 12 % at 0.75 to 0.80, and under 1 % beyond 0.80. With a limit of 10 the same fall comes between 0.75 and 0.85, and with 20 between 0.80 and 0.90. The edge of the passing region is therefore set mainly by the limit, and only close to the arc, where the size grows without bound, by the physics.</p>
 
@@ -246,15 +246,15 @@
 
 <h3 id="the-closest-return-map">The closest-return map</h3>
 
-<p>Outside the dashed arc, 99.8 % of the orbits lose a body within 100 time units. The rest lie on the edges \(a = 0\) and \(b = 0\), where two bodies collide head-on and no integration can be trusted, or are marked as not resolved. Inside the arc, a third of the orbits lose a body. Fifteen of the sixteen known orbits fall on grid points that stay bound and come back to within 0.06 of their starting state. The goggles orbit lies in such a thin strip that its nearest grid point escapes. The figure-eight sits in a broad bright patch: it is stable, so starting points near it stay near it. Most of the others are unstable, and in the live view a small error grows until the orbit breaks apart. The goggles orbit loses a body after about 125 time units, and butterfly I after about 140.</p>
+<p>Outside the dashed arc, 99.8 % of the orbits lose a body within 100 time units. The rest lie on the edges \(a = 0\) and \(b = 0\), where two bodies collide head-on and no integration can be trusted, or are marked as not resolved. Inside the arc, a third of the orbits lose a body. Fifteen of the sixteen known orbits fall on grid points that stay bound and come back to within 0.06 of their starting state. The goggles orbit lies in such a thin strip that its nearest grid point escapes. The figure-eight sits in a broad bright patch because it is stable, so starting points near it stay near it. Most of the others are unstable, and in the live view a small error grows until the orbit breaks apart. The goggles orbit loses a body after about 125 time units, and butterfly I after about 140.</p>
 
 <p>The space–time view is how Moore found the figure-eight in 1993. Followed through time, three bodies in a plane trace a braid, and he looked, for each braid, for the orbit with the least action.</p>
 
-<p>The slider pushes bodies 1 and 2 out of the plane in opposite directions. This gives the system angular momentum about an axis that lies in the plane, so the plane itself slowly turns over, as the space view shows. The push changes the side lengths of the triangle only at second order, so it changes the shape much less. For the figure-eight, a push of 0.01 keeps the path on the shape sphere within 0.05 of the unpushed one for about 140 time units; an in-plane push of the same size moves it that far within two. The figure-eight survives pushes of up to 0.1 for at least 300 time units. After a push of 0.2, one body escapes after about 120.</p>
+<p>The slider pushes bodies 1 and 2 out of the plane in opposite directions. This gives the system angular momentum about an axis that lies in the plane, so the plane itself slowly turns over, as the space view shows. The push changes the side lengths of the triangle only at second order, so it changes the shape much less. For the figure-eight, a push of 0.01 keeps the path on the shape sphere within 0.05 of the unpushed one for about 140 time units, while an in-plane push of the same size moves it that far within two. The figure-eight survives pushes of up to 0.1 for at least 300 time units, but after a push of 0.2, one body escapes after about 120.</p>
 
 <h2 id="figure-eight"><span class="num">5</span>The shape sphere and the figure-eight</h2>
 
-<p>Much of the motion of three bodies does not change the shape of the triangle they form: moving it around, rotating it, or scaling it up and down. Removing these leaves just the shape, and the possible shapes form a sphere, the <em>shape sphere</em>. Writing the positions as complex numbers \(x_1, x_2, x_3\) with their centre of mass at the origin, the Jacobi coordinates</p>
+<p>Much of the motion of three bodies only moves, rotates or scales the triangle they form, without changing its shape. Removing this motion leaves just the shape, and the possible shapes form a sphere, the <em>shape sphere</em>. Writing the positions as complex numbers \(x_1, x_2, x_3\) with their centre of mass at the origin, the Jacobi coordinates</p>
 
 \[z_1=\tfrac{1}{\sqrt2}\left(x_3-x_2\right), \qquad z_2=\sqrt{\tfrac23}\left(x_1-\tfrac12\left(x_2+x_3\right)\right)\]
 
@@ -268,7 +268,7 @@
 
 <ol>
   <li>Minimise the action \(A = \int_0^{T} \left(\tfrac12 K + U\right) dt\), where \(K = \sum_i \lvert\dot{\mathbf r}_i\rvert^2\) is twice the kinetic energy and \(U\) the sum of the inverse distances, over paths from an Euler configuration to an isosceles configuration. The minimiser is one twelfth of the orbit.</li>
-  <li>Show that the minimiser has no collisions: find a lower bound for the action of any path that contains a collision, and a collision-free test path whose action is smaller.</li>
+  <li>Show that the minimiser has no collisions, by finding a lower bound for the action of any path that contains a collision and a collision-free test path whose action is smaller.</li>
   <li>Use the symmetries of the equal-mass problem to join twelve copies of this arc smoothly into one closed curve.</li>
   <li>Check that the result solves the equations of motion and traces a figure eight in the plane.</li>
 </ol>
@@ -283,13 +283,13 @@
 
 <h2 id="euler"><span class="num">7</span>Euler’s problem of two fixed centres</h2>
 
-<p>If two of the bodies are held in place and only the third moves, the problem becomes Euler’s problem of two fixed centres. Unlike the full problem it is integrable: in prolate spheroidal coordinates the motion separates, and besides the energy there is a second conserved quantity. Its orbits fall into three types: satellite orbits around one centre, planetary orbits around both, and lemniscate orbits that pass between them.</p>
+<p>If two of the bodies are held in place and only the third moves, the problem becomes Euler’s problem of two fixed centres. Unlike the full problem it is integrable, because in prolate spheroidal coordinates the motion separates, and besides the energy there is a second conserved quantity. Its orbits are satellite orbits around one centre, planetary orbits around both, or lemniscate orbits that pass between them.</p>
 
 <p>Reproducing these orbits with the symplectic integrator, and checking them against the two conserved quantities, became a short <a href="https://doi.org/10.2218/esjs.10064">student journal paper</a>. The research log covers the coordinates and the orbit types in <a href="/EulerProblem/">part 4</a>, <a href="/EulerProblemPlots/">part 6</a> and <a href="/TwoBodyProblemNew/">part 11</a>.</p>
 
 <h2 id="visualisation"><span class="num">8</span>The visualisation, with Allison Lau</h2>
 
-<p>Allison Lau (University of Toronto) built an interactive website on top of the project. It plays sixteen periodic orbits, computed with the project’s symplectic integrators at orders one to four, so you can see how the lower-order methods distort an orbit, alongside their paths on the shape sphere.</p>
+<p>Allison Lau (University of Toronto) built an interactive website on top of the project. It plays sixteen periodic orbits alongside their paths on the shape sphere. The orbits are computed with the project’s symplectic integrators at orders one to four, so you can see how the lower-order methods distort an orbit.</p>
 
 <p>The <a href="https://three-body-problem.vercel.app/">visualisation</a> and its <a href="https://github.com/Henry-Yip/Three-Body-Problem">source code</a> are online.</p>
 

@@ -158,7 +158,7 @@
   <li>Reconstruct the motion in the plane from that curve, and show that the three bodies follow a single figure-eight-shaped curve.</li>
 </ol>
 
-<p>The figure eight is special: numerical work by Simó indicates that it is <em>stable</em>, which is very rare among choreographies (orbits in which all the bodies follow the same curve). By contrast, Lagrange’s equilateral circular orbit with three equal masses is a choreography too, but it is unstable (see Routh’s criterion in <a href="/Convergence/">part 8</a>).</p>
+<p>The figure eight is special, because numerical work by Simó indicates that it is <em>stable</em>, which is very rare among choreographies (orbits in which all the bodies follow the same curve). By contrast, Lagrange’s equilateral circular orbit with three equal masses is a choreography too, but it is unstable (see Routh’s criterion in <a href="/Convergence/">part 8</a>).</p>
 
 <h2 id="step-1-finding-minimisers">Step 1: finding minimisers</h2>
 
@@ -172,7 +172,7 @@
 
 <p>and \(H^1\) consists of paths that, together with their time derivatives, are square integrable, which is the right setting for the direct method. Throughout, \(T\) is the duration of this arc, one twelfth of the period of the final orbit.</p>
 
-<p>The conditions at the two ends do not change when the triangle is rotated, so a minimiser can be taken to have zero angular momentum: any rotation of the triangle along the way adds kinetic energy without changing \(U\). The problem can then be studied in the space of triangles up to rotation, which is \(\mathbb{R}^3\), a cone over the shape sphere with the size of the triangle as the radial direction.</p>
+<p>The conditions at the two ends do not change when the triangle is rotated, so a minimiser can be taken to have zero angular momentum, since any rotation of the triangle along the way adds kinetic energy without changing \(U\). The problem can then be studied in the space of triangles up to rotation, which is \(\mathbb{R}^3\), a cone over the shape sphere with the size of the triangle as the radial direction.</p>
 
 <p>That a minimiser exists is standard. The difficulty is that for Newton’s \(1/r\) potential a path that runs into a collision still has finite action, so nothing so far prevents the minimiser from being such a path.</p>
 
@@ -180,7 +180,7 @@
 
 <h3 id="lower-bound-for-paths-with-collisions">Lower bound for paths with collisions</h3>
 
-<p>If a path in \(\Lambda\) has a collision (double or triple), its action is at least \(A_2\), where \(A_2\) is the action of the collinear two-body solution in which two unit masses start at collision and come to rest a time \(T\) later, with the centre of mass fixed. The reason is that removing the third mass can only lower the action, and for two bodies a theorem of Gordon identifies the cheapest path with a collision. Explicitly,</p>
+<p>If a path in \(\Lambda\) has a collision (double or triple), its action is at least \(A_2\). Here \(A_2\) is the action of the collinear two-body solution in which two unit masses start at collision and come to rest a time \(T\) later, with the centre of mass fixed. The reason is that removing the third mass can only lower the action, and for two bodies a theorem of Gordon identifies the cheapest path with a collision. Explicitly,</p>
 
 \[A_2 = \frac{3}{2}\left(\frac{\pi^2\, T}{2}\right)^{1/3} .\]
 
@@ -252,7 +252,7 @@
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October and 11 November 2026. The outline stated the key step the wrong way round. It said to show that every collision-free path has a smaller action than the cheapest path with a collision. What the proof needs is one collision-free test path whose action is below a lower bound for all paths with collisions; then the minimiser cannot collide. The outline is rewritten in numbered steps, and the configuration space is written \(X\) instead of \(\chi\). The second revision added the formulas and numerical values of the actions from the paper, the reason the minimiser has zero angular momentum, and the reflection argument that joins the arcs. Previously titled “A Proof of the Existence of the Figure-8 Orbit using Actions and the Shape Sphere”.</p>
+  <p>Revised on 25 October and 11 November 2026. The outline stated the key step the wrong way round. It said to show that every collision-free path has a smaller action than the cheapest path with a collision. What the proof needs is one collision-free test path whose action is below a lower bound for all paths with collisions, because then the minimiser cannot collide. The outline is rewritten in numbered steps, and the configuration space is written \(X\) instead of \(\chi\). The second revision added the formulas and numerical values of the actions from the paper, the reason the minimiser has zero angular momentum, and the reflection argument that joins the arcs. Previously titled “A Proof of the Existence of the Figure-8 Orbit using Actions and the Shape Sphere”.</p>
 
 </div>
 

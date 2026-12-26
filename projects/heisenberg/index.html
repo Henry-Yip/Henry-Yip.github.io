@@ -140,9 +140,9 @@
 
 \[H = -J \sum_{\langle i j\rangle} s_i s_j \;-\; h \sum_i s_i .\]
 
-<p>The first sum runs over nearest-neighbour pairs and \(h\) is an external field. At temperature \(T\) a configuration \(s\) appears with probability \(e^{-H(s)/T}/Z\), where \(Z\) normalises the distribution. I use units with \(k_B = J = 1\) throughout.</p>
+<p>The first sum runs over nearest-neighbour pairs and \(h\) is an external field. At temperature \(T\) a configuration \(s\) appears with probability \(e^{-H(s)/T}/Z\), where \(Z\) normalises the distribution, and I use units with \(k_B = J = 1\) throughout.</p>
 
-<p>Wilhelm Lenz proposed the model in 1920 and gave it to his student Ernst Ising, who solved the one-dimensional chain in 1925. He found no transition and guessed, wrongly, that there would be none in higher dimensions either. Peierls showed in 1936 that the 2D model does order, and Onsager solved it exactly in 1944. On the square lattice</p>
+<p>Wilhelm Lenz proposed the model in 1920 and gave it to his student Ernst Ising, who solved the one-dimensional chain in 1925. He found no transition and guessed, wrongly, that there would be none in higher dimensions either. Peierls showed in 1936 that the 2D model does order, and Onsager solved it exactly in 1944. His solution for the square lattice gives the critical temperature</p>
 
 \[T_c = \frac{2}{\ln(1+\sqrt 2)} \approx 2.269 .\]
 
@@ -179,7 +179,7 @@
       </div>
     </div>
   </div>
-  <p class="xp-caption">Light squares are up spins, dark squares are down spins. Well below T<sub>c</sub> one direction takes over; well above it the lattice is noise. Near T<sub>c</sub> you get clusters on every scale, and with the Metropolis update they change slowly. The Wolff button switches to the cluster algorithm from section 6.</p>
+  <p class="xp-caption">Light squares are up spins and dark squares are down spins. Well below T<sub>c</sub> one direction takes over, while well above it the lattice is noise. Near T<sub>c</sub> you get clusters on every scale, and with the Metropolis update they change slowly. The Wolff button switches from Metropolis to the cluster algorithm of section 6.</p>
 </div>
 
 <p>The model is used well outside magnetism, because many systems consist of two-state units that prefer to agree with their neighbours. If each site is read as occupied or empty, it becomes a lattice gas (Lee and Yang, 1952), and the liquid–gas critical point of real fluids has the same exponents as the 3D Ising model. It also describes order–disorder transitions in alloys such as β-brass (CuZn), where the two atom types arrange themselves on alternating sites. Hopfield networks (1982) and Boltzmann machines (1985) are Ising models whose couplings store patterns, and this was the work behind the 2024 Nobel Prize in Physics.</p>
@@ -190,14 +190,14 @@
 
 \[H = -J \sum_{\langle ij\rangle} \mathbf S_i \cdot \mathbf S_j \;-\; h \sum_i S_i^{z}, \qquad \lVert \mathbf S_i \rVert = 1 .\]
 
-<p>Heisenberg’s 1928 quantum version explained ferromagnetism through the exchange interaction; the classical model is its limit of large spin. Ising (\(n=1\) component), XY (\(n=2\)) and Heisenberg (\(n=3\)) together are the O(n) models.</p>
+<p>Heisenberg’s 1928 quantum version explained ferromagnetism through the exchange interaction, and the classical model is its limit of large spin. Ising (\(n=1\) component), XY (\(n=2\)) and Heisenberg (\(n=3\)) together are the O(n) models.</p>
 
-<p>Without a field, the Ising model has a discrete symmetry: the energy does not change when all the spins are flipped. In the Heisenberg model the energy does not change when all the spins are rotated together by any angle. This continuous symmetry allows spin waves, slow twists of the magnetisation across the sample that cost almost no energy, and in low dimensions these destroy order.</p>
+<p>Without a field, the Ising model has a discrete symmetry, because the energy does not change when all the spins are flipped. In the Heisenberg model the energy does not change when all the spins are rotated together by any angle. This continuous symmetry allows spin waves, slow twists of the magnetisation across the sample that cost almost no energy, and in low dimensions these destroy order.</p>
 
 <div class="note"><span class="label">Mermin–Wagner theorem (1966)</span>
 <p>In one and two dimensions, a continuous symmetry cannot be spontaneously broken at any non-zero temperature if the interactions are short-ranged. A spin wave with wavevector \(k\) costs energy proportional to \(k^2\), so in two dimensions the total fluctuation \(\int \mathrm d^2k / k^2\) grows logarithmically with system size, and long-range order is lost.</p></div>
 
-<p>So the 2D Ising model orders but the 2D Heisenberg model never does. (The 2D XY model is a special case: it has no long-range order but still has the Berezinskii–Kosterlitz–Thouless transition, driven by vortices, which earned the 2016 Nobel Prize.) Three dimensions is the lowest dimension in which the Heisenberg model has an ordinary transition, at \(T_c \approx 1.443\) on the simple cubic lattice. Isotropic magnets such as EuO and EuS belong to the same universality class.</p>
+<p>So the 2D Ising model orders but the 2D Heisenberg model never does. (The 2D XY model is a special case, since it has no long-range order but still has the Berezinskii–Kosterlitz–Thouless transition, driven by vortices, which earned the 2016 Nobel Prize.) Three dimensions is the lowest dimension in which the Heisenberg model has an ordinary transition, at \(T_c \approx 1.443\) on the simple cubic lattice. Isotropic magnets such as EuO and EuS belong to the same universality class.</p>
 
 <p>The widget below runs both models at the same ratio \(T/T_c\).</p>
 
@@ -228,7 +228,7 @@
     </div>
     <div class="xp-key"><span><i class="spin-wheel"></i>hue: direction in the horizontal plane</span><span>brightness: vertical component (bright = up, dark = down)</span></div>
   </div>
-  <p class="xp-caption">Both lattices are updated with Wolff cluster moves and local Metropolis sweeps. In the ordered phase the Ising lattice settles on one of two colours. The Heisenberg magnet settles on one direction out of a whole sphere, and that direction drifts over time, which is why its colour changes slowly as a whole. You can rotate the cube or look at a slice through its middle.</p>
+  <p class="xp-caption">Both lattices are updated with Wolff cluster moves and local Metropolis sweeps. In the ordered phase the Ising lattice settles on one of two colours, while the Heisenberg magnet settles on one direction out of a whole sphere. This direction drifts over time, so the colour of the magnet changes slowly as a whole. You can rotate the cube or look at a slice through its middle.</p>
 </div>
 
 <h2 id="exponents"><span class="num">4</span>Critical exponents</h2>
@@ -276,7 +276,7 @@
 
 \[\frac{2\beta}{\nu} + \frac{\gamma}{\nu} = d .\]
 
-<p>The exponents are universal: they depend only on the dimension, on the number of spin components \(n\) and on the interactions being short-ranged, not on the lattice or the coupling strength. Kadanoff’s block-spin argument (1966) and Wilson’s renormalisation group (1971) explain why. The table shows how close the 3D classes are, so the exponents must be measured accurately to tell them apart.</p>
+<p>The exponents are universal, which means that they depend only on the dimension, on the number of spin components \(n\) and on the interactions being short-ranged, not on the lattice or the coupling strength. Kadanoff’s block-spin argument (1966) and Wilson’s renormalisation group (1971) explain why. The table shows how close the 3D classes are, so the exponents must be measured accurately to tell them apart.</p>
 
 <div class="table-scroll">
 <table>
@@ -295,7 +295,7 @@
 
 <h2 id="fss"><span class="num">5</span>Finite-size scaling</h2>
 
-<p>A simulation box of \(L \times L \times L\) spins with periodic boundaries cannot hold a correlation length much larger than \(L\), so nothing diverges. Finite-size scaling uses this. Near \(T_c\) the box size plays the role of \(\xi\), and at \(T_c\)</p>
+<p>A simulation box of \(L \times L \times L\) spins with periodic boundaries cannot hold a correlation length much larger than \(L\), so nothing diverges. Finite-size scaling uses this limit, because near \(T_c\) the box size plays the role of \(\xi\), and at \(T_c\)</p>
 
 \[m(L, T_c) \sim L^{-\beta/\nu}, \qquad \chi(L, T_c) \sim L^{\gamma/\nu} .\]
 
@@ -315,11 +315,11 @@
 
 \[\mathbf S_i' = \cos\theta\, \mathbf S_i + \sin\theta\, \mathbf p .\]
 
-<p>I tried three cone widths at \(T_c\) with \(L = 10\). A narrow cone (\(\theta_{\max} = 0.35\)) was accepted 92% of the time but barely moved the spins; a completely random new direction was accepted only 43% of the time. I used a wide cone (\(\theta_{\max} = 1.20\), 73% acceptance) as a compromise. One sweep is \(L^3\) attempted updates.</p>
+<p>I tried three cone widths at \(T_c\) with \(L = 10\). A narrow cone (\(\theta_{\max} = 0.35\)) was accepted 92% of the time but barely moved the spins, while a completely random new direction was accepted only 43% of the time. I used a wide cone (\(\theta_{\max} = 1.20\), 73% acceptance) as a compromise. One sweep is \(L^3\) attempted updates.</p>
 
 <h3 id="critical-slowing-down">Critical slowing down</h3>
 
-<p>Near \(T_c\), Metropolis gets slow where the measurements have to be made. The system consists of correlated regions as large as the box, and changing them one spin at a time takes many sweeps. The autocorrelation time grows as \(\tau \sim L^{z}\), and for my Metropolis runs \(z \approx 1.8\): about 300 sweeps at \(L = 16\) and about 3700 at \(L = 64\). At \(L = 256\) that would make every independent measurement far too expensive.</p>
+<p>Metropolis gets slow near \(T_c\), where the measurements have to be made. The system there consists of correlated regions as large as the box, and changing them one spin at a time takes many sweeps. The autocorrelation time grows as \(\tau \sim L^{z}\), and for my Metropolis runs \(z \approx 1.8\), with about 300 sweeps at \(L = 16\) and about 3700 at \(L = 64\). At \(L = 256\) that would make every independent measurement far too expensive.</p>
 
 <h3 id="wolff-cluster-updates">Wolff cluster updates</h3>
 
@@ -334,7 +334,7 @@
 
 <p>To check detailed balance, let \(n_{\text{same}}\) be the number of aligned bonds on the boundary of the cluster (all of which must have been rejected for the cluster to stop there) and \(n_{\text{opp}}\) the number of anti-aligned ones. Building the same cluster in the reverse move gives the factor \((1-P_{\text{add}})^{n_{\text{opp}}}\) instead of \((1-P_{\text{add}})^{n_{\text{same}}}\). The ratio, \(e^{-2J(n_{\text{same}} - n_{\text{opp}})/T}\), is exactly the Boltzmann factor of the energy change, so detailed balance holds with acceptance probability 1.</p>
 
-<p>The widget grows one cluster bond by bond.</p>
+<p>The widget below grows one such cluster bond by bond.</p>
 
 <div class="xp-widget" id="wolff-grow">
   <div class="xp-widget-head"><h3>Growing one Wolff cluster</h3></div>
@@ -378,7 +378,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <h3 id="metropolis-against-wolff">Metropolis against Wolff</h3>
 
-<p>Both lattices below are 2D Ising models. They start from the same critical configuration, and each gets one sweep’s worth of work per frame.</p>
+<p>Both lattices below are 2D Ising models, which start from the same critical configuration and each get one sweep’s worth of work per frame.</p>
 
 <div class="xp-widget" id="race">
   <div class="xp-widget-head"><h3>Metropolis and Wolff at T<sub>c</sub></h3></div>
@@ -394,7 +394,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
   <p class="xp-caption">The Metropolis magnetisation wanders slowly because its large domains hardly move. The Wolff magnetisation changes sign every few sweeps, so consecutive frames are close to independent samples.</p>
 </div>
 
-<p>In the real 3D runs the difference was large. One Wolff update flips only a fraction \(\langle \lvert C\rvert \rangle / L^3\) of the lattice, so to compare fairly I converted cluster updates to sweep-equivalents. In those units the Wolff autocorrelation time stayed between about 1 and 2 sweeps at every size I measured, while Metropolis grew as \(L^{1.8}\):</p>
+<p>The difference was also large in the real 3D runs. One Wolff update flips only a fraction \(\langle \lvert C\rvert \rangle / L^3\) of the lattice, so to compare fairly I converted cluster updates to sweep-equivalents. In those units the Wolff autocorrelation time stayed between about 1 and 2 sweeps at every size I measured, while Metropolis grew as \(L^{1.8}\):</p>
 
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>Autocorrelation time at T<sub>c</sub>, 3D Heisenberg model</h3></div>
@@ -402,7 +402,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
   <p class="xp-caption">Integrated autocorrelation times of the magnetisation, estimated by blocking over independent seeds. The dashed line is a weighted power-law fit to the Metropolis points, with exponent z = <span data-out="zmetro">1.8</span>.</p>
 </div>
 
-<p>The reflection move only works because the zero-field energy is symmetric under \(\mathbf S \to -\mathbf S\). A field breaks that, so for the critical-isotherm runs in section 11 I went back to Metropolis. (There is a way around this: add a “ghost” spin coupled to every site, so that the field becomes an ordinary bond; Kent-Dobias and Sethna, 2018.)</p>
+<p>The reflection move only works because the zero-field energy is symmetric under \(\mathbf S \to -\mathbf S\). A field breaks this symmetry, so for the critical-isotherm runs in section 11 I went back to Metropolis. One way around this is to add a “ghost” spin coupled to every site, so that the field becomes an ordinary bond (Kent-Dobias and Sethna, 2018).</p>
 
 <h2 id="observables"><span class="num">7</span>Measured quantities</h2>
 
@@ -419,7 +419,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <p>Summing for \(S(\mathbf k)\) directly costs \(\mathcal O(L^6)\) per measurement, which is hopeless at \(L = 128\). With a fast Fourier transform, \(S(\mathbf k) = \lvert \mathrm{FFT}[\mathbf S(\mathbf x)]\rvert^2\) costs \(\mathcal O(L^3 \log L)\), and an inverse FFT of \(S(\mathbf k)\) gives \(G(r)\) for all displacements at once.</p>
 
-<p>Every \((L, T)\) point was run with 8 independent seeds. At large \(L\) I started Wolff from a fully ordered state, because starting from random spins took a long time to build up the magnetisation near \(T_c\). After thermalisation I estimated autocorrelation times by blocking: the time series is grouped into bins of size \(b = 2^\ell\) and</p>
+<p>Every \((L, T)\) point was run with 8 independent seeds. At large \(L\) I started Wolff from a fully ordered state, because starting from random spins took a long time to build up the magnetisation near \(T_c\). After thermalisation I estimated autocorrelation times by blocking, in which the time series is grouped into bins of size \(b = 2^\ell\) and</p>
 
 \[\tau^{(\ell)} = \tfrac12\left(\frac{b\,\sigma_\ell^2}{\sigma_0^2} - 1\right)\]
 
@@ -433,7 +433,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
   <div class="xp-widget-head"><h3>Binder cumulant crossings</h3>
     <div class="xp-seg" role="group" aria-label="Lattice sizes"><button data-binder="large" aria-pressed="true">L = 48 – 128</button><button data-binder="small" aria-pressed="false">L = 4 – 12</button></div></div>
   <div class="xp-plot"></div>
-  <p class="xp-caption">Darker curves are larger lattices. The large lattices cross in a narrow window. The small lattices (other tab) were a preliminary check; their crossings drift with L because of the L<sup>−ω</sup> corrections, so I left them out of the final estimate.</p>
+  <p class="xp-caption">Darker curves are larger lattices, and the large lattices cross in a narrow window. The small lattices (other tab) were a preliminary check, and their crossings drift with L because of the L<sup>−ω</sup> corrections, so I left them out of the final estimate.</p>
 </div>
 
 <p>The five large sizes give ten pairwise crossings. Taking their mean, with a seed bootstrap for the error (section 12),</p>
@@ -451,7 +451,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
   <div class="xp-widget"><div class="xp-widget-head"><h3>Susceptibility at T<sub>c</sub></h3></div><div id="chart-fss-chi"></div></div>
 </div>
 
-<p>The points for \(L = 16\) to \(32\) are too low. New runs at the same temperature in December 2026 gave higher values for all four, close to the line, so the dip is a fault in the original runs and not a finite-size effect. The fits below use only \(L \ge 48\) and are not affected. I had chosen that cutoff from the fit quality: with \(L_{\min} \le 32\) the reduced \(\chi^2\) was between about 30 and 100, and with \(L_{\min} = 48\) it dropped to about 1.0 and 1.9. Fitting \(L = 48\) to \(256\) gives</p>
+<p>The points for \(L = 16\) to \(32\) are too low. New runs at the same temperature in December 2026 gave higher values for all four, close to the line, so the dip is a fault in the original runs and not a finite-size effect. The fits below use only \(L \ge 48\) and are not affected. I had chosen that cutoff from the fit quality, because with \(L_{\min} \le 32\) the reduced \(\chi^2\) was between about 30 and 100, and with \(L_{\min} = 48\) it dropped to about 1.0 and 1.9. Fitting \(L = 48\) to \(256\) gives</p>
 
 \[\frac{\beta}{\nu} = 0.508 \pm 0.012, \qquad \frac{\gamma}{\nu} = 1.991 \pm 0.030,\]
 
@@ -459,7 +459,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <h2 id="collapse"><span class="num">10</span>ν from a data collapse</h2>
 
-<p>The scaling form says that \(\xi_L / L\) depends on \(T\) and \(L\) only through \(x = (T - T_c)\, L^{1/\nu}\). If you plot the data against \(x\) with the right \(T_c\) and \(\nu\), all five lattice sizes should lie on one curve; with the wrong values they spread apart. The sliders below do this with my data.</p>
+<p>The scaling form says that \(\xi_L / L\) depends on \(T\) and \(L\) only through \(x = (T - T_c)\, L^{1/\nu}\). If you plot the data against \(x\) with the right \(T_c\) and \(\nu\), all five lattice sizes should lie on one curve, while with the wrong values they spread apart. The sliders below do this with my data.</p>
 
 <div class="xp-widget" id="collapse-lab">
   <div class="xp-widget-head"><h3>Data collapse</h3></div>
@@ -493,7 +493,7 @@ P_{\text{add}} = 1 - \exp\!\left[-\frac{2}{T}\,(\mathbf S_i \cdot \hat{\mathbf r
 
 <h3 id="the-correlation-function-at-tc">The correlation function at T<sub>c</sub></h3>
 
-<p>At \(T_c\) in three dimensions, \(G(r) \sim r^{-(1+\eta)}\). On a periodic lattice, though, two spins a distance \(r\) apart are also a distance \(L - r\) apart the other way round the box, and both paths contribute. That is why the measured curves bend upwards as \(r\) approaches \(L/2\):</p>
+<p>At \(T_c\) in three dimensions, \(G(r) \sim r^{-(1+\eta)}\). On a periodic lattice, though, two spins a distance \(r\) apart are also a distance \(L - r\) apart the other way round the box. Both paths contribute, so the measured curves bend upwards as \(r\) approaches \(L/2\):</p>
 
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>Schematic of why G(r) bends up in a periodic box (L = 128)</h3></div>
@@ -513,7 +513,7 @@ G(L, r) = A_L\left[r^{-(1+\eta)} + (L - r)^{-(1+\eta)}\right] + B_L, \\
   <p class="xp-caption">Points are measurements, darker for larger lattices. The lines are the joint fit with a single η, drawn over the fit range 8 ≤ r ≤ L/2.</p>
 </div>
 
-<p>This gives \(\eta = 0.036 \pm 0.022\), within \(0.1\sigma\) of the literature value \(0.0375(5)\). Most of the error comes from the choice of inner cutoff: \(\eta\) moved by about 0.04 as I varied \(r_{\min}\) from 4 to 8. As a cross-check, \(\chi \sim L^{2-\eta}\) on the same lattices gives \(\eta = 0.026 \pm 0.013\).</p>
+<p>This gives \(\eta = 0.036 \pm 0.022\), within \(0.1\sigma\) of the literature value \(0.0375(5)\). Most of the error comes from the choice of inner cutoff, since \(\eta\) moved by about 0.04 as I varied \(r_{\min}\) from 4 to 8. As a cross-check, \(\chi \sim L^{2-\eta}\) on the same lattices gives \(\eta = 0.026 \pm 0.013\).</p>
 
 <h3 id="the-critical-isotherm">The critical isotherm</h3>
 
@@ -529,7 +529,7 @@ p = \frac{\omega \nu}{\beta \delta} \simeq 0.31 ,
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>Critical isotherm M<sub>z</sub>(h) at T<sub>c</sub></h3></div>
   <div id="chart-isotherm"></div>
-  <p class="xp-caption">Three of the eight lattice sizes are shown. Solid lines are the fit with correction terms over its range, h ≤ 0.1; the shaded region lies outside it. The dashed line is a pure power law with the literature δ. At larger fields the data fall below the pure power law, and a fit without corrections is biased.</p>
+  <p class="xp-caption">Three of the eight lattice sizes are shown. Solid lines are the fit with correction terms over its range, h ≤ 0.1, and the shaded region lies outside it. The dashed line is a pure power law with the literature δ. At larger fields the data fall below the pure power law, and a fit without corrections is biased.</p>
 </div>
 
 <p>The corrected fit gives \(\delta = 4.79 \pm 0.09\) with \(\chi^2/\text{dof} = 0.70\), against \(4.783(3)\) in the literature.</p>
@@ -540,11 +540,11 @@ p = \frac{\omega \nu}{\beta \delta} \simeq 0.31 ,
 
 \[\sigma = \sqrt{\sigma_{\text{sample}}^2 + \sigma_{\text{choice}}^2} .\]
 
-<p>The sample part estimates how much the answer would move with new random seeds. For the slope fits (β/ν, γ/ν, η, δ) this is the usual least-squares error, the change in the parameter that raises \(\chi^2\) by 1. \(T_c\) and \(\nu\) come from crossings and collapses rather than slopes, so for those I used a seed bootstrap: resample the eight seeds with replacement, rebuild every \((L, T)\) point from the same resampled seeds, redo the analysis, and repeat 2000 times. Using the same seeds at every temperature keeps the correlations between neighbouring temperatures intact.</p>
+<p>The sample part estimates how much the answer would move with new random seeds. For the slope fits (β/ν, γ/ν, η, δ) this is the usual least-squares error, the change in the parameter that raises \(\chi^2\) by 1. \(T_c\) and \(\nu\) come from crossings and collapses rather than slopes, so for those I used a seed bootstrap. I resampled the eight seeds with replacement, rebuilt every \((L, T)\) point from the same resampled seeds, redid the analysis, and repeated this 2000 times. Using the same seeds at every temperature keeps the correlations between neighbouring temperatures intact.</p>
 
 <p>The choice part covers decisions the data do not settle, mainly which lattice sizes go into a fit. I took the largest shift when the smallest lattices were dropped, or for \(\eta\) half the spread over \(r_{\min} \in \{4, 5, 6, 8\}\).</p>
 
-<p>For most of the exponents the choice part was the larger of the two. Corrections to scaling, not statistical noise, were the main limitation.</p>
+<p>For most of the exponents the choice part was the larger of the two, so the main limitation was corrections to scaling rather than statistical noise.</p>
 
 <h2 id="results"><span class="num">13</span>Results</h2>
 
@@ -566,14 +566,14 @@ p = \frac{\omega \nu}{\beta \delta} \simeq 0.31 ,
 <div class="xp-widget">
   <div class="xp-widget-head"><h3>Each result against the literature</h3></div>
   <div id="chart-pull"></div>
-  <p class="xp-caption">Each point is (this work − literature) divided by the combined error. The shaded band is ±1σ.</p>
+  <p class="xp-caption">Each point is (this work − literature) divided by the combined error, and the shaded band is ±1σ.</p>
 </div>
 
-<p>All six results agree with the 3D O(3) values within one standard deviation, and the collapse rules out the neighbouring Ising and XY values of \(\nu\). Without the Wolff algorithm, lattices of \(L = 256\) would have been out of reach.</p>
+<p>All six results agree with the 3D O(3) values within one standard deviation, and the collapse rules out the neighbouring Ising and XY values of \(\nu\). The largest lattices needed the Wolff algorithm, because \(L = 256\) would have been out of reach without it.</p>
 
 <h2 id="outlook"><span class="num">14</span>Limitations</h2>
 
-<p>The literature values come from Campostrini et al. (2002), who used an improved φ⁴ Hamiltonian, tuned so that the leading \(L^{-\omega}\) corrections cancel, together with high-temperature series. Their error bars are far smaller than anything a direct simulation of the standard model can reach, so my results are best seen as a consistency check on the universality class, not a competing measurement.</p>
+<p>The literature values come from Campostrini et al. (2002), who used an improved φ⁴ Hamiltonian, tuned so that the leading \(L^{-\omega}\) corrections cancel, together with high-temperature series. Their error bars are far smaller than anything a direct simulation of the standard model can reach, so my results are best seen as a consistency check on the universality class rather than a competing measurement.</p>
 
 <p>The main limitations were:</p>
 

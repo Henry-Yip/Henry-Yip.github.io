@@ -142,7 +142,7 @@
           </div>
         </section>
         <main class="xp-article" id="xp-main">
-          <p>This problem came out of a conversation in Shenzhen: does a falling plane reach a higher terminal velocity than a falling person, and how long does the fall take? We first solve the problem with constant air density, then let the density decrease exponentially with altitude.</p>
+          <p>This problem came out of a conversation in Shenzhen about whether a falling plane reaches a higher terminal velocity than a falling person, and how long the fall takes. We first solve the problem with constant air density, then let the density decrease exponentially with altitude.</p>
 
 <h2 id="constant-air-density">Constant air density</h2>
 
@@ -175,11 +175,11 @@ t &amp;= \frac{m}{mg}\sqrt{\frac{mg}{k}} \int_0^{u} \frac{d u'}{1-u'^2} \\
 
 \[v_\text{T}=\sqrt{\frac{2mg}{\rho\, c_d A}}.\]
 
-<p>The terminal velocity grows like \(\sqrt{m/(c_d A)}\). A plane’s mass per unit frontal area is far larger than a person’s, so a falling plane reaches a much higher terminal velocity. With the values used in the calculation below, a skydiver (\(m = 80\text{ kg}\), \(k = 0.25\text{ kg m}^{-1}\)) reaches \(56\text{ m s}^{-1}\) and an airliner (\(m = 60\text{ t}\), \(k = 11\text{ kg m}^{-1}\)) reaches \(231\text{ m s}^{-1}\).</p>
+<p>The terminal velocity grows like \(\sqrt{m/(c_d A)}\), and a plane’s mass per unit frontal area is far larger than a person’s, so a falling plane reaches a much higher terminal velocity. With the values used in the calculation below, a skydiver (\(m = 80\text{ kg}\), \(k = 0.25\text{ kg m}^{-1}\)) reaches \(56\text{ m s}^{-1}\) and an airliner (\(m = 60\text{ t}\), \(k = 11\text{ kg m}^{-1}\)) reaches \(231\text{ m s}^{-1}\).</p>
 
 <h2 id="altitude-dependent-air-density">Altitude-dependent air density</h2>
 
-<p>Air thins out with height. A simple model is an exponential atmosphere,</p>
+<p>Air thins out with height, and a simple model for this is an exponential atmosphere,</p>
 
 \[\rho(h)=\rho_0\,e^{-h/H},\]
 
@@ -300,7 +300,7 @@ v(h)^2 &amp;\approx 2gH\left[\frac{1}{y} - \frac{e^{-(y-y_0)}}{y_0}\right] \\
     <div><dt>Fastest point</dt><dd data-out="peak">–</dd></div>
     <div><dt>Formula and numerics</dt><dd data-out="check">–</dd></div>
   </dl>
-  <p class="xp-caption">Computed in your browser with fourth-order Runge–Kutta steps of 0.05 s. Top: speed against time. In the thin air high up, the object falls faster than its sea-level terminal velocity, then slows down as the air thickens; with constant density (dashed) it just approaches the terminal velocity. Bottom: speed against altitude for the exponential atmosphere, with the closed-form v(h) from section 3 marked every 500 m. Hover over a curve for its values.</p>
+  <p class="xp-caption">Computed in your browser with fourth-order Runge–Kutta steps of 0.05 s. Top: speed against time. In the thin air high up, the object falls faster than its sea-level terminal velocity, then slows down as the air thickens, while with constant density (dashed) it just approaches the terminal velocity. Bottom: speed against altitude for the exponential atmosphere, with the closed-form v(h) from section 3 marked every 500 m. Hover over a curve for its values.</p>
 </div>
 <script type="module" src="/assets/js/freefall.js"></script>
 

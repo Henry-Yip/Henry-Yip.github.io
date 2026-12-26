@@ -156,13 +156,13 @@
 
 \[K_c=\left\{z \in \mathbb{C} \;\middle|\; \left(f_c^n(z)\right)_{n \in \mathbb{N}} \text{ is bounded}\right\}.\]
 
-<p>To draw pictures we use the <strong>escape time</strong>. For a cut-off radius \(R\) (we take \(R=1000\)), let \(n_{\max}(z)\) be the number of iterations before \(\lvert f_c^n(z)\rvert\) first exceeds \(R\). Points of \(K_c\) never escape, so \(n_{\max} = \infty\); points outside escape after finitely many steps.</p>
+<p>To draw pictures we use the <strong>escape time</strong>. For a cut-off radius \(R\) (we take \(R=1000\)), let \(n_{\max}(z)\) be the number of iterations before \(\lvert f_c^n(z)\rvert\) first exceeds \(R\). Points of \(K_c\) never escape, so \(n_{\max} = \infty\), while points outside escape after finitely many steps.</p>
 
 <h2 id="the-mandelbrot-set">The Mandelbrot set</h2>
 
 <p>The <strong>Mandelbrot set</strong> \(M\) is the set of parameters \(c\) for which the orbit of \(z = 0\) stays bounded, that is, for which \(0 \in K_c\).</p>
 
-<p>To plot it, we treat each point of the complex plane as a value of \(c\), iterate \(0\) under \(f_c\), and colour the point by its escape time: from blue for fast escape to red for slow escape, with points that never escape belonging to \(M\).</p>
+<p>To plot it, we treat each point of the complex plane as a value of \(c\), iterate \(0\) under \(f_c\), and colour the point by its escape time. The colours go from blue for fast escape to red for slow escape, and the points that never escape belong to \(M\).</p>
 
 <figure class=""><a href="/assets/images/Mandelbrot_Set.png" class="image-popup" title="Figure 1. The Mandelbrot set.
 "><img src="/assets/images/Mandelbrot_Set.png" alt="The Mandelbrot set plotted in the complex c-plane, coloured by escape time." loading="lazy" decoding="async" /></a><figcaption>
@@ -174,7 +174,7 @@
 
 <ul>
   <li>\(M\) is <strong>compact</strong>. It lies inside the disc \(\lvert c\rvert \le 2\), since for \(\lvert c\rvert &gt; 2\) the orbit of \(0\) escapes, and it is closed, being an intersection of closed sets. By the Heine–Borel theorem, a closed and bounded subset of \(\mathbb{C}\) is compact.</li>
-  <li>\(M\) is <strong>connected</strong>, a theorem of Douady and Hubbard (1982), and it has no holes: its complement is connected too.</li>
+  <li>\(M\) is <strong>connected</strong>, a theorem of Douady and Hubbard (1982), and it has no holes, since its complement is connected too.</li>
   <li>Zooming in on the boundary reveals ever finer detail. Whether \(M\) is also <strong>locally connected</strong> is still open (the <em>MLC conjecture</em>).</li>
 </ul>
 
@@ -186,7 +186,7 @@
 
 <h2 id="connectedness-of-filled-julia-sets">Connectedness of filled Julia sets</h2>
 
-<p>We can colour filled Julia sets in the same way: fix \(c\), compute \(n_{\max}(z)\) for each starting point \(z\), and colour accordingly (here, lighter for slower escape).</p>
+<p>We can colour filled Julia sets in the same way, by fixing \(c\), computing \(n_{\max}(z)\) for each starting point \(z\), and colouring accordingly (here, lighter for slower escape).</p>
 
 <figure class=""><a href="/assets/images/Julia_Set.png" class="image-popup" title="Figure 2. The filled Julia set for \(c = 0.9i\).
 "><img src="/assets/images/Julia_Set.png" alt="A disconnected, dust-like filled Julia set for c = 0.9i." loading="lazy" decoding="async" /></a><figcaption>
@@ -198,11 +198,11 @@
 
 <p>If \(c \in M\), the filled Julia set \(K_c\) is connected. If \(c \notin M\), it is totally disconnected, a Cantor-like “dust”.</p>
 
-<p>The Julia set in Figure 2 is not connected, so its parameter \(c = 0.9i\) is not in the Mandelbrot set. Iterating directly confirms this: the orbit of \(0\) under \(f_{0.9i}\) leaves the disc \(\lvert z\rvert \le 2\) after eight steps.</p>
+<p>The Julia set in Figure 2 is not connected, so its parameter \(c = 0.9i\) is not in the Mandelbrot set. Iterating directly confirms this, since the orbit of \(0\) under \(f_{0.9i}\) leaves the disc \(\lvert z\rvert \le 2\) after eight steps.</p>
 
 <h2 id="summary">Summary</h2>
 
-<p>For a filled Julia set, \(c\) is fixed and the question is which starting points \(z\) have bounded orbits. For the Mandelbrot set, the starting point \(z = 0\) is fixed and the question is which parameters \(c\) give a bounded orbit. The dichotomy theorem links the two: the Mandelbrot set is a map of which Julia sets are connected. For example, if \(\lvert c\rvert &gt; 2\) then \(c \notin M\), so the filled Julia set is disconnected.</p>
+<p>For a filled Julia set, \(c\) is fixed and the question is which starting points \(z\) have bounded orbits. For the Mandelbrot set, the starting point \(z = 0\) is fixed and the question is which parameters \(c\) give a bounded orbit. The dichotomy theorem links the two, so the Mandelbrot set is a map of which Julia sets are connected. For example, if \(\lvert c\rvert &gt; 2\) then \(c \notin M\), so the filled Julia set is disconnected.</p>
 
 <h2 id="exercises">Exercises</h2>
 
@@ -213,7 +213,7 @@
 
 <div class="revision" id="revision">
 
-  <p>Revised on 25 October 2026. The dichotomy theorem was stated loosely (“otherwise it is disconnected”); when \(c\) is outside the Mandelbrot set, the filled Julia set is in fact totally disconnected. The theorem now says this, and the escape criterion \(\lvert c\rvert &gt; 2\) is explained.</p>
+  <p>Revised on 25 October 2026. The dichotomy theorem was stated loosely (“otherwise it is disconnected”). When \(c\) is outside the Mandelbrot set, the filled Julia set is in fact totally disconnected. The theorem now says this, and the escape criterion \(\lvert c\rvert &gt; 2\) is explained.</p>
 
 </div>
 

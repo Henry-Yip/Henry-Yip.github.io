@@ -114,9 +114,9 @@
     <div class="xp-body">
       <nav class="xp-toc" id="xp-toc" aria-label="On this page"></nav>
       <main class="xp-article" id="xp-main">
-        <p>In my summer 2025 project at the University of Edinburgh I simulated two-dimensional Kolmogorov flow with JAX-CFD, a fluid solver written at Google Research in JAX. A common alternative for problems like this is Dedalus, a general framework for spectral methods that is widely used in fluid dynamics and astrophysics. This page runs both on the same problem and compares them: against an exact solution, against linear stability theory, in chaotic flow at Re = 40 and in turbulent flow at Re = 2000.</p>
+        <p>In my summer 2025 project at the University of Edinburgh I simulated two-dimensional Kolmogorov flow with JAX-CFD, a fluid solver written at Google Research in JAX. A common alternative for problems like this is Dedalus, a general framework for spectral methods that is widely used in fluid dynamics and astrophysics. This page runs both codes on the same problem. They are compared with an exact solution, with linear stability theory, and with each other in chaotic flow at Re = 40 and in turbulent flow at Re = 2000.</p>
 
-<p>The results of the project itself are not on this page. Everything here was computed in October 2026 for this comparison.</p>
+<p>The results of the project itself are not on this page. Instead, everything here was computed in October 2026 for this comparison.</p>
 
 <h2 id="flow"><span class="num">1</span>Kolmogorov flow</h2>
 
@@ -131,7 +131,7 @@
 
 \[\mathbf u = \frac{Re}{16}\,\sin(4y)\,\hat{\mathbf x},\]
 
-<p>in which the force exactly balances viscosity. The energy put in by the force and the energy dissipated by viscosity are then both \(Re/32\) per unit area. Meshalkin and Sinai showed in 1961 that this flow becomes unstable above a critical Reynolds number. In this box the first disturbance to grow has wavelength \(2\pi\) along the flow, and the critical value is \(Re = 9.967\). Further above it the flow becomes chaotic. Chandler and Kerswell studied the chaotic flow at \(Re = 40\) in detail in 2013, finding many unstable periodic solutions embedded in it, and Page and coworkers have since found hundreds more, using JAX-CFD.</p>
+<p>in which the force exactly balances viscosity. The energy put in by the force and the energy dissipated by viscosity are then both \(Re/32\) per unit area. Meshalkin and Sinai showed in 1961 that this flow becomes unstable above a critical Reynolds number. In this box the first disturbance to grow has wavelength \(2\pi\) along the flow, and the critical value is \(Re = 9.967\). Further above it the flow becomes chaotic. Chandler and Kerswell studied the chaotic flow at \(Re = 40\) in detail in 2013 and found many unstable periodic solutions embedded in it, and Page and coworkers have since found hundreds more, using JAX-CFD.</p>
 
 <div class="xp-widget" id="flow-lab">
   <div class="xp-widget-head"><h3>Kolmogorov flow at any Reynolds number, 64 × 64</h3></div>
@@ -151,12 +151,12 @@
       </dl>
     </div>
   </div>
-  <p class="xp-caption">A pseudo-spectral solver running in your browser, with the same method as JAX-CFD (section 2). It starts from the laminar flow, the horizontal stripes, plus a tiny disturbance. Above Re = 9.967 the disturbance grows at the rate σ that linear theory predicts, until the stripes break up into vortices; below it the flow returns to the stripes. The chaotic flow dissipates much less energy than the laminar one. Click on the flow to drop in a vortex. I checked this solver with the same tests as the two codes: it keeps the laminar flow steady to 5 × 10⁻¹⁴ and reproduces the growth rates at Re = 8, 10 and 12 to four digits.</p>
+  <p class="xp-caption">A pseudo-spectral solver running in your browser, with the same method as JAX-CFD (section 2). It starts from the laminar flow, the horizontal stripes, plus a tiny disturbance. Above Re = 9.967 the disturbance grows at the rate σ that linear theory predicts, until the stripes break up into vortices. Below it the flow returns to the stripes. The chaotic flow dissipates much less energy than the laminar one. You can also click on the flow to drop in a vortex. I checked this solver with the same tests as the two codes, and it keeps the laminar flow steady to 5 × 10⁻¹⁴ and reproduces the growth rates at Re = 8, 10 and 12 to four digits.</p>
 </div>
 
 <h2 id="codes"><span class="num">2</span>The two codes</h2>
 
-<p>JAX-CFD (Kochkov et al., 2021) was written at Google Research to combine fluid simulation with machine learning. It is written in JAX, so the same code runs on CPUs, GPUs and TPUs, is compiled by XLA, and can be differentiated automatically. For periodic boxes it has a pseudo-spectral solver for the vorticity, which is what I used. Dedalus (Burns et al., 2020) is a general framework: you type the equations in as text, choose a basis for each direction, and it builds a spectral solver. It handles walls, discs and spheres as well as periodic boxes, and runs in parallel with MPI.</p>
+<p>JAX-CFD (Kochkov et al., 2021) was written at Google Research to combine fluid simulation with machine learning. It is written in JAX, so the same code runs on CPUs, GPUs and TPUs, is compiled by XLA, and can be differentiated automatically. For periodic boxes it has a pseudo-spectral solver for the vorticity, which is what I used. Dedalus (Burns et al., 2020) is a general framework, in which you type the equations in as text and choose a basis for each direction, and it then builds a spectral solver. It handles walls, discs and spheres as well as periodic boxes, and runs in parallel with MPI.</p>
 
 <div class="table-scroll">
 
@@ -213,18 +213,18 @@
 
 <h2 id="laminar"><span class="num">3</span>An exact solution</h2>
 
-<p>The simplest test is the laminar flow itself. Started exactly on it at \(Re = 8\) on a 64 × 64 grid, after 100 time units JAX-CFD has changed the vorticity by \(5\times10^{-14}\) of its size and Dedalus by \(8\times10^{-15}\): both keep it to round-off.</p>
+<p>The simplest test is to start on the laminar flow itself and see whether it stays steady. At \(Re = 8\) on a 64 × 64 grid, after 100 time units JAX-CFD has changed the vorticity by \(5\times10^{-14}\) of its size and Dedalus by \(8\times10^{-15}\), so both keep it steady to round-off.</p>
 
-<p>By default, JAX-CFD’s <code class="language-plaintext highlighter-rouge">kolmogorov_forcing</code> places the force on the faces of the grid cells, half a cell away from the points where the spectral solver stores the vorticity. The force it applies is then \(\sin 4(y + \Delta y/2)\), and the steady state is shifted by half a cell. That does not change the physics, since it only moves the whole flow, but it breaks comparisons with exact solutions and with other codes: started on the laminar flow above, the vorticity drifts by 20 % on a 64 × 64 grid. Passing <code class="language-plaintext highlighter-rouge">offsets=((0, 0), (0, 0))</code>, as JAX-CFD’s own <code class="language-plaintext highlighter-rouge">ForcedNavierStokes2D</code> does, removes the shift.</p>
+<p>By default, JAX-CFD’s <code class="language-plaintext highlighter-rouge">kolmogorov_forcing</code> places the force on the faces of the grid cells, half a cell away from the points where the spectral solver stores the vorticity. The force it applies is then \(\sin 4(y + \Delta y/2)\), and the steady state is shifted by half a cell. This shift does not change the physics, since it only moves the whole flow, but it breaks comparisons with exact solutions and with other codes. For example, if a run starts on the laminar flow above, the vorticity drifts by 20 % on a 64 × 64 grid. The shift can be removed by passing <code class="language-plaintext highlighter-rouge">offsets=((0, 0), (0, 0))</code>, as JAX-CFD’s own <code class="language-plaintext highlighter-rouge">ForcedNavierStokes2D</code> does.</p>
 
 <h2 id="stability"><span class="num">4</span>The onset of instability</h2>
 
-<p>Below \(Re = 9.967\) a small disturbance of the laminar flow decays, and above it the disturbance grows. Linear theory gives the rate. Writing the disturbance as a sum of waves \(e^{i(\alpha x + m y)}\), the laminar flow couples each \(m\) to \(m \pm 4\), and the growth rate is the largest real part of the eigenvalues of the resulting matrix. I added a disturbance of size \(10^{-7}\) to the laminar flow at \(Re\) = 8, 9, 10, 11 and 12 on a 64 × 64 grid, followed it in each code, and fitted its growth rate once the fastest mode had taken over.</p>
+<p>Below \(Re = 9.967\) a small disturbance of the laminar flow decays, and above it the disturbance grows. The growth rate follows from linear theory. If the disturbance is written as a sum of waves \(e^{i(\alpha x + m y)}\), the laminar flow couples each \(m\) to \(m \pm 4\), and the growth rate is the largest real part of the eigenvalues of the resulting matrix. I added a disturbance of size \(10^{-7}\) to the laminar flow at \(Re\) = 8, 9, 10, 11 and 12 on a 64 × 64 grid, followed it in each code, and fitted its growth rate once the fastest mode had taken over.</p>
 
 <div class="xp-widget" id="rates-chart">
   <div class="xp-widget-head"><h3>Growth rate of a small disturbance against linear theory</h3></div>
   <div class="xp-plot"></div>
-  <p class="xp-caption">The line is linear theory. The points are fitted from the two codes; they agree so closely that the Dedalus points sit inside the JAX-CFD ones. The rate changes sign at Re = 9.967.</p>
+  <p class="xp-caption">The line is linear theory and the points are fitted from the two codes, which agree so closely that the Dedalus points sit inside the JAX-CFD ones. The growth rate changes sign at Re = 9.967.</p>
 </div>
 
 <table>
@@ -279,7 +279,7 @@
 <div class="xp-widget" id="re40-chart">
   <div class="xp-widget-head"><h3>Dissipation at Re = 40 in the two codes, t = 100 to 300</h3></div>
   <div class="xp-plot"></div>
-  <p class="xp-caption">The dissipation of each run divided by its laminar value. The two runs start from the same state and lie on top of each other until about t = 125; after that they are different flows with the same statistics.</p>
+  <p class="xp-caption">The dissipation of each run divided by its laminar value. The two runs start from the same state and lie on top of each other until about t = 125, and after that they are different flows with the same statistics.</p>
 </div>
 
 <p>Averaged from \(t = 100\) to 600, as a mean ± standard error (standard deviation in brackets):</p>
@@ -311,9 +311,9 @@
   </tbody>
 </table>
 
-<p>The standard errors come from splitting each run into 20 blocks of 25 time units. The averages are consistent: the energies differ by 1.6 standard errors and the dissipations by 0.6. In each code the average energy input equals the average dissipation, as it must when the energy is not drifting. The errors are a few per cent because 500 time units hold only a few bursts. The Dedalus run happened to spend 35 time units in strong bursts (dissipation above 0.2 of the laminar value), the JAX-CFD run only 10, which is why its fluctuations are larger.</p>
+<p>The standard errors come from splitting each run into 20 blocks of 25 time units. With these errors the averages of the two codes are consistent, since the energies differ by 1.6 standard errors and the dissipations by 0.6. In each code the average energy input equals the average dissipation, as it must when the energy is not drifting. The errors are a few per cent because 500 time units hold only a few bursts. The Dedalus run happened to spend 35 time units in strong bursts (dissipation above 0.2 of the laminar value) and the JAX-CFD run only 10, so the fluctuations of the Dedalus run are larger.</p>
 
-<p>The two codes start from the same state and end up with different flows because they discretise the equations differently (section 2). After one time unit their vorticity fields already differ by about \(10^{-7}\) of their size. In a chaotic flow a small difference grows exponentially. Figure 4 shows it growing by a factor of \(e\) about every 15 time units until, by \(t \approx 140\), the two runs are unrelated. Even round-off error alone would do this, given a few hundred more time units. Chaotic simulations can therefore be compared only through their statistics, not snapshot by snapshot.</p>
+<p>The two codes start from the same state and end up with different flows because they discretise the equations differently (section 2). After one time unit their vorticity fields already differ by about \(10^{-7}\) of their size. Because the flow is chaotic, this small difference grows exponentially. Figure 4 shows it growing by a factor of \(e\) about every 15 time units until, by \(t \approx 140\), the two runs are unrelated. Even round-off error alone would do this, given a few hundred more time units. Chaotic simulations can therefore be compared only through their statistics, not snapshot by snapshot.</p>
 
 <div class="xp-widget" id="separation">
   <div class="xp-widget-head"><h3>How far apart the two codes drift at Re = 40</h3></div>
@@ -325,16 +325,16 @@
   <div class="xp-widget-head"><h3>Energy spectra in the two codes</h3></div>
   <div class="xp-row" style="margin-bottom:8px"><div class="xp-seg" role="group" aria-label="Reynolds number"><button data-re="40" aria-pressed="true">Re = 40, 128²</button><button data-re="2000" aria-pressed="false">Re = 2000, 512²</button></div></div>
   <div class="xp-plot"></div>
-  <p class="xp-caption">How the kinetic energy is spread over wavenumber k, so over length scales 2π/k. At Re = 40 it is averaged over t = 100 to 600, at Re = 2000 over t = 5, 6, 7, 8 and 9. The vertical line marks the 2/3 cutoff that JAX-CFD applies to the nonlinear term; beyond it JAX-CFD’s spectrum falls away, because those wavenumbers receive no energy from the nonlinear term.</p>
+  <p class="xp-caption">The spectrum shows how the kinetic energy is spread over wavenumber k, and so over length scales 2π/k. At Re = 40 it is averaged over t = 100 to 600, at Re = 2000 over t = 5, 6, 7, 8 and 9. The vertical line marks the 2/3 cutoff that JAX-CFD applies to the nonlinear term. Beyond this cutoff JAX-CFD’s spectrum falls away, because those wavenumbers receive no energy from the nonlinear term.</p>
 </div>
 
-<p>At \(Re = 40\) the spectra lie close together on this scale, though not exactly: they differ by up to 70 % at \(k = 2\) and 3 and by up to a factor of 8 far out in the tail, which the strongest bursts dominate. These differences come from sampling: the two halves of the Dedalus run differ from each other by more, by a factor of 4.7 at \(k = 2\). The spectrum has fallen by 14 decades at \(k = 40\), so a 128 × 128 grid resolves this flow with plenty to spare.</p>
+<p>At \(Re = 40\) the spectra lie close together on this scale, but they are not identical. They differ by up to 70 % at \(k = 2\) and 3 and by up to a factor of 8 far out in the tail, which the strongest bursts dominate. These differences come from sampling, since even the two halves of the Dedalus run differ from each other by more, by a factor of 4.7 at \(k = 2\). The spectrum has fallen by 14 decades at \(k = 40\), so a 128 × 128 grid resolves this flow with plenty to spare.</p>
 
 <h2 id="re2000"><span class="num">6</span>Turbulence at Re = 2000</h2>
 
-<p>At \(Re = 2000\) the flow is turbulent, with filaments of vorticity far thinner than the forcing bands, so I used a 512 × 512 grid and a time step of 0.001. A statistically steady state at this Reynolds number takes thousands of time units to form, because energy collects in the largest scales and viscosity removes it only slowly. On one CPU thread, 2000 time units would take Dedalus about a week. Instead, both codes start from the same random field, with root-mean-square velocity 1 and typical wavenumber 6, and run for 10 time units.</p>
+<p>At \(Re = 2000\) the flow is turbulent, with filaments of vorticity far thinner than the forcing bands, so I used a 512 × 512 grid and a time step of 0.001. A statistically steady state at this Reynolds number takes thousands of time units to form, because energy collects in the largest scales and viscosity removes it only slowly. On one CPU thread, 2000 time units would take Dedalus about a week. Both codes therefore start from the same random field, with root-mean-square velocity 1 and typical wavenumber 6, and run for only 10 time units.</p>
 
-<p>Dedalus did not finish: with the same fixed time step as JAX-CFD it became unstable at \(t = 9.7\), once the fastest velocity had grown above 6. An explicit step for advection is stable only while \(\Delta t\, u_{\max}\, k_{\max}\) stays below a limit set by the scheme. That limit is 1.57 for the explicit part of Dedalus’s RK443 and 3.34 for JAX-CFD’s five-stage scheme. Dedalus’s nonlinear term also reaches wavenumber 256 instead of 170, because it pads rather than truncating. At \(t = 9.5\) the product was 1.62 for Dedalus, just past its limit, and 1.08 for JAX-CFD. In normal use Dedalus would shrink its step as the flow sped up, using its CFL tool. On this problem JAX-CFD can therefore take steps about three times longer. I compare the two runs up to \(t = 9.5\), where both are clean: the energy and dissipation agree to within \(10^{-4}\) until the moment Dedalus fails, and its spectrum shows no build-up before it.</p>
+<p>Dedalus did not finish, because with the same fixed time step as JAX-CFD it became unstable at \(t = 9.7\), once the fastest velocity had grown above 6. An explicit step for advection is stable only while \(\Delta t\, u_{\max}\, k_{\max}\) stays below a limit set by the scheme. That limit is 1.57 for the explicit part of Dedalus’s RK443 and 3.34 for JAX-CFD’s five-stage scheme. Dedalus’s nonlinear term also reaches wavenumber 256 instead of 170, because it pads rather than truncating. At \(t = 9.5\) the product was 1.62 for Dedalus, just past its limit, and 1.08 for JAX-CFD. JAX-CFD can therefore take steps about three times longer on this problem. In normal use Dedalus would avoid the instability by shrinking its step with its CFL tool as the flow sped up. I compare the two runs up to \(t = 9.5\), where both are clean. Their energy and dissipation agree to within \(10^{-4}\) until the moment Dedalus fails, and the Dedalus spectrum shows no build-up before it.</p>
 
 <div class="xp-widget" id="re2000-fields">
   <div class="xp-widget-head"><h3>Vorticity at Re = 2000 and t = 9.5, 512 × 512</h3></div>
@@ -346,7 +346,7 @@
   <p class="xp-caption">Both runs start from the same random field. After 9.5 time units they differ by 3 % of the size of the field, too little to see.</p>
 </div>
 
-<p>Up to \(t = 9.5\) the total energy agrees to \(10^{-4}\), and the spectra agree to 0.1 % up to \(k = 100\) and to 3 % near the cutoff (switch Figure 5 to \(Re = 2000\)). The fields differ more at the start than at \(Re = 40\): by \(5\times10^{-4}\) at \(t = 0.5\) and \(2\times10^{-3}\) at \(t = 1\). Part of this comes from wavenumbers above 170, which JAX-CFD’s 2/3 rule leaves out of the nonlinear term and Dedalus keeps. The rest grows as the chaos amplifies it. The spectrum falls by about nine decades between the forcing scale and the cutoff, so the 512 × 512 grid resolves this window, though without much margin.</p>
+<p>Up to \(t = 9.5\) the total energy agrees to \(10^{-4}\), and the spectra agree to 0.1 % up to \(k = 100\) and to 3 % near the cutoff (switch Figure 5 to \(Re = 2000\)). At the start the fields differ more than at \(Re = 40\), by \(5\times10^{-4}\) at \(t = 0.5\) and \(2\times10^{-3}\) at \(t = 1\). Part of this comes from wavenumbers above 170, which JAX-CFD’s 2/3 rule leaves out of the nonlinear term and Dedalus keeps. The rest grows as the chaos amplifies it. The spectrum falls by about nine decades between the forcing scale and the cutoff, so the 512 × 512 grid resolves this window, though without much margin.</p>
 
 <div class="xp-widget" id="separation-2000">
   <div class="xp-widget-head"><h3>How far apart the two codes drift at Re = 2000</h3></div>
@@ -389,15 +389,15 @@
   </tbody>
 </table>
 
-<p>JAX-CFD is 10 to 17 times faster than Dedalus in velocity and pressure, and 6 to 10 times faster than Dedalus solving the same vorticity equation, and the gap widens with the grid. It manages this while evaluating the nonlinear term five times per step to Dedalus’s four. Part of the difference is dealiasing: with 3/2 padding the transforms act on a grid 2.25 times larger than the 2/3 rule needs. The rest is how the work is organised. JAX-CFD compiles the whole step into one program for this one equation, while Dedalus is built to handle any equations and bases, which costs time on a problem this simple. The longer stable step at high \(Re\) (section 6) widens the gap further. In the 600-time-unit runs at \(Re = 40\), JAX-CFD took 3 minutes and Dedalus 31.</p>
+<p>JAX-CFD is 10 to 17 times faster than Dedalus in velocity and pressure, and 6 to 10 times faster than Dedalus solving the same vorticity equation, and the gap widens with the grid. JAX-CFD is faster even though it evaluates the nonlinear term five times per step and Dedalus only four times. Part of the difference comes from dealiasing, because with 3/2 padding the transforms act on a grid 2.25 times larger than the 2/3 rule needs. The rest comes from how the work is organised, because JAX-CFD compiles the whole step into one program for this one equation. Dedalus, in contrast, is built to handle any equations and bases, which costs time on a problem this simple. At high \(Re\) the longer stable step (section 6) widens the gap further. Even in the 600-time-unit runs at \(Re = 40\), where both codes used the same step, JAX-CFD took 3 minutes and Dedalus 31.</p>
 
-<p>I did not test the cases each code is designed for at scale: GPUs, where JAX-CFD runs fastest, and many cores, where Dedalus splits one simulation across processes with MPI.</p>
+<p>I did not test the cases each code is designed for at scale, which are GPUs for JAX-CFD, where it runs fastest, and many cores for Dedalus, where it splits one simulation across processes with MPI.</p>
 
 <h2 id="gradients"><span class="num">8</span>Gradients through the solver</h2>
 
 <p>The main reason to use JAX-CFD is that the whole solver is written in JAX and can therefore be differentiated. JAX can return the gradient of any quantity computed from the flow with respect to the initial state, or to parameters such as \(Re\), by running the computation backwards (reverse-mode automatic differentiation).</p>
 
-<p>As a test, I took a chaotic state at \(Re = 40\) on a 64 × 64 grid, ran it forward 1000 steps (5 time units), and asked for the gradient of the final energy with respect to all 4096 values of the initial vorticity. Along a random direction, this gradient agrees with a central finite difference to \(3\times10^{-9}\), and computing it took 2.2 times as long as the forward run alone.</p>
+<p>As a test, I took a chaotic state at \(Re = 40\) on a 64 × 64 grid and ran it forward 1000 steps (5 time units). I then asked for the gradient of the final energy with respect to all 4096 values of the initial vorticity. Along a random direction, this gradient agrees with a central finite difference to \(3\times10^{-9}\), and computing it took 2.2 times as long as the forward run alone.</p>
 
 <table>
   <thead>
@@ -436,7 +436,7 @@
   </tbody>
 </table>
 
-<p>With finite differences, the same gradient would need two runs for each of the 4096 directions. Such gradients are used to find unstable periodic orbits by minimising how far a flow is from repeating itself, as Page and coworkers did, to fit initial states to observations, and to train neural networks inside the solver. Dedalus 3.0, the version I used, does not differentiate its solvers automatically; a gradient there needs an adjoint solver, written and checked separately.</p>
+<p>With finite differences, the same gradient would need two runs for each of the 4096 directions. Such gradients are used to find unstable periodic orbits by minimising how far a flow is from repeating itself, as Page and coworkers did. They are also used to fit initial states to observations and to train neural networks inside the solver. Dedalus 3.0, the version I used, does not differentiate its solvers automatically, so a gradient there needs an adjoint solver, which has to be written and checked separately.</p>
 
 <h2 id="verdict"><span class="num">9</span>Summary</h2>
 
@@ -444,7 +444,7 @@
 
 <p>For flows in periodic boxes I would use JAX-CFD, above all for many or long runs, on GPUs, or when gradients or machine learning are needed. On one CPU thread it was 6 to 17 times faster per step here, and it tolerated a longer step.</p>
 
-<p>I would use Dedalus when the problem is not a periodic box or not a standard equation: walls, discs or spheres, rotation, stratification, magnetic fields or extra fields, all typed in as equations. It scales across many cores with MPI. Writing the equations out as text also makes some mistakes harder, such as the misplaced forcing in section 3.</p>
+<p>I would use Dedalus when the problem is not a periodic box or not a standard equation, for example with walls, discs or spheres, rotation, stratification, magnetic fields or extra fields, which can all be typed in as equations. It scales across many cores with MPI. Writing the equations out as text also makes some mistakes harder, such as the misplaced forcing in section 3.</p>
 
 <p>My project needed many long runs in a periodic box, which suits JAX-CFD, and its gradients can be used directly in the optimisation methods of this field.</p>
 
